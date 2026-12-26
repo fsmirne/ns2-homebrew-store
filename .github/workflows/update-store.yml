@@ -1,0 +1,45 @@
+name: Update Switch 2 Homebrew Store Catalog
+
+on:
+  schedule:
+    # Run every 6 hours
+    - cron: '0 */6 * * *'
+  push:
+    branches: [ main ]
+    paths:
+      - 'sources.json'
+      - 'update_catalog.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Update catalog.json from upstream releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 update_catalog.py --sources sources.json --output catalog.json
+
+      - name: Commit and push if catalog changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet catalog.json; then
+            git add catalog.json
+            git commit -m "chore(store): auto-update Switch 2 homebrew catalog"
+            git push
+          else
+            echo "Catalog is already up to date."
+          fi

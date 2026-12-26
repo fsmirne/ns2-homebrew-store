@@ -1,0 +1,200 @@
+{
+  "name": "Switch 2 Homebrew Store (Official)",
+  "description": "Automated Switch 2 homebrew catalog tracking kaiHEN, hbmenu, MTP tools, utilities, emulators, and ports.",
+  "sync_hblist": true,
+  "hblist_url": "https://raw.githubusercontent.com/ouncebrew/hblist/main/docs/index.md",
+  "apps": [
+    {
+      "id": "kaihen",
+      "name": "kaiHEN",
+      "repo": "ouncebrew/kaihen",
+      "category": "System",
+      "author": "ouncebrew",
+      "description": "Official homebrew enabler and minimal custom firmware (CFW) for Nintendo Switch 2.",
+      "install_type": "zip_sd_root",
+      "exclusive_group": "kaihen",
+      "asset_regex": "^kaiHEN-.*\\.zip$"
+    },
+    {
+      "id": "kaihen-seanheuc",
+      "name": "kaiHEN (SeanHeuc Fork)",
+      "repo": "SeanHeuc/kaihen",
+      "category": "System",
+      "author": "SeanHeuc, ouncebrew",
+      "description": "Community-maintained kaiHEN fork with active updates and enhancements for Nintendo Switch 2.",
+      "install_type": "zip_sd_root",
+      "exclusive_group": "kaihen",
+      "asset_regex": "^kaiHEN-.*\\.zip$"
+    },
+    {
+      "id": "civ-autoloader",
+      "name": "Civ-Autoloader",
+      "repo": "SeanHeuc/Civ-Autoloader",
+      "category": "System",
+      "author": "SeanHeuc",
+      "description": "Fully automatic Civ VII autoloader for Switch 2: one-time save install, then Load Game boots kaiHEN.",
+      "install_type": "nro",
+      "asset_regex": "(?i)Civ-Autoloader-S2\\.nro$"
+    },
+    {
+      "id": "kai-mtp",
+      "name": "Kai-MTP",
+      "repo": "Sank-kab/Kai-MTP",
+      "category": "Transfer",
+      "author": "Sank-kab",
+      "description": "Ultra-fast USB 3.0 SuperSpeed + Wi-Fi 6 / LAN Hybrid MTP file transfer suite for Nintendo Switch 2.",
+      "install_type": "nro",
+      "asset_regex": "\\.nro$"
+    },
+    {
+      "id": "ns2xusbdirect",
+      "name": "NS2xUSBDirect",
+      "repo": "blueshockz47/NS2xUSBDirect",
+      "category": "Transfer",
+      "author": "blueshockz47",
+      "description": "High-performance native USB file transfer utility for Nintendo Switch 2. Direct microSD Express access via USB-C and MTP.",
+      "install_type": "zip_auto",
+      "asset_regex": "(?i)^NS2xUSBDirect-.*(?<!SOURCE)\\.zip$"
+    },
+    {
+      "id": "jksv-ns2",
+      "name": "JKSV-NS2",
+      "repo": "Aster145/JKSV-NS2",
+      "category": "Tools",
+      "author": "Aster145, J-D-K",
+      "description": "Save data backup and restore manager for Nintendo Switch 2 on kaiHEN.",
+      "install_type": "nro",
+      "asset_regex": "\\.nro$"
+    },
+    {
+      "id": "ounce-hbmenu",
+      "name": "ounce-hbmenu",
+      "repo": "ouncebrew/ounce-hbmenu",
+      "category": "System",
+      "author": "ouncebrew",
+      "description": "Native Vulkan-accelerated Switch 2 port of nx-hbmenu.",
+      "install_type": "zip_sd_root",
+      "asset_regex": "\\.(nro|zip)$"
+    },
+    {
+      "id": "ounceshell",
+      "name": "OunceShell",
+      "repo": "kurumuz/ounceshell",
+      "category": "Tools",
+      "author": "kurumuz, TheFl0W",
+      "description": "VitaShell-inspired file manager and FTP server for Nintendo Switch 2.",
+      "install_type": "nro",
+      "asset_regex": "\\.(nro|zip)$"
+    },
+    {
+      "id": "hpak",
+      "name": "hpak",
+      "repo": "ouncebrew/hpak",
+      "category": "System",
+      "author": "ouncebrew",
+      "description": "Horizon OS Package Manager for Switch 2.",
+      "install_type": "zip_auto",
+      "asset_regex": "\\.(nro|zip)$"
+    },
+    {
+      "id": "seedswap",
+      "name": "SeedSwap",
+      "repo": "Hinoaaaaaf212/SeedSwap",
+      "category": "Launchers",
+      "author": "Hinoaaaaaf212",
+      "description": "Lets you launch Switch 1 and Switch 2 titles on Nintendo Switch 2.",
+      "install_type": "nro",
+      "asset_regex": "(?i)seedswap.*\\.nro$"
+    },
+    {
+      "id": "n-launcher",
+      "name": "N-Launcher",
+      "repo": "davidkalil10/n-launcher",
+      "category": "Launchers",
+      "author": "davidkalil10",
+      "description": "Switch 1 & Switch 2 homebrew game launcher for Nintendo Switch 2.",
+      "install_type": "zip_auto",
+      "asset_regex": "(?i)^N-Launcher-.*Switch2\\.zip$"
+    },
+    {
+      "id": "nx2-flow",
+      "name": "nx2-flow",
+      "repo": "Olmectron/nx2-flow",
+      "category": "Launchers",
+      "author": "Olmectron",
+      "description": "WiiFlow-inspired visual game launcher for Nintendo Switch 2 on kaiHEN.",
+      "install_type": "zip_auto",
+      "asset_regex": "(?i)^nx2-flow-.*\\.zip$"
+    },
+    {
+      "id": "nx2-brerun",
+      "name": "nx2-brerun",
+      "repo": "byizmysh/nx2-brerun",
+      "category": "Launchers",
+      "author": "byizmysh",
+      "description": "Homebrew launcher for Nintendo Switch 2 supporting NUP, NSZ, NSP, and XCI from SD card.",
+      "install_type": "zip_auto",
+      "asset_regex": "(?i)^nx2-brerun-.*\\.zip$"
+    },
+    {
+      "id": "sw2nes",
+      "name": "SW2NES",
+      "repo": "Rodpad/SW2NES",
+      "category": "Emulation",
+      "author": "Rodpad",
+      "description": "NES emulator (Nestopia UE / QuickNES) for Nintendo Switch 2 hbmenu under kaiHEN.",
+      "install_type": "nro",
+      "asset_regex": "(?i)\\.nro$"
+    },
+    {
+      "id": "sw2snes",
+      "name": "SW2SNES",
+      "repo": "Rodpad/SW2SNES",
+      "category": "Emulation",
+      "author": "Rodpad",
+      "description": "Super Nintendo emulator (Snes9x) for Nintendo Switch 2 hbmenu under kaiHEN.",
+      "install_type": "nro",
+      "asset_regex": "(?i)\\.nro$"
+    },
+    {
+      "id": "sw2ps2",
+      "name": "SW2PS2",
+      "repo": "Rodpad/SW2PS2",
+      "category": "Emulation",
+      "author": "Rodpad",
+      "description": "PlayStation 2 emulator for Nintendo Switch 2 hbmenu under kaiHEN.",
+      "install_type": "nro",
+      "asset_regex": "(?i)\\.nro$"
+    },
+    {
+      "id": "gba-kaihen",
+      "name": "GBA-kaiHEN (mGBA)",
+      "repo": "jackspence7/GBA-kaiHEN",
+      "category": "Emulation",
+      "author": "jackspence7",
+      "description": "Game Boy Advance emulator (mGBA) for Nintendo Switch 2 running kaiHEN.",
+      "install_type": "nro",
+      "asset_regex": "(?i)\\.nro$"
+    },
+    {
+      "id": "iztwins2",
+      "name": "IZtwiNS2 (Twitch)",
+      "repo": "byizmysh/IZtwiNS2",
+      "category": "Streaming",
+      "author": "byizmysh",
+      "description": "Native Twitch streaming client for Nintendo Switch 2 (kaiHEN NRO build).",
+      "install_type": "nro",
+      "asset_regex": "(?i)\\.nro$"
+    },
+    {
+      "id": "sw2transfer",
+      "name": "SW2Transfer",
+      "repo": "Rodpad/SW2Transfer",
+      "category": "Transfer",
+      "author": "Rodpad",
+      "description": "Multi-connection file transfer and file management server for Switch 2 hbmenu under kaiHEN.",
+      "install_type": "nro",
+      "asset_regex": "(?i)\\.nro$"
+    }
+  ]
+}
