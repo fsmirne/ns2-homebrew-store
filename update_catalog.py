@@ -197,40 +197,56 @@ def resolve_github_app(
     token: str | None,
     prev_by_id: dict[str, dict[str, Any]],
     compute_hashes: bool,
-) -> dict[str, Any] | None:
+) -> list[dict[str, Any]]:
     repo = app["repo"]
+    cached_fallback = [
+        prev_by_id[k]
+        for k in (app["id"], f"{app['id']}-prerelease")
+        if k in prev_by_id
+    ]
     try:
-        release = github_api(f"/repos/{repo}/releases/latest", token)
+        raw_releases = github_api(f"/repos/{repo}/releases?per_page=10", token)
     except urllib.error.HTTPError as e:
-        if e.code == 404:
-            # Try prereleases / all releases
-            try:
-                releases = github_api(f"/repos/{repo}/releases?per_page=5", token)
-                release = releases[0] if releases else None
-            except Exception:
-                release = None
-        else:
-            print(f"  [warn] GitHub HTTP {e.code} for {repo}", file=sys.stderr)
-            return prev_by_id.get(app["id"])
+        print(f"  [warn] GitHub HTTP {e.code} for {repo}", file=sys.stderr)
+        return cached_fallback
     except Exception as exc:
         print(f"  [warn] GitHub error for {repo}: {exc}", file=sys.stderr)
-        return prev_by_id.get(app["id"])
+        return cached_fallback
 
-    if not release:
+    releases = [r for r in (raw_releases or []) if not r.get("draft")]
+    if not releases:
         print(f"  [skip] {repo}: no releases found")
-        return None
+        return []
 
-    assets = release.get("assets", [])
-    asset = pick_best_asset(assets, app.get("asset_regex"))
-    if not asset:
-        print(f"  [skip] {repo} ({release.get('tag_name')}): no compatible .nro/.zip asset")
-        return None
+    asset_regex = app.get("asset_regex")
+    latest_stable: tuple[dict[str, Any], dict[str, Any]] | None = None
+    latest_prerelease: tuple[dict[str, Any], dict[str, Any]] | None = None
 
-    published = (release.get("published_at") or "")[:10]
-    download_url = asset["browser_download_url"]
-    filename = asset["name"]
-    tag = clean_release_version(release.get("tag_name") or "", release.get("name") or "", filename)
-    size = asset.get("size", 0)
+    for rel in releases:
+        asset = pick_best_asset(rel.get("assets", []), asset_regex)
+        if not asset:
+            continue
+        if rel.get("prerelease"):
+            if latest_prerelease is None:
+                latest_prerelease = (rel, asset)
+        else:
+            latest_stable = (rel, asset)
+            break
+
+    # If >10 prereleases precede the latest stable release, query /releases/latest directly
+    if latest_stable is None and len(raw_releases or []) >= 10:
+        try:
+            rel = github_api(f"/repos/{repo}/releases/latest", token)
+            if rel and not rel.get("draft"):
+                asset = pick_best_asset(rel.get("assets", []), asset_regex)
+                if asset:
+                    latest_stable = (rel, asset)
+        except Exception:
+            pass
+
+    if latest_stable is None and latest_prerelease is None:
+        print(f"  [skip] {repo}: no compatible .nro/.zip asset in recent releases")
+        return []
 
     # Reuse repo metadata if description is generic & detect GitHub fork lineage
     description = app.get("description", "")
@@ -251,45 +267,80 @@ def resolve_github_app(
     except Exception:
         pass
 
-    prev = prev_by_id.get(app["id"])
-    checksum = ""
-    if prev and prev.get("url") == download_url and prev.get("version") == tag and prev.get("checksum"):
-        checksum = prev["checksum"]
-        size = prev.get("size", size)
-    elif compute_hashes:
-        # Cap hash download at 150 MiB to keep CI fast
-        if size <= 150 * 1024 * 1024:
-            try:
-                print(f"  [hash] {app['id']} ({filename})...")
-                checksum, size = compute_sha256(download_url, token)
-            except Exception as exc:
-                print(f"  [warn] hash failed for {app['id']}: {exc}", file=sys.stderr)
+    def build_entry(
+        release: dict[str, Any],
+        asset: dict[str, Any],
+        entry_id: str,
+        entry_name: str,
+        is_prerelease: bool,
+    ) -> dict[str, Any]:
+        published = (release.get("published_at") or "")[:10]
+        download_url = asset["browser_download_url"]
+        filename = asset["name"]
+        tag = clean_release_version(release.get("tag_name") or "", release.get("name") or "", filename)
+        size = asset.get("size", 0)
 
-    notes = (release.get("body") or "").strip()
-    if len(notes) > 2000:
-        notes = notes[:1997] + "..."
+        prev = prev_by_id.get(entry_id)
+        checksum = ""
+        if prev and prev.get("url") == download_url and prev.get("version") == tag and prev.get("checksum"):
+            checksum = prev["checksum"]
+            size = prev.get("size", size)
+        elif compute_hashes:
+            # Cap hash download at 150 MiB to keep CI fast
+            if size <= 150 * 1024 * 1024:
+                try:
+                    print(f"  [hash] {entry_id} ({filename})...")
+                    checksum, size = compute_sha256(download_url, token)
+                except Exception as exc:
+                    print(f"  [warn] hash failed for {entry_id}: {exc}", file=sys.stderr)
 
-    return {
-        "id": app["id"],
-        "name": app["name"],
-        "filename": filename,
-        "url": download_url,
-        "version": tag,
-        "last_update": published or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-        "category": app.get("category", "Uncategorized"),
-        "author": app.get("author", repo.split("/")[0]),
-        "description": description or f"{app['name']} for Nintendo Switch 2.",
-        "install_type": infer_install_type(filename, app.get("install_type")),
-        "exclusive_group": app.get("exclusive_group", ""),
-        "fork_group": app.get("fork_group", ""),
-        "is_fork": is_fork,
-        "upstream_repo": upstream_repo,
-        "size": size,
-        "checksum": checksum,
-        "icon_url": icon_url or "",
-        "source": f"https://github.com/{repo}",
-        "release_notes": notes,
-    }
+        notes = (release.get("body") or "").strip()
+        if len(notes) > 2000:
+            notes = notes[:1997] + "..."
+
+        return {
+            "id": entry_id,
+            "name": entry_name,
+            "filename": filename,
+            "url": download_url,
+            "version": tag,
+            "last_update": published or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "category": app.get("category", "Uncategorized"),
+            "author": app.get("author", repo.split("/")[0]),
+            "description": description or f"{app['name']} for Nintendo Switch 2.",
+            "install_type": infer_install_type(filename, app.get("install_type")),
+            "exclusive_group": app.get("exclusive_group", ""),
+            "fork_group": app.get("fork_group", ""),
+            "is_fork": is_fork,
+            "is_prerelease": is_prerelease,
+            "upstream_repo": upstream_repo,
+            "size": size,
+            "checksum": checksum,
+            "icon_url": icon_url or "",
+            "source": f"https://github.com/{repo}",
+            "release_notes": notes,
+        }
+
+    results: list[dict[str, Any]] = []
+    if latest_stable is not None:
+        rel, asset = latest_stable
+        results.append(build_entry(rel, asset, app["id"], app["name"], is_prerelease=False))
+        if latest_prerelease is not None:
+            pre_rel, pre_asset = latest_prerelease
+            results.append(
+                build_entry(
+                    pre_rel,
+                    pre_asset,
+                    f"{app['id']}-prerelease",
+                    f"{app['name']} (Pre-release)",
+                    is_prerelease=True,
+                )
+            )
+    elif latest_prerelease is not None:
+        pre_rel, pre_asset = latest_prerelease
+        results.append(build_entry(pre_rel, pre_asset, app["id"], app["name"], is_prerelease=True))
+
+    return results
 
 
 def resolve_gitlab_app(
@@ -338,6 +389,7 @@ def resolve_gitlab_app(
         "author": app.get("author", repo.split("/")[0]),
         "description": app.get("description", f"{app['name']} for Nintendo Switch 2."),
         "install_type": infer_install_type(filename, app.get("install_type")),
+        "is_prerelease": False,
         "size": size,
         "checksum": checksum,
         "icon_url": app.get("icon_url", ""),
@@ -398,13 +450,15 @@ def main() -> int:
         host = app.get("host", "github")
         if host == "gitlab":
             item = resolve_gitlab_app(app, prev_by_id, compute_hashes=not args.no_hash)
+            items = [item] if item else []
         else:
-            item = resolve_github_app(app, token, prev_by_id, compute_hashes=not args.no_hash)
-        if item:
+            items = resolve_github_app(app, token, prev_by_id, compute_hashes=not args.no_hash)
+        for item in items:
             catalog_items.append(item)
-            print(f"  [ok] {item['id']} @ {item['version']} -> {item['filename']}")
+            tag_label = " [pre-release]" if item.get("is_prerelease") else ""
+            print(f"  [ok] {item['id']} @ {item['version']}{tag_label} -> {item['filename']}")
 
-    # Auto-detect fork families: any 2+ apps sharing the same upstream_repo
+    # Auto-detect fork & pre-release families: any 2+ apps sharing the same upstream_repo
     # get grouped under fork_group and marked mutually exclusive.
     by_upstream: dict[str, list[dict[str, Any]]] = {}
     for item in catalog_items:
@@ -419,6 +473,10 @@ def main() -> int:
                     m["fork_group"] = key
                 if not m.get("exclusive_group"):
                     m["exclusive_group"] = m["fork_group"]
+        else:
+            for m in members:
+                if not m.get("exclusive_group"):
+                    m["exclusive_group"] = key
 
     catalog_items.sort(key=lambda x: (x.get("category", ""), x.get("name", "").lower()))
 
