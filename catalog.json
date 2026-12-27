@@ -2,7 +2,7 @@
   "schema_version": 1,
   "name": "Switch 2 Homebrew Store (Official)",
   "description": "Automated Switch 2 homebrew catalog tracking kaiHEN, hbmenu, MTP tools, utilities, emulators, and ports.",
-  "updated_at": "2026-12-27T05:17:10Z",
+  "updated_at": "2026-12-27T12:57:31Z",
   "apps": [
     {
       "id": "gba-kaihen",
