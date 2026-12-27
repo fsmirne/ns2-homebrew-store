@@ -2,7 +2,7 @@
   "schema_version": 1,
   "name": "Switch 2 Homebrew Store (Official)",
   "description": "Automated Switch 2 homebrew catalog tracking kaiHEN, hbmenu, MTP tools, utilities, emulators, and ports.",
-  "updated_at": "2026-12-27T13:24:08Z",
+  "updated_at": "2026-12-27T13:31:09Z",
   "apps": [
     {
       "id": "gba-kaihen",
@@ -87,7 +87,7 @@
       "is_prerelease": true,
       "upstream_repo": "rodpad/sw2nes",
       "size": 56802378,
-      "checksum": "",
+      "checksum": "3edd260365127a039e14268af19734541e79f0569767d4dc280a61068d34e93f",
       "icon_url": "https://avatars.githubusercontent.com/u/29373311?v=4&s=128",
       "source": "https://github.com/Rodpad/SW2NES",
       "release_notes": "## New TV borders\n\n- **Carbon Fibre:** a dark TV frame on a carbon-fibre background, from the Mega Bezel shader pack.\n- **Shelf TV:** five TVs sitting on a wooden shelf: grey with speakers, white with speakers, black, charcoal and grilles. These are from Soqueroeu's TV Backgrounds.\n- The Shelf TVs show the game inside the TV's screen with a pure black surround and softly rounded corners.\n\nChoose them with the **TV border** option. Both sets are credited in the app's licences.\n\nThis is an experimental release."
@@ -131,7 +131,7 @@
       "is_prerelease": true,
       "upstream_repo": "rodpad/sw2ps2",
       "size": 88336849,
-      "checksum": "",
+      "checksum": "e8e5c69662d32dcf3ba209053ca027a3a81ee559f8aa4f1485aecdb68eaf535d",
       "icon_url": "https://avatars.githubusercontent.com/u/29373311?v=4&s=128",
       "source": "https://github.com/Rodpad/SW2PS2",
       "release_notes": "## New TV borders\n\n- **Carbon Fibre:** a dark TV frame on a carbon-fibre background, from the Mega Bezel shader pack.\n- **Shelf TV:** five TVs sitting on a wooden shelf: grey with speakers, white with speakers, black, charcoal and grilles. These are from Soqueroeu's TV Backgrounds.\n- The Shelf TVs show the game inside the TV's screen with a pure black surround and softly rounded corners.\n\nChoose them with the **TV border** option. Both sets are credited in the app's licences.\n\n## Fast-forward in button mapping\n\n- Fast-forward is now set in the standard controller button mapping, for each player. It can be one button or two pressed together (Plus + ZR by default).\n\nThis is an experimental release."
@@ -175,7 +175,7 @@
       "is_prerelease": true,
       "upstream_repo": "rodpad/sw2snes",
       "size": 56525352,
-      "checksum": "",
+      "checksum": "6270ec089eaa0c07f826aa38f336960229b43458fda91afbba6cbe8416add4fd",
       "icon_url": "https://avatars.githubusercontent.com/u/29373311?v=4&s=128",
       "source": "https://github.com/Rodpad/SW2SNES",
       "release_notes": "## New TV borders\n\n- **Carbon Fibre:** a dark TV frame on a carbon-fibre background, from the Mega Bezel shader pack.\n- **Shelf TV:** five TVs sitting on a wooden shelf: grey with speakers, white with speakers, black, charcoal and grilles. These are from Soqueroeu's TV Backgrounds.\n- The Shelf TVs show the game inside the TV's screen with a pure black surround and softly rounded corners.\n\nChoose them with the **TV border** option. Both sets are credited in the app's licences.\n\nThis is an experimental release."
@@ -549,7 +549,7 @@
       "is_prerelease": false,
       "upstream_repo": "davidkalil10/n-launcher",
       "size": 7936010,
-      "checksum": "",
+      "checksum": "000e63958caf49a540c8ed40e41d0ed5618a52eb159a1eb67b91b9d4c11d48c5",
       "icon_url": "https://avatars.githubusercontent.com/u/26725709?v=4&s=128",
       "source": "https://github.com/davidkalil10/n-launcher",
       "release_notes": "N Launcher 0.0.52. NUP completo/splitado; perfis de memória; atualizador no console. Cache e saves preservados."
@@ -615,7 +615,7 @@
       "is_prerelease": true,
       "upstream_repo": "olmectron/nx2-flow",
       "size": 15527380,
-      "checksum": "",
+      "checksum": "e46e1a1ede3a7496387f832eb685afc454c04f429b1a1df62e3759b7e9946ddd",
       "icon_url": "https://avatars.githubusercontent.com/u/10455116?v=4&s=128",
       "source": "https://github.com/Olmectron/nx2-flow",
       "release_notes": "> [!CAUTION]\n> **NO WARRANTY. THE AUTHORS TAKE NO RESPONSIBILITY FOR ANY DAMAGE OR LOSS** (console, SD card, USB drive, computer, saved data, account). Use it at your own risk and back up your saves first.\n\n> [!IMPORTANT]\n> **Use dumps of games you own, made by you.** No game, key or console file is included.\n\n**This is a pre-release.** 0.8.2 is still the latest stable version.\n\n## New since 0.9.1\n\n**Game loader**\n- Games whose program is stored sparse in the NSP or XCI start (@JJTapiaXX, #160).\n- Games with up to 128 add-on content packages start; the limit was 64 (@leleletus, #169).\n- Videos of Switch games no longer freeze or go black after a second (@leleletus, #170).\n- Mods for add-on content: put them in `aoc/<4 digits>/` of a mod set. Add-ons unpacked as `aoc/<4 digits>.romfs` are read too. A folder named `aoc` at the top of a mod set is no longer laid over the game's files (@squallsama, #163).\n- The overlay no longer hangs games that make their window again or keep a restricted queue (@hellmew, #158).\n- A Switch game that sets a performance configuration the console refuses goes on instead of closing (#161).\n- Modules a game loads while it runs get the loader's functions too, so their cache storage and other calls are answered (#135, #155).\n- Switch games get their own name as their one argument, instead of none (#165).\n- The image made of a game's modules has a module header of its own, for games that walk over all modules (#166).\n- Buttons are no longer lost to a game that draws without NVN (#144).\n- Add-on content numbered `0100...` is accepted for a game numbered `0400...`, with LayeredFS too (#148).\n\n**Menu**\n- When the previous LayeredFS session can't be put back, the notice names the possible fix and **X** offers it: delete what was left in the title's place and clear the record. It lists what goes, and **Y** confirms, not A (#171).\n- Fragmented files on exFAT USB drives are read directly, without the long stalls (@hellmew, #167).\n\n**Coming from 0...."
