@@ -156,6 +156,42 @@ def infer_install_type(filename: str, configured: str | None) -> str:
     return "nro"
 
 
+SWITCH_DIR_RE = re.compile(
+    r"(?:^|[\s`\"'(:/\\])(?:(?:sdmc|sd):)?/?switch/([A-Za-z0-9._-]+)/",
+    re.IGNORECASE,
+)
+
+
+def infer_install_dir(
+    filename: str,
+    configured: str | None,
+    release_notes: str,
+    base_id: str,
+    entry_id: str,
+) -> str:
+    if configured:
+        s = re.sub(r"(?i)^(?:sdmc|sd):", "", configured.strip()).strip("/\\")
+        if s:
+            return s
+    if filename.lower().endswith(".nro"):
+        for m in SWITCH_DIR_RE.finditer(release_notes or ""):
+            # Skip matches inside URLs like https://github.com/user/switch/blob/...
+            start = m.start()
+            token_start = start
+            while token_start > 0 and release_notes[token_start - 1] not in " \t\r\n`\"'([":
+                token_start -= 1
+            if release_notes[token_start:start].lower().startswith(("http://", "https://")):
+                continue
+            seg = m.group(1)
+            seg_low = seg.lower()
+            if seg.startswith(".") or seg_low == "apps" or seg_low.endswith((".nro", ".ovl", ".zip")):
+                continue
+            return f"switch/{seg}"
+        if entry_id.endswith("-prerelease") and base_id:
+            return f"switch/{base_id}"
+    return ""
+
+
 def compute_sha256(url: str, token: str | None = None) -> tuple[str, int]:
     headers = {"User-Agent": USER_AGENT}
     if token and "github.com" in url:
@@ -309,6 +345,7 @@ def resolve_github_app(
             "author": app.get("author", repo.split("/")[0]),
             "description": description or f"{app['name']} for Nintendo Switch 2.",
             "install_type": infer_install_type(filename, app.get("install_type")),
+            "install_dir": infer_install_dir(filename, app.get("install_dir"), notes, app["id"], entry_id),
             "exclusive_group": app.get("exclusive_group", ""),
             "fork_group": app.get("fork_group", ""),
             "is_fork": is_fork,
@@ -378,6 +415,7 @@ def resolve_gitlab_app(
         except Exception:
             pass
 
+    notes = (release.get("description") or "")[:2000]
     return {
         "id": app["id"],
         "name": app["name"],
@@ -389,12 +427,13 @@ def resolve_gitlab_app(
         "author": app.get("author", repo.split("/")[0]),
         "description": app.get("description", f"{app['name']} for Nintendo Switch 2."),
         "install_type": infer_install_type(filename, app.get("install_type")),
+        "install_dir": infer_install_dir(filename, app.get("install_dir"), notes, app["id"], app["id"]),
         "is_prerelease": False,
         "size": size,
         "checksum": checksum,
         "icon_url": app.get("icon_url", ""),
         "source": f"https://gitlab.com/{repo}",
-        "release_notes": (release.get("description") or "")[:2000],
+        "release_notes": notes,
     }
 
 
