@@ -3,6 +3,8 @@
   "description": "Automated Switch 2 homebrew catalog tracking kaiHEN, hbmenu, MTP tools, utilities, emulators, and ports.",
   "sync_hblist": true,
   "hblist_url": "https://raw.githubusercontent.com/ouncebrew/hblist/main/docs/index.md",
+  "sync_switch2homebrew": true,
+  "switch2homebrew_url": "https://switch2homebrew.com/api/catalog",
   "apps": [
     {
       "id": "kaihen",

@@ -12,14 +12,19 @@ store/catalog.json.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
+import io
 import json
 import os
 import re
+import struct
 import sys
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -28,10 +33,14 @@ USER_AGENT = "switch2-homebrew-manager-catalog-bot/1.0"
 EXCLUDE_ASSET_PATTERNS = [
     re.compile(r"(?i)source"),
     re.compile(r"(?i)debug[-_.]?symbols"),
-    re.compile(r"(?i)(?:^|[-_.])(linux|macos|darwin|win32|win64|windows)(?:[-_.]|$)"),
+    re.compile(r"(?i)^licenses?\.zip$"),
+    re.compile(r"(?i)^update-.*-to-.*\.zip$"),
+    re.compile(r"(?i)(?:^|[-_.])(linux|macos|darwin|win32|win64|windows|x86_64|amd64)(?:[-_.]|$)"),
+    re.compile(r"(?i)(?:^|[-_.])(web|ps5|ps4|wiiu|uwp|android|ios|aroma|portable|companion|vencord|installer)(?:[-_.]|$)"),
     re.compile(r"(?i)_pc\.exe$"),
     re.compile(r"(?i)\.exe$"),
     re.compile(r"(?i)\.dmg$"),
+    re.compile(r"(?i)\.apk$"),
     re.compile(r"(?i)\.AppImage$"),
     re.compile(r"(?i)\.deb$"),
     re.compile(r"(?i)\.pkg\.tar\.zst"),
@@ -42,16 +51,34 @@ EXCLUDE_ASSET_PATTERNS = [
     re.compile(r"(?i)\.pdf$"),
 ]
 
-SWITCH2_PREFERRED = re.compile(r"(?i)(switch2|ns2|nx2|ounce|kaihen|s2)")
+SWITCH2_PREFERRED = re.compile(r"(?i)(switch2|sw2|ns2|nx2|ounce|kaihen|s2)")
+SWITCH1_ONLY = re.compile(r"(?i)(?:switch1|sw1|nx1|atmosphere|nintendoswitch(?!2))")
+BUNDLE_ZIP_RE = re.compile(
+    r"(?i)(?:^|[-_.])(sd|install|bundle|with[-_.]?data|release[-_.]?bundle|complete|full)(?:[-_.]|\.)"
+)
+ZIP_SW2_ROOT_DIRS = {"switch", "kaihen", "s2", "iz2s", "atmosphere", "retroarch"}
+ZIP_SW2_WRAPPER_DIRS = {"sdcard", "sd", "sdmc", "microsd"}
 
 
 def http_get(url: str, headers: dict[str, str] | None = None, timeout: int = 30) -> bytes:
     req_headers = {"User-Agent": USER_AGENT}
     if headers:
         req_headers.update(headers)
-    req = urllib.request.Request(url, headers=req_headers)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+    last_exc: Exception | None = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers=req_headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except urllib.error.HTTPError:
+            raise
+        except Exception as exc:
+            last_exc = exc
+            if attempt < 2:
+                import time
+                time.sleep(1.0 * (attempt + 1))
+    assert last_exc is not None
+    raise last_exc
 
 
 def github_api(path: str, token: str | None) -> Any:
@@ -115,7 +142,79 @@ def parse_hblist(markdown: str) -> list[dict[str, Any]]:
     return entries
 
 
-def pick_best_asset(assets: list[dict[str, Any]], asset_regex: str | None = None) -> dict[str, Any] | None:
+def parse_switch2homebrew(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    """Parse entries from switch2homebrew.com/api/catalog."""
+    entries: list[dict[str, Any]] = []
+    for item in payload.get("entries", []):
+        if item.get("statusGroup") == "reference":
+            continue
+        raw_cat = (item.get("category") or "").lower()
+        if raw_cat == "development":
+            continue
+        links = item.get("links") or []
+        if not links:
+            continue
+
+        repo = None
+        host = None
+        for link in links:
+            url = link.get("url") or ""
+            m_gh = re.search(r"https?://github\.com/([^/\s?#]+/[^/\s?#]+)", url)
+            if m_gh:
+                repo = m_gh.group(1).rstrip("/").removesuffix(".git")
+                host = "github"
+                break
+            m_gl = re.search(r"https?://gitlab\.com/([^/\s?#]+/[^/\s?#]+)", url)
+            if m_gl:
+                repo = m_gl.group(1).rstrip("/").removesuffix(".git")
+                host = "gitlab"
+                break
+        if not repo or not host:
+            continue
+
+        group = (item.get("group") or "").lower()
+        if raw_cat == "emulation":
+            category = "Emulation"
+        elif raw_cat == "ports":
+            category = "Games"
+        elif raw_cat == "media":
+            category = "Streaming" if ("pc, console" in group or "cloud" in group or "stream" in group) else "Media"
+        elif raw_cat == "utilities":
+            if "transfer" in group:
+                category = "Transfer"
+            elif "menus and storefronts" in group:
+                category = "Launchers"
+            else:
+                category = "Tools"
+        else:
+            category = "Tools"
+
+        author = repo.split("/")[0]
+        for credit in item.get("credits") or []:
+            role = (credit.get("role") or "").lower()
+            if role in ("developer", "maintainer", "port", "author") and credit.get("name"):
+                author = credit["name"]
+                break
+
+        name = (item.get("name") or "").strip() or repo.split("/")[1]
+        desc = (item.get("description") or "").strip()
+        entries.append(
+            {
+                "id": slugify(item.get("id") or name),
+                "name": name,
+                "repo": repo,
+                "host": host,
+                "category": category,
+                "author": author,
+                "description": desc or f"{name} for Nintendo Switch 2.",
+                "install_type": "zip_auto",
+                "auto_discovered": True,
+            }
+        )
+    return entries
+
+
+def rank_assets(assets: list[dict[str, Any]], asset_regex: str | None = None) -> list[dict[str, Any]]:
     filtered: list[dict[str, Any]] = []
     for a in assets:
         name = a.get("name", "")
@@ -125,23 +224,104 @@ def pick_best_asset(assets: list[dict[str, Any]], asset_regex: str | None = None
 
     if asset_regex:
         pat = re.compile(asset_regex)
-        for a in filtered:
-            if pat.search(a.get("name", "")):
-                return a
+        matched = [a for a in filtered if pat.search(a.get("name", ""))]
+        if matched:
+            return matched
 
-    # Prefer Switch 2 / Ounce named assets first, then .nro, then .zip, then .ovl
-    def score(a: dict[str, Any]) -> tuple[int, int]:
+    def score(a: dict[str, Any]) -> tuple[int, int, int, int]:
         n = a.get("name", "").lower()
-        ext_score = 3 if n.endswith(".nro") else (2 if n.endswith(".zip") else (1 if n.endswith(".ovl") else 0))
-        if ext_score == 0:
-            return (0, 0)
-        s2_score = 2 if SWITCH2_PREFERRED.search(n) else (0 if "switch1" in n else 1)
-        return (s2_score, ext_score)
+        if n.endswith(".zip"):
+            is_bundle = 1 if BUNDLE_ZIP_RE.search(n) else 0
+            ext_score = 4 if is_bundle else 2
+        elif n.endswith(".nro"):
+            is_bundle = 0
+            ext_score = 3
+        elif n.endswith(".ovl"):
+            is_bundle = 0
+            ext_score = 1
+        else:
+            return (0, 0, 0, 0)
 
-    ranked = sorted(filtered, key=score, reverse=True)
-    if ranked and score(ranked[0])[1] > 0:
-        return ranked[0]
-    return None
+        is_sw1 = bool(SWITCH1_ONLY.search(n))
+        not_sw1 = 0 if is_sw1 else 1
+        s2_score = 2 if SWITCH2_PREFERRED.search(n) else (0 if is_sw1 else 1)
+        return (not_sw1, is_bundle if not_sw1 else 0, s2_score, ext_score)
+
+    ranked = [a for a in filtered if score(a)[3] > 0]
+    ranked.sort(key=score, reverse=True)
+    return ranked
+
+
+def pick_best_asset(assets: list[dict[str, Any]], asset_regex: str | None = None) -> dict[str, Any] | None:
+    ranked = rank_assets(assets, asset_regex)
+    return ranked[0] if ranked else None
+
+
+def zip_names_are_valid_switch2(names: list[str]) -> bool:
+    """Return True if a .zip archive contains Switch 2 homebrew payloads (.nro/.ovl/switch/kaihen)."""
+    has_payload = False
+    has_pc_binary = False
+    for raw in names:
+        p = raw.replace("\\", "/").strip("/")
+        if not p or p.startswith("__MACOSX/"):
+            continue
+        low = p.lower()
+        parts = [seg for seg in low.split("/") if seg]
+        if not parts:
+            continue
+        if low.endswith((".nro", ".ovl")):
+            has_payload = True
+        elif parts[0] in ZIP_SW2_ROOT_DIRS or (len(parts) >= 2 and parts[0] in ZIP_SW2_WRAPPER_DIRS and parts[1] in ZIP_SW2_ROOT_DIRS):
+            has_payload = True
+        elif low.endswith((".exe", ".dll", ".dmg", ".apk", ".appimage")):
+            has_pc_binary = True
+    if has_payload:
+        return True
+    if has_pc_binary:
+        return False
+    return False
+
+
+def validate_remote_zip_tail(url: str, size: int, token: str | None = None) -> bool:
+    """Validate a large (>150 MiB) remote .zip by reading its Central Directory via HTTP Range."""
+    if size <= 0:
+        return False
+    tail_len = min(size, 256 * 1024)
+    start = size - tail_len
+    headers = {"User-Agent": USER_AGENT, "Range": f"bytes={start}-{size - 1}"}
+    if token and "github.com" in url:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            tail = resp.read()
+        eocd_pos = tail.rfind(b"PK\x05\x06")
+        if eocd_pos < 0 or len(tail) - eocd_pos < 22:
+            return False
+        cd_size, cd_offset = struct.unpack_from("<II", tail, eocd_pos + 12)
+        cd_in_tail = cd_offset - start
+        if cd_in_tail >= 0 and cd_in_tail + cd_size <= len(tail):
+            cd_data = tail[cd_in_tail : cd_in_tail + cd_size]
+        elif cd_size <= 4 * 1024 * 1024:
+            headers["Range"] = f"bytes={cd_offset}-{cd_offset + cd_size - 1}"
+            req2 = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req2, timeout=30) as resp2:
+                cd_data = resp2.read()
+        else:
+            return False
+
+        names: list[str] = []
+        pos = 0
+        while pos + 46 <= len(cd_data):
+            if cd_data[pos : pos + 4] != b"PK\x01\x02":
+                break
+            name_len, extra_len, comment_len = struct.unpack_from("<HHH", cd_data, pos + 28)
+            name_bytes = cd_data[pos + 46 : pos + 46 + name_len]
+            names.append(name_bytes.decode("utf-8", errors="replace"))
+            pos += 46 + name_len + extra_len + comment_len
+        return zip_names_are_valid_switch2(names)
+    except Exception:
+        return False
 
 
 def infer_install_type(filename: str, configured: str | None) -> str:
@@ -192,21 +372,48 @@ def infer_install_dir(
     return ""
 
 
-def compute_sha256(url: str, token: str | None = None) -> tuple[str, int]:
+def download_hash_and_validate(
+    url: str,
+    filename: str,
+    validate_zip: bool,
+    token: str | None = None,
+) -> tuple[str, int, bool]:
+    """Download asset, compute SHA-256, and optionally validate .zip Switch 2 contents."""
     headers = {"User-Agent": USER_AGENT}
     if token and "github.com" in url:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
     h = hashlib.sha256()
     size = 0
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        while True:
-            chunk = resp.read(65536)
-            if not chunk:
-                break
-            h.update(chunk)
-            size += len(chunk)
-    return h.hexdigest(), size
+    is_zip = validate_zip and filename.lower().endswith(".zip")
+    tmp = tempfile.SpooledTemporaryFile(max_size=16 * 1024 * 1024) if is_zip else None
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            while True:
+                chunk = resp.read(65536)
+                if not chunk:
+                    break
+                h.update(chunk)
+                size += len(chunk)
+                if tmp is not None:
+                    tmp.write(chunk)
+        valid = True
+        if tmp is not None:
+            tmp.seek(0)
+            try:
+                with zipfile.ZipFile(tmp) as zf:
+                    valid = zip_names_are_valid_switch2(zf.namelist())
+            except zipfile.BadZipFile:
+                valid = False
+        return h.hexdigest(), size, valid
+    finally:
+        if tmp is not None:
+            tmp.close()
+
+
+def compute_sha256(url: str, token: str | None = None) -> tuple[str, int]:
+    digest, size, _ = download_hash_and_validate(url, "", validate_zip=False, token=token)
+    return digest, size
 
 
 SEMVER_RE = re.compile(r"(?i)(?:^|[^0-9])(v?\d+\.\d+(?:\.\d+)*(?:[-_.a-z0-9]*)?)")
@@ -255,28 +462,84 @@ def resolve_github_app(
         return []
 
     asset_regex = app.get("asset_regex")
-    latest_stable: tuple[dict[str, Any], dict[str, Any]] | None = None
-    latest_prerelease: tuple[dict[str, Any], dict[str, Any]] | None = None
+    validate_zips = not bool(asset_regex)
+
+    def select_valid_asset(
+        rel: dict[str, Any], entry_id: str
+    ) -> tuple[dict[str, Any], str, int] | None:
+        """Pick the highest-ranked valid Switch 2 asset from a release, returning (asset, checksum, size)."""
+        ranked = rank_assets(rel.get("assets", []), asset_regex)
+        prev = prev_by_id.get(entry_id) or prev_by_id.get(app["id"])
+        for asset in ranked:
+            download_url = asset["browser_download_url"]
+            filename = asset["name"]
+            tag = clean_release_version(rel.get("tag_name") or "", rel.get("name") or "", filename)
+            size = asset.get("size", 0)
+
+            # Reuse cached hash & prior validation when tag + URL match
+            if prev and prev.get("url") == download_url and prev.get("version") == tag and prev.get("checksum"):
+                return asset, prev["checksum"], prev.get("size", size)
+
+            is_zip = filename.lower().endswith(".zip")
+            if is_zip and validate_zips:
+                if size <= 150 * 1024 * 1024:
+                    if compute_hashes:
+                        try:
+                            print(f"  [hash+check] {entry_id} ({filename})...")
+                            checksum, actual_size, valid = download_hash_and_validate(
+                                download_url, filename, validate_zip=True, token=token
+                            )
+                        except Exception as exc:
+                            print(f"  [warn] download failed for {entry_id} ({filename}): {exc}", file=sys.stderr)
+                            continue
+                        if not valid:
+                            print(f"  [reject-zip] {repo}: {filename} has no Switch 2 payload (.nro/.ovl/switch/kaihen)")
+                            continue
+                        return asset, checksum, actual_size
+                    else:
+                        if not validate_remote_zip_tail(download_url, size, token=token):
+                            print(f"  [reject-zip] {repo}: {filename} has no Switch 2 payload (.nro/.ovl/switch/kaihen)")
+                            continue
+                        return asset, "", size
+                else:
+                    if not validate_remote_zip_tail(download_url, size, token=token):
+                        print(f"  [reject-zip] {repo}: large zip {filename} has no Switch 2 payload")
+                        continue
+                    return asset, "", size
+
+            checksum = ""
+            if compute_hashes and size <= 150 * 1024 * 1024:
+                try:
+                    print(f"  [hash] {entry_id} ({filename})...")
+                    checksum, size = compute_sha256(download_url, token)
+                except Exception as exc:
+                    print(f"  [warn] hash failed for {entry_id}: {exc}", file=sys.stderr)
+            return asset, checksum, size
+        return None
+
+    latest_stable: tuple[dict[str, Any], dict[str, Any], str, int] | None = None
+    latest_prerelease: tuple[dict[str, Any], dict[str, Any], str, int] | None = None
 
     for rel in releases:
-        asset = pick_best_asset(rel.get("assets", []), asset_regex)
-        if not asset:
-            continue
         if rel.get("prerelease"):
             if latest_prerelease is None:
-                latest_prerelease = (rel, asset)
+                picked = select_valid_asset(rel, f"{app['id']}-prerelease")
+                if picked:
+                    latest_prerelease = (rel, picked[0], picked[1], picked[2])
         else:
-            latest_stable = (rel, asset)
-            break
+            picked = select_valid_asset(rel, app["id"])
+            if picked:
+                latest_stable = (rel, picked[0], picked[1], picked[2])
+                break
 
     # If >10 prereleases precede the latest stable release, query /releases/latest directly
     if latest_stable is None and len(raw_releases or []) >= 10:
         try:
             rel = github_api(f"/repos/{repo}/releases/latest", token)
             if rel and not rel.get("draft"):
-                asset = pick_best_asset(rel.get("assets", []), asset_regex)
-                if asset:
-                    latest_stable = (rel, asset)
+                picked = select_valid_asset(rel, app["id"])
+                if picked:
+                    latest_stable = (rel, picked[0], picked[1], picked[2])
         except Exception:
             pass
 
@@ -306,6 +569,8 @@ def resolve_github_app(
     def build_entry(
         release: dict[str, Any],
         asset: dict[str, Any],
+        checksum: str,
+        size: int,
         entry_id: str,
         entry_name: str,
         is_prerelease: bool,
@@ -314,21 +579,6 @@ def resolve_github_app(
         download_url = asset["browser_download_url"]
         filename = asset["name"]
         tag = clean_release_version(release.get("tag_name") or "", release.get("name") or "", filename)
-        size = asset.get("size", 0)
-
-        prev = prev_by_id.get(entry_id)
-        checksum = ""
-        if prev and prev.get("url") == download_url and prev.get("version") == tag and prev.get("checksum"):
-            checksum = prev["checksum"]
-            size = prev.get("size", size)
-        elif compute_hashes:
-            # Cap hash download at 150 MiB to keep CI fast
-            if size <= 150 * 1024 * 1024:
-                try:
-                    print(f"  [hash] {entry_id} ({filename})...")
-                    checksum, size = compute_sha256(download_url, token)
-                except Exception as exc:
-                    print(f"  [warn] hash failed for {entry_id}: {exc}", file=sys.stderr)
 
         notes = (release.get("body") or "").strip()
         if len(notes) > 2000:
@@ -360,22 +610,24 @@ def resolve_github_app(
 
     results: list[dict[str, Any]] = []
     if latest_stable is not None:
-        rel, asset = latest_stable
-        results.append(build_entry(rel, asset, app["id"], app["name"], is_prerelease=False))
+        rel, asset, checksum, size = latest_stable
+        results.append(build_entry(rel, asset, checksum, size, app["id"], app["name"], is_prerelease=False))
         if latest_prerelease is not None:
-            pre_rel, pre_asset = latest_prerelease
+            pre_rel, pre_asset, pre_checksum, pre_size = latest_prerelease
             results.append(
                 build_entry(
                     pre_rel,
                     pre_asset,
+                    pre_checksum,
+                    pre_size,
                     f"{app['id']}-prerelease",
                     f"{app['name']} (Pre-release)",
                     is_prerelease=True,
                 )
             )
     elif latest_prerelease is not None:
-        pre_rel, pre_asset = latest_prerelease
-        results.append(build_entry(pre_rel, pre_asset, app["id"], app["name"], is_prerelease=True))
+        pre_rel, pre_asset, pre_checksum, pre_size = latest_prerelease
+        results.append(build_entry(pre_rel, pre_asset, pre_checksum, pre_size, app["id"], app["name"], is_prerelease=True))
 
     return results
 
@@ -443,6 +695,8 @@ def main() -> int:
     parser.add_argument("--output", default="store/catalog.json", help="Path to output catalog.json")
     parser.add_argument("--no-hash", action="store_true", help="Skip downloading assets to compute SHA-256")
     parser.add_argument("--no-hblist", action="store_true", help="Skip syncing ouncebrew/hblist")
+    parser.add_argument("--no-switch2homebrew", action="store_true", help="Skip syncing switch2homebrew.com")
+    parser.add_argument("--workers", type=int, default=8, help="Concurrent worker threads for release resolution")
     args = parser.parse_args()
 
     sources_path = Path(args.sources)
@@ -483,19 +737,48 @@ def main() -> int:
             except Exception as exc:
                 print(f"[warn] Failed to fetch hblist: {exc}", file=sys.stderr)
 
-    catalog_items: list[dict[str, Any]] = []
-    for app in apps_list:
+    if sources.get("sync_switch2homebrew") and not args.no_switch2homebrew:
+        s2h_url = sources.get("switch2homebrew_url")
+        if s2h_url:
+            try:
+                print(f"[sync] Fetching community catalog: {s2h_url}")
+                payload = json.loads(http_get(s2h_url).decode("utf-8"))
+                discovered = parse_switch2homebrew(payload)
+                added = 0
+                for d in discovered:
+                    if d["repo"].lower() in seen_repos:
+                        continue
+                    base_id = d["id"]
+                    candidate_id = base_id
+                    suffix = 2
+                    while candidate_id.lower() in seen_ids:
+                        candidate_id = f"{base_id}-{suffix}"
+                        suffix += 1
+                    d["id"] = candidate_id
+                    apps_list.append(d)
+                    seen_repos.add(d["repo"].lower())
+                    seen_ids.add(d["id"].lower())
+                    added += 1
+                print(f"[sync] Discovered {added} additional repos from switch2homebrew.com")
+            except Exception as exc:
+                print(f"[warn] Failed to fetch switch2homebrew.com: {exc}", file=sys.stderr)
+
+    def resolve_one(app: dict[str, Any]) -> list[dict[str, Any]]:
         print(f"[check] {app['name']} ({app['repo']})...")
         host = app.get("host", "github")
         if host == "gitlab":
             item = resolve_gitlab_app(app, prev_by_id, compute_hashes=not args.no_hash)
-            items = [item] if item else []
-        else:
-            items = resolve_github_app(app, token, prev_by_id, compute_hashes=not args.no_hash)
-        for item in items:
-            catalog_items.append(item)
-            tag_label = " [pre-release]" if item.get("is_prerelease") else ""
-            print(f"  [ok] {item['id']} @ {item['version']}{tag_label} -> {item['filename']}")
+            return [item] if item else []
+        return resolve_github_app(app, token, prev_by_id, compute_hashes=not args.no_hash)
+
+    catalog_items: list[dict[str, Any]] = []
+    max_workers = max(1, min(args.workers, 16))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
+        for items in executor.map(resolve_one, apps_list):
+            for item in items:
+                catalog_items.append(item)
+                tag_label = " [pre-release]" if item.get("is_prerelease") else ""
+                print(f"  [ok] {item['id']} @ {item['version']}{tag_label} -> {item['filename']}")
 
     # Auto-detect fork & pre-release families: any 2+ apps sharing the same upstream_repo
     # get grouped under fork_group and marked mutually exclusive.

@@ -4,7 +4,7 @@ Automated homebrew catalog for **Nintendo Switch 2** (`kaiHEN` / `ounce-hbmenu` 
 
 ## How It Works
 1. **`sources.json`** defines curated Switch 2 homebrew repositories (such as `kaiHEN`, `Kai-MTP`, `NS2xUSBDirect`, `JKSV-NS2`, `hpak`, `OunceShell`, `ounce-hbmenu`) with optional regex asset filters and install layout hints.
-2. **`update_catalog.py`** merges `sources.json` with newly discovered repositories from [`ouncebrew/hblist`](https://github.com/ouncebrew/hblist), queries the GitHub and GitLab Releases APIs, selects the best Switch 2 `.nro` / `.zip` asset, computes SHA-256 checksums, and writes `catalog.json`.
+2. **`update_catalog.py`** merges `sources.json` with newly discovered repositories from [`ouncebrew/hblist`](https://github.com/ouncebrew/hblist) and the community directory at [`switch2homebrew.com`](https://switch2homebrew.com/) (skipping SDK/development entries and validating `.zip` archives to ensure they contain actual Switch 2 `.nro`/`.ovl`/`switch/`/`kaihen/` payloads), queries the GitHub and GitLab Releases APIs, selects the best Switch 2 `.nro` / `.zip` asset, computes SHA-256 checksums, and writes `catalog.json`.
 3. **GitHub Actions** (`.github/workflows/update-store.yml`) runs automatically every **6 hours** (and whenever `sources.json` changes) and commits updated `catalog.json` entries whenever upstream authors publish new releases.
 
 ## Catalog URL
