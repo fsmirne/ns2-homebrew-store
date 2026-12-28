@@ -119,6 +119,16 @@
       "asset_regex": "(?i)^N-Launcher-.*Switch2\\.zip$"
     },
     {
+      "id": "nuplay",
+      "name": "NUPlay",
+      "repo": "amariscalc/NUPlay",
+      "category": "Launchers",
+      "author": "amariscalc",
+      "description": "A native Nintendo Switch 2 homebrew launcher featuring a unified game library, 11 retro systems, custom cover art, per-game settings, USB MTP, Wi-Fi FTP and Joy-Con 2 mouse support. Built with libounce.",
+      "install_type": "zip_sd_root",
+      "asset_regex": "(?i)^NUPlay-.*-SD\\.zip$"
+    },
+    {
       "id": "nx2-flow",
       "name": "nx2-flow",
       "repo": "Olmectron/nx2-flow",
