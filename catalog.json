@@ -2,7 +2,7 @@
   "schema_version": 1,
   "name": "Switch 2 Homebrew Store (Official)",
   "description": "Automated Switch 2 homebrew catalog tracking kaiHEN, hbmenu, MTP tools, utilities, emulators, and ports.",
-  "updated_at": "2026-12-28T22:09:17Z",
+  "updated_at": "2026-12-29T01:42:09Z",
   "apps": [
     {
       "id": "cemu-nx-by-nagaa95",
@@ -2212,9 +2212,9 @@
       "id": "rb3nx2",
       "name": "Rock Band 3 Deluxe",
       "filename": "RB3Nx2-0.29.0-SD.zip",
-      "url": "https://github.com/Hope-Goblin/RB3Nx2/releases/download/v0.29.0-sd/RB3Nx2-0.29.0-SD.zip",
-      "version": "v0.29.0-sd",
-      "last_update": "2026-12-26",
+      "url": "https://github.com/Hope-Goblin/RB3Nx2/releases/download/v0.29.0-remap-sd/RB3Nx2-0.29.0-SD.zip",
+      "version": "v0.29.0-remap-sd",
+      "last_update": "2026-12-29",
       "category": "Games",
       "author": "Hope-Goblin",
       "description": "A Switch 2 port of the Xbox 360 game. Requires your own game data and the matching Rock Band 3 Deluxe package.",
@@ -2225,11 +2225,11 @@
       "is_fork": false,
       "is_prerelease": false,
       "upstream_repo": "hope-goblin/rb3nx2",
-      "size": 22340079,
-      "checksum": "f9d850be15104f1f269177cfc6530d82bf3596cb01d990ab14fbc2df7a7d5b16",
+      "size": 22348742,
+      "checksum": "5fd4bee991500b1049d40d1ca38c5274178fde75ea37bb6404dc820307512ffe",
       "icon_url": "https://avatars.githubusercontent.com/u/373539218?v=4&s=128",
       "source": "https://github.com/Hope-Goblin/RB3Nx2",
-      "release_notes": "**Download `RB3Nx2-0.29.0-SD.zip` under Assets. No compilation required.** You'll need your own game files and a Switch 2 running kaiHEN.\r\n\r\nBack up your saves before updating. Extract the SD ZIP to the root of your **exFAT SD card**. Merge the `switch` folders if prompted. You should see `/switch/` and `/rb3-game/` side by side.\r\n\r\n## Install Rock Band 3 Deluxe\r\n\r\nUse your own **Xbox 360** disc image (Title ID `45410914`). Allow about **15 GB** free. If you're upgrading, back up `/rb3-game/saves/` first to protect your scores and bands.\r\n\r\n1. Copy your ISO to `/rb3-game/`.\r\n2. Add **one** matching [Deluxe ZIP](https://rb3dx.milohax.org/downloads/) beside it. **Keep this ZIP compressed.** Use `RB3DX-Xbox.zip` for the standard version or `RB3DX-Xbox-CustomCharacters.zip` for experimental custom characters. The tested revision is **r1805**.\r\n3. Hold **R** while starting an installed game to open the Homebrew Menu. Choose **RB3Nx2**, select **Install game** and press **A**. After installation, the launcher offers to remove the ISO and Deluxe ZIP from the card.\r\n\r\n## What's new\r\n\r\nThis version adds song previews and improves audio and menu stability. To disable previews, create an empty file called `/rb3-game/no-previews.flag`.\r\n\r\n**Upgrading from before 0.28.0?** Start the new program once before copying a game or saves into the new folders. Automatic migration requires both `/rb3-game/game/` and `/rb3-game/saves/` to be absent."
+      "release_notes": "**Download `RB3Nx2-0.29.0-SD.zip` under Assets. No compilation required.** This update adds controller remapping. The launcher still displays **0.29.0**.\r\n\r\n## Updating from the previous 0.29.0 release\r\n\r\nBack up `/rb3-game/saves/`, then replace only `/switch/rb3nx2.nro` with the file from this ZIP. Leave `/rb3-game/` in place. You can play without reinstalling the game.\r\n\r\n## Remap your controls\r\n\r\n**Blue and yellow frets reversed?** In the RB3Nx2 launcher, open **Settings → P1 controls**, press **X** to swap blue and yellow, then press **+** to save.\r\n\r\n- Use **L/R** to switch players. Each player can save separate layouts for Gamepad, Guitar and Drums. USB guitars have their own layout.\r\n- Highlight an action, press and release **A**, then press the button you want. The two assignments swap. **Y** resets the current layout. Press **+** to save.\r\n- The launcher keeps its usual controls. Hold **+ and −** together to return to it.\r\n\r\nThis build also improves whammy input for guitars that report it on the right stick. The new controls have been tested on a PC with simulated input. Console and guitar testing is still pending. Xbox 360 instruments still need a compatible way to connect as Switch controllers.\r\n\r\n## First installation\r\n\r\nUse a Switch 2 running kaiHEN and an **exFAT SD card** with about **15 GB free**. You need your own **Xbox 360** copy of Rock Band 3 (Title ID `45410914`).\r\n\r\n1. Extract the **SD ZIP** to the root of your card. Merge folders if prompted. You should see `/switch/` and `/rb3-game/` side by side.\r\n2. Put your ISO and **one** [Xbox 360 Deluxe ZIP](https://rb3dx.milohax.org/downloads/) in `/rb3-game/`, next to `GAME FILES GO HERE.txt`. **Leave the Deluxe ZIP compressed.** Use `RB3DX-Xbox.zip` or `RB3DX-Xbox-CustomCharacters.zip` for experimental custom characters. The tested Deluxe revision is **r1805**.\r\n3. Hold **R** while starting an installed game to open the Homebrew Menu. Open **RB3Nx2**, select **Install game** and press **A**. Once..."
     },
     {
       "id": "scummvm-s2",
@@ -5198,9 +5198,9 @@
       "id": "ouncecontrol",
       "name": "OunceControl",
       "filename": "OunceControl-kaiHEN.zip",
-      "url": "https://github.com/rushinzz/OunceControl/releases/download/v1.0.0/OunceControl-kaiHEN.zip",
-      "version": "v1.0.0",
-      "last_update": "2026-12-26",
+      "url": "https://github.com/rushinzz/OunceControl/releases/download/v1.0.1/OunceControl-kaiHEN.zip",
+      "version": "v1.0.1",
+      "last_update": "2026-12-28",
       "category": "Tools",
       "author": "rushinzz",
       "description": "A controller bridge for Switch 2 with support for USB and Bluetooth gamepads, remapping and multiple controllers.",
@@ -5211,11 +5211,11 @@
       "is_fork": false,
       "is_prerelease": false,
       "upstream_repo": "rushinzz/ouncecontrol",
-      "size": 551669,
-      "checksum": "6b4dfc92203ec7ef24ef51ebd1a24605506817fbe5db48fefddc93f2f1fce13d",
+      "size": 552871,
+      "checksum": "b57b516f79c0b134f3e4bac260244ed6c0a381f5b5a856f11690b6c8461560d9",
       "icon_url": "https://avatars.githubusercontent.com/u/334094543?v=4&s=128",
       "source": "https://github.com/rushinzz/OunceControl",
-      "release_notes": "Initial public release of OunceControl for Nintendo Switch 2 (latest kaiHEN release).\n\nExtract `OunceControl-kaiHEN.zip` to the root of your SD card and launch `ounce-control.nro` from `hbmenu` (Homebrew Menu). See README.md for pairing instructions and supported controllers."
+      "release_notes": "### What's New\n- Added **Xbox Nano Controller** support over wired USB (`045E:0B4E`) and Bluetooth LE (`045E:0B4F`), including Microsoft Swift Pair BLE discovery and 15-byte input report parsing.\n\nExtract `OunceControl-kaiHEN.zip` to the root of your SD card and launch `ounce-control.nro` from `hbmenu`."
     },
     {
       "id": "pkforge-console",
@@ -5313,9 +5313,9 @@
       "id": "pokopia-editor",
       "name": "Pokopia Editor",
       "filename": "z-PlayAsPokemon-Switch2-SD-card-1.9.10.zip",
-      "url": "https://github.com/cycalo/Pokopia-Editor/releases/download/v1.17.0/z-PlayAsPokemon-Switch2-SD-card-1.9.10.zip",
-      "version": "v1.17.0",
-      "last_update": "2026-12-27",
+      "url": "https://github.com/cycalo/Pokopia-Editor/releases/download/v1.18.0/z-PlayAsPokemon-Switch2-SD-card-1.9.10.zip",
+      "version": "v1.18.0",
+      "last_update": "2026-12-29",
       "category": "Tools",
       "author": "cycalo",
       "description": "Inspect and edit a copy of your Pokémon Pokopia save, including inventory, residents and islands. Also manages mods. The Linux and macOS builds are experimental.",
@@ -5330,7 +5330,7 @@
       "checksum": "37f8bee48baf045896880c650d91b7aae78bf44012ea147028ad66361506d74d",
       "icon_url": "https://avatars.githubusercontent.com/u/100048402?v=4&s=128",
       "source": "https://github.com/cycalo/pokopia-editor",
-      "release_notes": "**Pokopia Editor 1.17.0**: habitats you build in the editor now count in the game, and the Recompia launcher gets its own version of the editor. For game 3.0.0 and 2.0.x.\n\n## 🌱 Habitats that count\nHabitats made with **Make a habitat**, or pasted, looked right but the game did not see them as habitats. Now it does:\n- **Walk up to it once** in the game and it is registered. After that you can move a resident in with the editor\n- **Everything is ready:** fires burn, lamps are on, plates have a meal, and small items stand on the table\n- **Fossils, railroad crossings and fishing rods** are put in the one arrangement the game accepts\n- **Tested in the game (3.0.0):** 271 of 277. You still need to add the waterfall for three of them, water for the Marine shop and accessories for the Accessory exhibition. Gourmet's altar was not tested\n\nHabitats pasted or built with an older version: change anything on that island and save to repair the mark that hid copied pieces. If one is still not found, build it again.\n\n## 🚀 Recompia launcher\nThe Save Editor inside the Recompia launcher now has pages of its own instead of a streamed picture:\n- **Smooth 3D Island Map**, drawn by the launcher itself\n- **All pages and map tools**, in the launcher's look\n- It comes with a launcher update, there is nothing to download here\n\n> [!NOTE]\n> Tested on Windows. Linux, Steam Deck and macOS are new and untested: please [report](https://github.com/cycalo/Pokopia-Editor/issues) what you see.\n\n## 🛠️ Also fixed\n- Objects copied without their blocks no longer float one block up\n- The list of changes before saving names residents who moved\n\n## 🧩 Mods\nNo changes since 1.15.0: Play as Pokemon 1.9.11 (emulator and SD card 1.9.10), Unlimited Storage Range 1.4, Resident Battle Stadium 0.1.2.\n\n## 🔄 How to update\nDownload `PokopiaEditor.exe` (Windows), the `.AppImage` (Linux) or the macOS zip (Apple Silicon). The Linux and macOS files are added by GitHub shortly after the release.\n\nThe editor makes a backup e..."
+      "release_notes": "**Pokopia Editor 1.18.0**: give any resident a new home, and bring back the ones who vanished. For game 3.0.0 and 2.0.x.\n\n## 🏡 Choose a home\nOn the **Residents** page, pick someone and click **Choose a home...**:\n- **Any island:** it lists the finished, empty habitats of all your islands\n- **Bring residents back:** the island filter has **Missing from the game**, for residents who are in your save but on no island\n- **Habitats only:** once they are back, moving them into a house is done in the game\n\n> [!NOTE]\n> The game shows at most 50 residents per island at a time. On a crowded island it can take a while before you see them.\n\n## 🛠️ Fixed\n- **Residents moved to an island they had never been on** vanished from the game. Now they show up there. If you lost someone this way, choose a home for them\n- **Loading an older island layout** no longer loses residents who came to the island later\n- Labels on the Residents page no longer overlap in a small window\n\nTested in the game on 3.0.0. On a co-op world, stop the server before you edit, and [tell us](https://github.com/cycalo/Pokopia-Editor/issues) how it went.\n\n## 🚀 Recompia launcher\nIts Save Editor gets the fixes with a launcher update. **Choose a home** is only in this download for now.\n\n## 🧩 Mods\nNo changes since 1.15.0: Play as Pokemon 1.9.11 (emulator and SD card 1.9.10), Unlimited Storage Range 1.4, Resident Battle Stadium 0.1.2.\n\n## 🔄 How to update\nDownload `PokopiaEditor.exe` (Windows), the `.AppImage` (Linux) or the macOS zip (Apple Silicon). The Linux and macOS files are added by GitHub shortly after the release.\n\nThe editor makes a backup each time you save. Something wrong? [Report it](https://github.com/cycalo/Pokopia-Editor/issues)!\n\n---\n<sub>Changes gameplay: yes, all three Recompia mods. In Link Play only Play as Pokemon and Unlimited Storage Range must be on for every player (game 3.0.0 and 2.0.1; Resident Battle Stadium 3.0.0 only).<br>\nrecompia_battle_stadium-0.1.2.pkmod sha256 `89dd3d783a78f68ecfd..."
     },
     {
       "id": "ps5-savesync",
