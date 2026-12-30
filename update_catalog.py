@@ -187,6 +187,65 @@ def extract_hpak_release_metadata(release: dict[str, Any]) -> dict[str, Any]:
     return meta
 
 
+def parse_brewstore(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    """Parse entries from HerXayah/brewstore-repo catalog.json."""
+    cat_map = {
+        "game": "Games",
+        "games": "Games",
+        "port": "Games",
+        "ports": "Games",
+        "emulator": "Emulation",
+        "emulators": "Emulation",
+        "emulation": "Emulation",
+        "tool": "Tools",
+        "tools": "Tools",
+        "utility": "Tools",
+        "utilities": "Tools",
+        "system": "System",
+        "launcher": "Launchers",
+        "launchers": "Launchers",
+        "store": "Stores",
+        "stores": "Stores",
+        "media": "Media",
+        "streaming": "Streaming",
+        "transfer": "Transfer",
+        "plugin": "Plugins",
+        "plugins": "Plugins",
+        "library": "Libraries",
+        "libraries": "Libraries",
+    }
+    entries: list[dict[str, Any]] = []
+    for pkg in payload.get("packages") or []:
+        if not isinstance(pkg, dict):
+            continue
+        url = (pkg.get("url") or pkg.get("download_url") or "").strip()
+        m_gh = re.search(r"https?://github\.com/([^/\s]+/[^/\s#?]+)", url, re.I)
+        if not m_gh:
+            continue
+        repo = m_gh.group(1).rstrip("/").removesuffix(".git")
+        raw_cat = (pkg.get("category") or "").strip().lower()
+        if raw_cat in ("development", "sdk", "dev"):
+            continue
+        category = cat_map.get(raw_cat, raw_cat.title() if raw_cat else "Tools")
+        name = (pkg.get("title") or pkg.get("name") or repo.split("/")[-1]).strip()
+        entry_id = slugify(pkg.get("name") or name)
+        entry: dict[str, Any] = {
+            "id": entry_id,
+            "name": name,
+            "repo": repo,
+            "host": "github",
+            "category": category,
+            "author": (pkg.get("author") or repo.split("/")[0]).strip(),
+            "description": (pkg.get("description") or f"{name} for Nintendo Switch 2.").strip(),
+            "install_type": "zip_auto",
+        }
+        target_dir = normalize_sd_path(pkg.get("target") or "")
+        if target_dir:
+            entry["install_dir"] = target_dir
+        entries.append(entry)
+    return entries
+
+
 def fetch_hpak_repos(repo_urls: list[str]) -> list[dict[str, Any]]:
     """Fetch packages from one or more hpak repo.json URLs."""
     packages: list[dict[str, Any]] = []
@@ -807,6 +866,7 @@ def main() -> int:
     parser.add_argument("--no-hash", action="store_true", help="Skip downloading assets to compute SHA-256")
     parser.add_argument("--no-hblist", action="store_true", help="Skip syncing ouncebrew/hblist")
     parser.add_argument("--no-switch2homebrew", action="store_true", help="Skip syncing switch2homebrew.com")
+    parser.add_argument("--no-brewstore", action="store_true", help="Skip syncing HerXayah/brewstore-repo")
     parser.add_argument("--no-hpak", action="store_true", help="Skip syncing hpak repositories")
     parser.add_argument("--workers", type=int, default=8, help="Concurrent worker threads for release resolution")
     args = parser.parse_args()
@@ -874,6 +934,32 @@ def main() -> int:
                 print(f"[sync] Discovered {added} additional repos from switch2homebrew.com")
             except Exception as exc:
                 print(f"[warn] Failed to fetch switch2homebrew.com: {exc}", file=sys.stderr)
+
+    if sources.get("sync_brewstore") and not args.no_brewstore:
+        bs_url = sources.get("brewstore_url")
+        if bs_url:
+            try:
+                print(f"[sync] Fetching Brewstore catalog: {bs_url}")
+                payload = json.loads(http_get(bs_url).decode("utf-8"))
+                discovered = parse_brewstore(payload)
+                added = 0
+                for d in discovered:
+                    if d["repo"].lower() in seen_repos:
+                        continue
+                    base_id = d["id"]
+                    candidate_id = base_id
+                    suffix = 2
+                    while candidate_id.lower() in seen_ids:
+                        candidate_id = f"{base_id}-{suffix}"
+                        suffix += 1
+                    d["id"] = candidate_id
+                    apps_list.append(d)
+                    seen_repos.add(d["repo"].lower())
+                    seen_ids.add(d["id"].lower())
+                    added += 1
+                print(f"[sync] Discovered {added} additional repos from Brewstore")
+            except Exception as exc:
+                print(f"[warn] Failed to fetch Brewstore catalog: {exc}", file=sys.stderr)
 
     def resolve_one(app: dict[str, Any]) -> list[dict[str, Any]]:
         print(f"[check] {app['name']} ({app['repo']})...")
