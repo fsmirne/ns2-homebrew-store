@@ -2,15 +2,15 @@
   "schema_version": 1,
   "name": "Switch 2 Homebrew Store (Official)",
   "description": "Automated Switch 2 homebrew catalog tracking kaiHEN, hbmenu, MTP tools, utilities, emulators, and ports.",
-  "updated_at": "2026-12-29T23:22:26Z",
+  "updated_at": "2026-12-30T03:19:19Z",
   "apps": [
     {
       "id": "cemu-nx-by-nagaa95",
       "name": "Cemu-nx by NaGaa95",
-      "filename": "cemu-nx2.nro",
-      "url": "https://github.com/NaGaa95/Cemu-nx/releases/download/1.3.6/cemu-nx2.nro",
-      "version": "1.3.6",
-      "last_update": "2026-12-17",
+      "filename": "UAM-Deko-Shaders-Pack.zip",
+      "url": "https://github.com/NaGaa95/Cemu-nx/releases/download/shader-packs-v2/UAM-Deko-Shaders-Pack.zip",
+      "version": "shader-packs-v2",
+      "last_update": "2026-12-30",
       "category": "Emulation",
       "author": "NaGaa95",
       "description": "NaGaa95’s Wii U emulator port provides a dedicated native Switch 2 build. It requires your own Wii U game files. TheAJLive maintains a separate fork.",
@@ -21,11 +21,11 @@
       "is_fork": true,
       "is_prerelease": false,
       "upstream_repo": "cemu-project/cemu",
-      "size": 152908150,
-      "checksum": "6b68a51020719cec07b4d7e0bdec431c542c5a8f306a66a4a03306a803ebdd9c",
+      "size": 543615865,
+      "checksum": "",
       "icon_url": "https://avatars.githubusercontent.com/u/38852591?v=4&s=128",
       "source": "https://github.com/NaGaa95/Cemu-nx",
-      "release_notes": "## Cemu-nx 1.3.6\r\n\r\n- Merged the latest Cemu updates.\r\n- LSFG frame generation overhaul with Adaptive and Fixed (2x–4x) modes, improved frame pacing, lower GPU overhead, and Switch 2 FP16 support.\r\n- Added MAKO Spatial Scaler and MAKO SMAA.\r\n- Reorganized launcher settings."
+      "release_notes": "Precompiled shader caches for Cemu-nx 1.3.7 and later: Deko3D (Switch) and Drako3D (Switch 2)."
     },
     {
       "id": "cemu-nx2",
@@ -1453,9 +1453,9 @@
       "id": "hp2-nx2",
       "name": "HP2-NX2",
       "filename": "hp2-nx2-release-bundle.zip",
-      "url": "https://github.com/cyberpunkych/hp2-nx2/releases/download/v1.0.2/hp2-nx2-release-bundle.zip",
-      "version": "v1.0.2",
-      "last_update": "2026-12-25",
+      "url": "https://github.com/cyberpunkych/hp2-nx2/releases/download/v1.0.3/hp2-nx2-release-bundle.zip",
+      "version": "v1.0.3",
+      "last_update": "2026-12-30",
       "category": "Games",
       "author": "cyberpunkych",
       "description": "Switch 2 build of Flipendo for Harry Potter and the Chamber of Secrets.",
@@ -1466,11 +1466,11 @@
       "is_fork": false,
       "is_prerelease": false,
       "upstream_repo": "cyberpunkych/hp2-nx2",
-      "size": 10210331,
-      "checksum": "e78d926946698c395aaa69980e5b0da3e142870d4f37c3e572a7c1fc5cf4f3cb",
+      "size": 10226780,
+      "checksum": "62c988acd7d8ce5d4d59a995838267420a5ec535e51a6c428ceeaaf19fed8b56",
       "icon_url": "https://avatars.githubusercontent.com/u/1083975?v=4&s=128",
       "source": "https://github.com/cyberpunkych/hp2-nx2",
-      "release_notes": "Playable Switch 2 NRO for Flipendo / Harry Potter and the Chamber of Secrets. You must supply your own game files. This release contains no maps, packages, music, textures, movies, or other purchased game data.\n\nThis tag replaces the NRO published as v1.0.1. The earlier v1.0.0 and v1.0.1 tags are left unchanged.\n\n## Assets\n\n| File | Purpose |\n| --- | --- |\n| `Flipendo-HP2-Switch2.nro` | Playable homebrew binary. SHA-256 `30b461f05fca1523de6eb5d673ca2b7043b855577bb6376f04c4ba7112df7f68` (26435408 bytes). |\n| `SHA256SUMS` | Checksums for the NRO and README. |\n| `README.md` | Game-file layout, SD card paths, build, and run steps. |\n| `hp2-nx2-release-bundle.zip` | The same NRO, checksums, and README in one archive. |\n\nRomfs inside the NRO holds original SurrealEngine UI resources (`SurrealEngine.pk3` and Noto fonts) and the copyright splash, not game data.\n\n## This build\n\n- Commit `848fe03ca5dffa7f28c63e75deb07eb5d024ef7d` on `main`\n- SD log writes stay off unless `sdmc:/switch/flipendo2/SurrealEngine/Settings.json` has `\"EnableLogging\": true`\n- A missing `EnableLogging` field is treated as `false`. With that default the NRO writes no `startup.log`, `SE-Log-LastRun.txt`, or crash log\n- If `Settings.json` is missing, the NRO creates it with `\"ShowFpsCounter\": false` and `\"EnableLogging\": false`\n- A missing `ShowFpsCounter` field is treated as `false`\n- The FPS counter and FPS graph stay hidden unless `Settings.json` has `\"ShowFpsCounter\": true`\n- If `sdmc:/switch/flipendo2/SurrealEngine/Settings.json` is missing, or `Games.SearchList` is empty, the NRO uses `\"SearchList\": [\"sdmc:/switch/flipendo2/games/HP2\"]`\n- Copy your own HP2 install to `sdmc:/switch/flipendo2/games/HP2/`\n- Runtime files stay under `sdmc:/switch/flipendo2`\n- Launch shows an English copyright splash naming cyberpunkych and https://github.com/cyberpunkych/hp2-nx2\n- The copyright splash shows `Press A to continue` and stays until A is pressed. That A opens the HP2 front end: save slots, Options, and ..."
+      "release_notes": "Fixes lost castle progress in Harry Potter and the Chamber of Secrets on Switch 2. You must supply your own game files. This release contains no maps, packages, music, textures, movies, or other purchased game data.\n\n## What changed since 1.0.2\n\n**The castle and grounds now remember what you did.** Before, the files that hold the state of the levels you revisit (opened chests, scenes already played) could be saved empty. After leaving and returning, or after loading a save, those levels started over.\n\n- These files are now written in full and checked before they replace the old ones.\n- If a write fails or is cut short, the previous file is kept.\n- If saving the game fails, the slot keeps the level state that belongs to its last good save.\n- The picture of a save slot is written the same way.\n\n**README correction:** the game executable must be `System/Game.exe`. Earlier READMEs also named `HP2.exe`, but the game does not accept that name.\n\n## Testing\n\n- In test saves made with this file on a Switch 2, the castle files and the slot picture were complete, not empty.\n- The save code is the same as in the original Switch port. It was tested on a Switch 2: an opened chest and a played scene were kept after leaving and returning, and after restarting the game and loading the save.\n- 54 desktop tests pass on this source.\n- A full playthrough and docked mode have no recorded test. FPS was not measured.\n\n## Updating from 1.0.2\n\n- Replace `Flipendo-HP2-Switch2.nro` on the SD card. Your saves and settings stay where they are.\n- Level state that an earlier version already lost cannot be restored. Those levels start fresh once, then keep their state.\n\n## Assets\n\n| File | Purpose |\n| --- | --- |\n| `Flipendo-HP2-Switch2.nro` | Playable homebrew binary. SHA-256 `2476ac0840d9d4ff02ccae2a30c0ef497c321d42b02be825232a70cbc64213d9` (26464080 bytes). |\n| `SHA256SUMS` | Checksums for the NRO and README. |\n| `README.md` | Game-file layout, SD card paths, build, and run steps. |\n| `hp2-nx..."
     },
     {
       "id": "izdoom",
@@ -4071,9 +4071,9 @@
       "id": "civ-autoloader",
       "name": "Civ-Autoloader",
       "filename": "Civ-Autoloader-S2.nro",
-      "url": "https://github.com/SeanHeuc/Civ-Autoloader/releases/download/v1.7.7-beta/Civ-Autoloader-S2.nro",
-      "version": "v1.7.7-beta",
-      "last_update": "2026-12-29",
+      "url": "https://github.com/SeanHeuc/Civ-Autoloader/releases/download/v1.7.8-beta/Civ-Autoloader-S2.nro",
+      "version": "v1.7.8-beta",
+      "last_update": "2026-12-30",
       "category": "System",
       "author": "SeanHeuc",
       "description": "Fully automatic Civ VII autoloader for Switch 2: one-time save install, then Load Game boots kaiHEN.",
@@ -4085,10 +4085,10 @@
       "is_prerelease": false,
       "upstream_repo": "seanheuc/civ-autoloader",
       "size": 3166988,
-      "checksum": "e88ec5fb5fa5f7bc35862fb73ea86066a7e789ef80289cca32e45a798d366d98",
+      "checksum": "fa73ffe76b7bb349f2a5a0fa13a50a21a2eb24fbc0a1b1e3435b9f83f6ebbc44",
       "icon_url": "https://avatars.githubusercontent.com/u/866155?v=4&s=128",
       "source": "https://github.com/SeanHeuc/Civ-Autoloader",
-      "release_notes": "## kaiHEN compatibility\r\n\r\n- **Minimum:** kaiHEN 20261127.1. **Recommended:** our [kaiHEN fork](https://github.com/SeanHeuc/kaihen/releases/latest).\r\n- kaiHEN is **not bundled**: copy its `sdcard/` contents to the SD card root (`/kaihen/bin/bootstrap.bin` or `/kaihen/bootstrap.bin`).\r\n\r\n## What's changed\r\n\r\n- **Faster RO donor:** policy read live from RO CodeFS (no preset hex); donor cached as one package `/kaihen/cache/ro-donor.nsp` and reused on later boots with zero writes and zero commits. Nothing written to SD-root `/main` or `/main.npdm`.\r\n- **Less wasted startup work:** fewer IPC and ROP memory calls in the chain; temporary domain objects closed cleanly after policy read.\r\n- **Millisecond log timestamps** (`HH:MM:SS.mmm`) on the panel and in `tcp-payload.py`.\r\n\r\nInstall and flashing instructions are in [`README.md`](https://github.com/SeanHeuc/Civ-Autoloader/blob/1.7.7/README.md)."
+      "release_notes": "## kaiHEN compatibility\r\n\r\n- **Minimum:** kaiHEN 20261127.1.\r\n- **Recommended:** official [kaiHEN latest](https://github.com/ouncebrew/kaihen/releases/latest).\r\n- kaiHEN is **not bundled**: copy its `sdcard/` contents to the SD card root. Note: in official kaiHEN `1.0.0` zip, `bootstrap.bin` is only at the zip root — move it to `/kaihen/bin/bootstrap.bin` on the SD card.\r\n\r\n## What's changed\r\n\r\n- **Better failure diagnostics in normal mode:** bootstrap timeout now prints partial `BOOT-TRACE` and the stuck op/result; failure reports include a short stage summary and SD plugin/cache list.\r\n- **Safer and clearer failure recovery:** default bootstrap timeout reduced to 20s; when bootstrap is still running or retirement is not clean, handles and cache state are left untouched rather than torn down. Messages now state clearly when it is likely a kaihen/SD issue, whether console/save are safe, and how to restart safely. Temporary domain objects closed after policy read.\r\n\r\n\r\nInstall and flashing instructions are in [`README.md`](https://github.com/SeanHeuc/Civ-Autoloader/blob/1.7.8/README.md)."
     },
     {
       "id": "hpak",
@@ -5215,7 +5215,7 @@
       "checksum": "c021af31850c99b58c1abe2b504d840636d343617bd72ddce57e7fdc6107fd64",
       "icon_url": "https://avatars.githubusercontent.com/u/6467366?v=4&s=128",
       "source": "https://github.com/ppkantorski/nx-ovlloader",
-      "release_notes": "## **List of Changes**\r\n1. **Nintendo Switch 2 support.**\r\n    - nx-ovlloader now runs on Switch 2 as a kaiHEN plugin (**kaiHEN v1.0.0 or later**).\r\n        - Use `nx-ovlloader.zip` for Switch 1 and `nx-ovlloader-ounce.zip` for Switch 2.\r\n    - Only overlays built for Switch 2 are loaded. Any other overlay returns you to the overlay menu.\r\n    - The heap is **48 MB** by default, and can be set from **32 to 64 MB** with Ultrahand's Overlay Memory slider. It changes without a restart.\r\n    - Ultrahand Reload is now on Switch 2 too. It restarts the loader from the homebrew menu, or starts it if it was stopped.\r\n    - **Side-note:** Early Switch 2 test builds were named `ovll`. If one is still on your SD card, delete it.\r\n2. **New default heap sizes (Switch 1).**\r\n    - **HOS 23.0.0+** and **HOS 19.x** now use **10 MB** by default (was 6 MB), which full color needs. Other firmware is unchanged.\r\n    - A size you already chose in Ultrahand stays.\r\n    - If the system can't give the size asked for, the loader now starts with a smaller heap instead of a fatal error.\r\n3. **Crash recovery.**\r\n    - An overlay that crashes no longer takes the overlay system down with it. The loader restarts itself, and Ultrahand opens again.\r\n    - If the overlay menu itself crashes within 10 seconds of the loader starting, it isn't restarted, so a damaged `ovlmenu.ovl` can't restart forever.\r\n4. **Overlays that won't load.**\r\n    - An overlay that is missing, incomplete or still being copied is tried twice more, then you're returned to the overlay menu.\r\n    - On Switch 1, an overlay too large for the heap now returns you to the overlay menu instead of a fatal error.\r\n5. **Bug fixes.**\r\n    - An empty `heap_size.bin` no longer makes the loader restart after every overlay (Switch 1).\r\n6. **Building.**\r\n    - `make nx` builds for Switch 1 and `make ounce` for Switch 2. Add `dist` to either for its release zip.\r\n    - Ultrahand Reload for both consoles now comes from [nx-ovlreloader](https:/..."
+      "release_notes": "## **List of Changes**\r\n1. **Nintendo Switch 2 support.**\r\n    - nx-ovlloader now runs on Switch 2 as a kaiHEN plugin (**kaiHEN v1.0.0 or later**).\r\n        - Use `nx-ovlloader.zip` for Switch 1 and `nx-ovlloader-ounce.zip` for Switch 2.\r\n    - Only overlays built for Switch 2 are loaded. Any other overlay returns you to the overlay menu.\r\n    - The heap is **48 MB** by default, and can be set from **32 to 64 MB** with Ultrahand's Overlay Memory slider. It changes without a restart.\r\n    - Ultrahand Reload is now on Switch 2 too. It restarts the loader from the homebrew menu, or starts it if it was stopped.\r\n    - **Side-note:** Early Switch 2 test builds were named `ovll`. If one is still on your SD card, delete it.\r\n2. **New default heap sizes (Switch 1).**\r\n    - **HOS 23.0.0+** and **HOS 19.x** now use **10 MB** by default (was 6 MB), which full color needs. Other firmware is unchanged.\r\n    - A size you already chose in Ultrahand stays.\r\n    - If the system can't give the size asked for, the loader now starts with a smaller heap instead of a fatal error.\r\n3. **Crash recovery.**\r\n    - An overlay that crashes no longer takes the overlay system down with it. The loader restarts itself, and Ultrahand opens again.\r\n    - If the overlay menu itself crashes within 10 seconds of the loader starting, it isn't restarted, so a damaged `ovlmenu.ovl` can't restart forever.\r\n4. **Overlays that won't load.**\r\n    - An overlay that is missing, incomplete or still being copied is tried twice more, then you're returned to the overlay menu.\r\n    - On Switch 1, an overlay too large for the heap now returns you to the overlay menu instead of a fatal error.\r\n5. **Bug fixes.**\r\n    - An empty `heap_size.bin` no longer makes the loader restart after every overlay (Switch 1).\r\n    - The loader no longer restarts in an endless loop on firmware below 9.0.0, or when `ovlmenu.ovl` is missing.\r\n        - This could crash the console at boot (Switch 1).\r\n6. **Building.**\r\n    - `make nx`..."
     },
     {
       "id": "nx2-amiibo",
@@ -5851,7 +5851,7 @@
       "install_type": "zip_auto",
       "install_dir": "",
       "exclusive_group": "theeteempire/sw2store",
-      "fork_group": "",
+      "fork_group": "theeteempire/sw2store",
       "is_fork": false,
       "is_prerelease": false,
       "upstream_repo": "theeteempire/sw2store",
@@ -5860,6 +5860,29 @@
       "icon_url": "https://avatars.githubusercontent.com/u/9290419?v=4&s=128",
       "source": "https://github.com/theeteempire/sw2store",
       "release_notes": "Unified connection dashboard with original throughput counters and animated bars; guarded exclusive USB and Wi-Fi switching; separate activity histories; expanded scrollable log; new list and details views, category drawer and sort picker; polished glossy surfaces, new application icon and unified install, download, delete and self-update progress screens. Existing transfer engines preserved. Open LAN is the fresh-install default; enable password protection on shared networks. Built and checked in CI; physical Switch 2 touch, speed, and connection switching still require hardware validation."
+    },
+    {
+      "id": "sw2-store-prerelease",
+      "name": "SW2 Store (Pre-release)",
+      "filename": "allnrostore.nro",
+      "url": "https://github.com/theeteempire/allnrostore/releases/download/v6.0.4/allnrostore.nro",
+      "version": "v6.0.4",
+      "last_update": "2026-12-30",
+      "category": "Tools",
+      "author": "theeteempire",
+      "description": "Independent homebrew store by theeteempire for Nintendo Switch 2. Browse and install releases from its community catalog, check for updates, and verify downloads before installation.",
+      "install_type": "zip_auto",
+      "install_dir": "switch/allnrostore",
+      "exclusive_group": "theeteempire/sw2store",
+      "fork_group": "theeteempire/sw2store",
+      "is_fork": false,
+      "is_prerelease": true,
+      "upstream_repo": "theeteempire/sw2store",
+      "size": 1251736,
+      "checksum": "219bb24fafcb3d7e9a66523d6ba9ab1c2c3c9674ceeb6c6cce35068091853e21",
+      "icon_url": "https://avatars.githubusercontent.com/u/9290419?v=4&s=128",
+      "source": "https://github.com/theeteempire/sw2store",
+      "release_notes": "Native Orbit Compact across all six sections, interactive rail and logo, app details and X filters, four file layouts, directional transfer history, battery and clock, downloads and diagnostics, settings and themes. Removes legacy UI and retired plug-in entries. Preserves Orbit LAN 7777 and USB/Wi-Fi transport code. CI native build, host navigation and storage tests, connection tests and large MTP boundary/hash tests passed. Homebrew package ZIP extracts to switch/allnrostore/allnrostore.nro. Native logical framebuffer is 1280x720. Hardware testing, actual 120 Hz/4K performance and live Remote View remain unverified. Published as a manual-install preview; stable automatic updates remain unchanged."
     },
     {
       "id": "switch2-display",
@@ -5957,9 +5980,9 @@
       "id": "switch2-hbmenu-home",
       "name": "Switch2 HBmenu Home",
       "filename": "hbmenu.nro",
-      "url": "https://github.com/ImDella/Switch2-HBmenu-Home/releases/download/v2.2.1/hbmenu.nro",
-      "version": "v2.2.1",
-      "last_update": "2026-12-09",
+      "url": "https://github.com/ImDella/Switch2-HBmenu-Home/releases/download/v3.0.1/hbmenu.nro",
+      "version": "v3.0.1",
+      "last_update": "2026-12-30",
       "category": "Tools",
       "author": "ImDella",
       "description": "A Home Menu-style application launcher by ImDella for Nintendo Switch 2, with a software grid, light and dark themes, and display and audio settings.",
@@ -5970,11 +5993,11 @@
       "is_fork": false,
       "is_prerelease": false,
       "upstream_repo": "imdella/switch2-hbmenu-home",
-      "size": 23219491,
-      "checksum": "d053e9d620b7fe7497c0ef78803391dd9e6660fce20ed03156e94e097fac1410",
+      "size": 23248163,
+      "checksum": "6e20a1dfc8bd447a402d4b52e9e2de68ee9eb4219e7d1ecd953c40187f30d29c",
       "icon_url": "https://avatars.githubusercontent.com/u/179328208?v=4&s=128",
       "source": "https://github.com/ImDella/Switch2-HBmenu-Home",
-      "release_notes": "## What's Fixed in v2.2.1\r\n\r\n- **FFmpeg Crash Fix:** Properly zero-initialized `AVChannelLayout` structs before `av_channel_layout_copy()` to eliminate potential undefined behavior / random crashes when opening boot video audio streams.\r\n- **Clean First Frame (Vulkan):** Deferred Boot Video frame 0 texture upload into the first render frame so Vulkan's `resetUploads()` no longer discards it (fixes black flash / glitch on the opening frame).\r\n- **Smoother Playback:** Expanded packet queues and prevented cross-queue demux stalls between audio and video streams on clips with uneven interleaving.\r\n- **Silent Boot Video BGM Mute:** Background music now stays muted while silent or audio-disabled boot videos are playing and resumes cleanly once the clip ends or is skipped.\r\n\r\n### Installation\r\n1. Back up your existing `sdmc:/hbmenu.nro`.\r\n2. Copy the new `hbmenu.nro` to the root of your microSD card (`sdmc:/hbmenu.nro`)."
+      "release_notes": "## What's New & Fixed in v3.0.1\r\n\r\n- **Clean Exit Fix:** Exiting Homebrew Menu with **`+`** or the **Exit** pill now sets `__nx_applet_exit_mode = 1`, eliminating the Switch 2 *\"The software was closed because an error occurred\"* dialog while keeping `.nro` launches untouched.\r\n- **Draggable Scrollbars:** Added subtle, Windows-style touch-draggable scrollbars (horizontal on the Carousel; vertical on All Software Grid, Groups, Settings, and Plugins) — shown only when content extends off-screen, with accent highlight while dragging and a **`Show` / `Hidden`** toggle in **Settings → Appearance → Scrollbars**.\r\n- **Touch Free-Scroll Fix:** Dragging via touch (or tapping empty space) no longer snaps back to the previously selected tile.\r\n- **Grid Down Navigation Fix:** Pressing **Down** on a row above an incomplete last row (in **All Software** and **Groups**) now moves cleanly to the last item on that row instead of skipping straight to the Pill Bar.\r\n\r\n### Installation\r\n1. Back up your existing `sdmc:/hbmenu.nro`.\r\n2. Copy the new `hbmenu.nro` to the root of your microSD card (`sdmc:/hbmenu.nro`)."
     },
     {
       "id": "switch2homebrew-store",
@@ -6066,7 +6089,7 @@
       "checksum": "071f99a583046dd40b7673dfa50c955b2d9607a252771e6da304a6618a6ac2b4",
       "icon_url": "https://avatars.githubusercontent.com/u/6467366?v=4&s=128",
       "source": "https://github.com/ppkantorski/Ultrahand-Overlay",
-      "release_notes": "## **List of Changes**\r\n1. **Nintendo Switch 2 support.**\r\n    - **Important:** Switch 2 requires [kaiHEN](https://github.com/ouncebrew/kaihen) **v1.0.0 or later** (release pending). Update kaiHEN before installing Ultrahand.\r\n    - Ultrahand now runs on Switch 2, as an overlay loaded by kaiHEN's `nx-ovlloader` plugin.\r\n        - Each console has its own download: `sdout.zip` or `ovlmenu.ovl` for Switch 1 and `sdout-ounce.zip` for Switch 2 (Software Update picks the right one).\r\n    - **HiDPI:** the overlay is drawn at 672x1080 instead of 448x720, with the same layout and sharper text. It turns itself off when there isn't enough memory for it (`hidpi` in `config.ini`, default `true`).\r\n    - **Frosted Glass** and full color work with the default Overlay Memory. The glass follows games, the HOME Menu and applets.\r\n    - **Wallpapers** can be 448x720 or 672x1080 (`.rgba`, `.png` and animated `.uaw`).\r\n    - **Hold C to Open** (Settings > Miscellaneous, on by default): holding `C` for half a second opens or closes the overlay. A shorter press still does what it does on the system.\r\n    - **Overlay Memory** goes from 32 to 64 MB (default 48 MB) and changes without a restart. Only sizes that leave the system 16 MB free are listed.\r\n    - **System Information** shows the firmware, the kaiHEN version, the memory's speed, vendor and model, and the storage.\r\n    - Overlays stay off the lock screen by default (`on_lock_screen` in `config.ini`). Notifications posted there wait until it's passed.\r\n    - **Side-note:**\r\n        - Not available on Switch 2: screenshots that include the overlay, hekate and payload reboots (`reboot` is a plain reboot), speedo / IDDQ readings, and the audio patch for a master volume above 100%.\r\n2. **Overlay Memory.**\r\n    - On Switch 1 with HOS 19, or HOS 23 and newer, **Overlay Memory** now defaults to 10 MB, which full color needs. A size you already chose stays.\r\n    - **Side-note:**\r\n        - Switch 1 devs should still be targeting 4 MB (id..."
+      "release_notes": "## **List of Changes**\r\n1. **Nintendo Switch 2 support.**\r\n    - **Important:** Switch 2 requires [kaiHEN](https://github.com/ouncebrew/kaihen) **v1.0.0 or later**. Update kaiHEN before installing Ultrahand.\r\n    - Ultrahand now runs on Switch 2, as an overlay loaded by kaiHEN's `nx-ovlloader` plugin.\r\n        - Each console has its own download: `sdout.zip` or `ovlmenu.ovl` for Switch 1 and `sdout-ounce.zip` for Switch 2 (Software Update picks the right one).\r\n    - **HiDPI:** the overlay is drawn at 672x1080 instead of 448x720, with the same layout and sharper text. It turns itself off when there isn't enough memory for it (`hidpi` in `config.ini`, default `true`).\r\n    - **Frosted Glass** and full color work with the default Overlay Memory. The glass follows games, the HOME Menu and applets.\r\n    - **Wallpapers** can be 448x720 or 672x1080 (`.rgba`, `.png` and animated `.uaw`).\r\n        - [Ultrahand Wallpaper](https://ppkantorski.github.io/Ultrahand-Wallpaper/) can make both. Click **Frame 448 × 720** under the preview to switch to 672x1080.\r\n    - **Hold C to Open** (Settings > Miscellaneous, on by default): holding `C` for half a second opens or closes the overlay. A shorter press still does what it does on the system.\r\n    - **Overlay Memory** goes from 32 to 64 MB (default 48 MB) and changes without a restart. Only sizes that leave the system 16 MB free are listed.\r\n    - **System Information** shows the firmware, the kaiHEN version, the memory's speed, vendor and model, and the storage.\r\n    - Overlays stay off the lock screen by default (`on_lock_screen` in `config.ini`). Notifications posted there wait until it's passed.\r\n    - **Side-note:**\r\n        - Not available on Switch 2: screenshots that include the overlay, hekate and payload reboots (`reboot` is a plain reboot), speedo / IDDQ readings, and the audio patch for a master volume above 100%.\r\n2. **Overlay Memory.**\r\n    - On Switch 1 with HOS 19, or HOS 23 and newer, **Overlay Memory** now default..."
     },
     {
       "id": "ultranx2-updater",
@@ -6325,9 +6348,9 @@
       "id": "ouncevault",
       "name": "OunceVault",
       "filename": "OunceVault_v2b.nro",
-      "url": "https://github.com/345688646789-ui/ounce-vault/releases/download/v2.0.0-b3/OunceVault_v2b.nro",
-      "version": "v2.0.0-b3",
-      "last_update": "2026-12-29",
+      "url": "https://github.com/345688646789-ui/ounce-vault/releases/download/v2.0.0-b4/OunceVault_v2b.nro",
+      "version": "v2.0.0-b4",
+      "last_update": "2026-12-30",
       "category": "Transfer",
       "author": "CATLANTERN",
       "description": "Organize game files, mods, saves and custom covers offline. The built-in MTP server transfers files over USB-C without removing the microSD card.",
@@ -6338,11 +6361,11 @@
       "is_fork": false,
       "is_prerelease": false,
       "upstream_repo": "345688646789-ui/ounce-vault",
-      "size": 3672096,
-      "checksum": "b22ad16389ba2010058ef3fd4f21117357e0dd676bee06d207606946d5be82b4",
+      "size": 3762208,
+      "checksum": "74a6356434e61b76b0adf76a642d04e96aed1542b4f4a378437cd08d2e2f43cb",
       "icon_url": "https://avatars.githubusercontent.com/u/351437912?v=4&s=128",
       "source": "https://github.com/345688646789-ui/ounce-vault",
-      "release_notes": "# OunceVault v2.0.0-b3\n\n**Port made by CATLANTERN with Grok Bot**\n\nOne universal, 100% offline Nintendo Switch 2 homebrew utility for **kaiHEN** — manage games, updates, direct USB-C game streaming, mods, saves, custom covers, forwarders, and plugins over a single USB-C cable (no Wi-Fi, no pulling out the microSD card).\n\n## What's New in v2.0.0-b3\n- **Direct USB-C Switch 1 Streaming:** Stream Switch 1 `.nsp`, `.nsz`, `.xci` and `.xcz` packages directly over USB-C and install them to HOME on NAND or SD Card, without copying the whole dump to the console first. Requires your own `prod.keys` on the console.\n- **Updates & DLC:** Automatically detects base games, including bundled updates and DLC, as well as standalone updates and standalone DLC. Standalone updates and DLC require the base game to be installed on HOME.\n- **Mac App & CLI:** Direct Install now supports all five formats (`.nup`, `.nsp`, `.nsz`, `.xci`, `.xcz`) from the native macOS app, Finder drag-and-drop, and the `direct-install` CLI command. The Mac companion preloads package metadata so the console can install in a single forward pass.\n- **Live `prod.keys` Discovery:** OunceVault automatically looks for `prod.keys` in common locations, then searches the SD card up to 8 levels deep. Adding, moving, or deleting the keys file over USB-C refreshes the app automatically, without restarting it. The discovery is also used for icons, custom covers, and forwarders.\n\nUpdate both the console `OunceVault_v2b.nro` and the Mac app to use direct Switch 1 streaming.\n\n## Downloads & SHA-256\n- **`OunceVault_v2b.nro`** (3,672,096 bytes) — SHA-256: `b22ad16389ba2010058ef3fd4f21117357e0dd676bee06d207606946d5be82b4`\n- **`OunceVault-MTP-Native-Mac.zip`** (1,053,644 bytes) — SHA-256: `a08e28632b9350d7ca71d1bbcdf2912645a81da507b086bbb59cbc22e0a03593`\n\n*Disclaimer: OunceVault does not include or distribute any games, keys, or copyrighted material. Bring your own `prod.keys` and legal backups.*\n\n**Full Changelog:** https://gi..."
+      "release_notes": "## Downloads\n\n- **OunceVault_v2b.nro** — Switch 2 application. Copy it to `user:/project_spider/apps/` or `sdmc:/switch/` and launch it from kaiHEN / the homebrew loader.\n- **OunceVault-MTP-Native-Mac.zip** — Updated native macOS MTP companion. Update both the console app and the Mac companion to use Switch-driven preload negotiation.\n\n## What's new\n\n### Themes and layouts\n- A new **Themes** tab brings together **9 custom themes** and **4 interface layouts**.\n- Added **Cobalt Damask** (PlayStation-inspired) and **Emerald Velvet** (Xbox-inspired).\n- Switch instantly between **Classic**, **Console Cards**, **Command Rail**, and **Bottom Dock**. The selected theme and layout are saved automatically in `ui_settings.cfg`.\n\n### Mini-arcade\n- Five games to play while a USB-C transfer or installation is running: **Space Shooter**, **Breakout**, **Neon Runner**, **Snake**, and touchscreen **Fruit Slice**.\n- Press **Y** during a transfer or installation, or **L3** from the USB (MTP) or Themes tab.\n- Use **L** / **R** or the touchscreen to switch games. A live progress bar shows transfer or installation progress, and high scores are saved in `arcade_scores.cfg`.\n- Leaving the arcade does not stop the installation or USB session.\n\n### USB-C streaming\n- The Switch 2 now inspects game files and requests the preload ranges it needs from the Mac companion. The Mac companion automatically falls back to its previous behavior with older OunceVault builds.\n- The Mac companion now waits up to **30 minutes** for the final chunk, giving large games more time to finish installing to HOME.\n\n### File validation\n- Structural checks detect corrupted or truncated **.nup**, **.nsp**, **.nsz**, **.xci**, and **.xcz** files before installation or streaming, with an explanation of the problem.\n- Fixed a validation error that incorrectly reported readable files as corrupted. Preflight now also displays free storage and `prod.keys` status before reporting a validation failure.\n- Content checksum m..."
     },
     {
       "id": "s2xfer",
