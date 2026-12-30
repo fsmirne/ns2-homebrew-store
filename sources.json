@@ -5,6 +5,11 @@
   "hblist_url": "https://raw.githubusercontent.com/ouncebrew/hblist/main/docs/index.md",
   "sync_switch2homebrew": true,
   "switch2homebrew_url": "https://switch2homebrew.com/api/catalog",
+  "sync_hpak": true,
+  "hpak_repos": [
+    "https://hpak.ouncebrew.org/core/repo.json",
+    "https://hpak.ouncebrew.org/community/repo.json"
+  ],
   "apps": [
     {
       "id": "kaihen",

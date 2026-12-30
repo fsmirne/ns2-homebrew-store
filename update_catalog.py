@@ -107,6 +107,110 @@ def slugify(text: str) -> str:
     return s or "homebrew"
 
 
+def normalize_sd_path(raw: str) -> str:
+    """Normalize an hpak/SD path like 'sdmc:/kaihen/lib/' -> 'kaihen/lib'."""
+    s = (raw or "").strip().replace("\\", "/")
+    s = re.sub(r"(?i)^(sdmc|sd):", "", s)
+    s = s.strip("/")
+    if not s or ".." in s.split("/"):
+        return ""
+    return s
+
+
+def normalize_sd_paths(raw_list: Any) -> list[str]:
+    if not isinstance(raw_list, list):
+        return []
+    out: list[str] = []
+    for item in raw_list:
+        if isinstance(item, str):
+            norm = normalize_sd_path(item)
+            if norm and norm not in out:
+                out.append(norm)
+    return out
+
+
+def parse_hpak_date(raw: str) -> str:
+    """Convert hpak 'DD/MM/YYYY HH:MM' to 'YYYY-MM-DD'."""
+    s = (raw or "").strip()
+    m = re.match(r"^(\d{2})/(\d{2})/(\d{4})", s)
+    if m:
+        return f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+    m2 = re.match(r"^(\d{4}-\d{2}-\d{2})", s)
+    if m2:
+        return m2.group(1)
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def extract_hpak_release_metadata(release: dict[str, Any]) -> dict[str, Any]:
+    """Read optional hpak package.json and icon.png/jpg attached to a GitHub release."""
+    meta: dict[str, Any] = {}
+    assets = release.get("assets") or []
+    pkg_asset = None
+    icon_asset = None
+    for a in assets:
+        name = (a.get("name") or "").lower()
+        if name == "package.json":
+            pkg_asset = a
+        elif name in ("icon.png", "icon.jpg", "icon.jpeg") and icon_asset is None:
+            icon_asset = a
+
+    if icon_asset and icon_asset.get("browser_download_url"):
+        meta["icon_url"] = icon_asset["browser_download_url"]
+
+    if pkg_asset and pkg_asset.get("browser_download_url"):
+        try:
+            pkg = json.loads(http_get(pkg_asset["browser_download_url"], timeout=15).decode("utf-8"))
+            if isinstance(pkg, dict):
+                deps = pkg.get("dependencies")
+                if isinstance(deps, dict):
+                    meta["dependencies"] = {
+                        str(k).strip(): str(v).strip()
+                        for k, v in deps.items()
+                        if str(k).strip()
+                    }
+                req_del = normalize_sd_paths(pkg.get("requiredDeletion") or pkg.get("required_deletions"))
+                if req_del:
+                    meta["required_deletions"] = req_del
+                usr_del = normalize_sd_paths(pkg.get("userDeletion") or pkg.get("user_deletions"))
+                if usr_del:
+                    meta["user_deletions"] = usr_del
+                if isinstance(pkg.get("license"), str) and pkg["license"].strip():
+                    meta["license"] = pkg["license"].strip()
+                if isinstance(pkg.get("screenshots"), list):
+                    meta["screenshots"] = [s for s in pkg["screenshots"] if isinstance(s, str) and s.startswith("http")]
+                if isinstance(pkg.get("video"), str) and pkg["video"].startswith("http"):
+                    meta["video_url"] = pkg["video"]
+                elif isinstance(pkg.get("video_url"), str) and pkg["video_url"].startswith("http"):
+                    meta["video_url"] = pkg["video_url"]
+        except Exception as exc:
+            print(f"  [warn] Failed to parse release package.json: {exc}", file=sys.stderr)
+    return meta
+
+
+def fetch_hpak_repos(repo_urls: list[str]) -> list[dict[str, Any]]:
+    """Fetch packages from one or more hpak repo.json URLs."""
+    packages: list[dict[str, Any]] = []
+    seen_names: set[str] = set()
+    for url in repo_urls:
+        try:
+            print(f"[sync] Fetching hpak repo: {url}")
+            payload = json.loads(http_get(url, timeout=20).decode("utf-8"))
+            base_url = url.rsplit("/", 1)[0]
+            for pkg in payload.get("packages") or []:
+                if not isinstance(pkg, dict):
+                    continue
+                hpak_name = (pkg.get("name") or "").strip()
+                if not hpak_name or hpak_name.lower() in seen_names:
+                    continue
+                seen_names.add(hpak_name.lower())
+                pkg["_repo_base"] = base_url
+                packages.append(pkg)
+            print(f"[sync] Loaded {len(payload.get('packages') or [])} packages from {url}")
+        except Exception as exc:
+            print(f"[warn] Failed to fetch hpak repo {url}: {exc}", file=sys.stderr)
+    return packages
+
+
 def parse_hblist(markdown: str) -> list[dict[str, Any]]:
     """Parse the Markdown table from ouncebrew/hblist/docs/index.md."""
     entries: list[dict[str, Any]] = []
@@ -584,7 +688,10 @@ def resolve_github_app(
         if len(notes) > 2000:
             notes = notes[:1997] + "..."
 
-        return {
+        rel_meta = extract_hpak_release_metadata(release)
+        resolved_icon = rel_meta.get("icon_url") or icon_url or ""
+
+        entry = {
             "id": entry_id,
             "name": entry_name,
             "filename": filename,
@@ -603,10 +710,14 @@ def resolve_github_app(
             "upstream_repo": upstream_repo,
             "size": size,
             "checksum": checksum,
-            "icon_url": icon_url or "",
+            "icon_url": resolved_icon,
             "source": f"https://github.com/{repo}",
             "release_notes": notes,
         }
+        for key in ("dependencies", "required_deletions", "user_deletions", "license", "screenshots", "video_url"):
+            if rel_meta.get(key):
+                entry[key] = rel_meta[key]
+        return entry
 
     results: list[dict[str, Any]] = []
     if latest_stable is not None:
@@ -696,6 +807,7 @@ def main() -> int:
     parser.add_argument("--no-hash", action="store_true", help="Skip downloading assets to compute SHA-256")
     parser.add_argument("--no-hblist", action="store_true", help="Skip syncing ouncebrew/hblist")
     parser.add_argument("--no-switch2homebrew", action="store_true", help="Skip syncing switch2homebrew.com")
+    parser.add_argument("--no-hpak", action="store_true", help="Skip syncing hpak repositories")
     parser.add_argument("--workers", type=int, default=8, help="Concurrent worker threads for release resolution")
     args = parser.parse_args()
 
@@ -779,6 +891,117 @@ def main() -> int:
                 catalog_items.append(item)
                 tag_label = " [pre-release]" if item.get("is_prerelease") else ""
                 print(f"  [ok] {item['id']} @ {item['version']}{tag_label} -> {item['filename']}")
+
+    # Enrich existing catalog entries & add hpak-only packages (libraries, ports, etc.)
+    if sources.get("sync_hpak") and not args.no_hpak:
+        hpak_urls = sources.get("hpak_repos") or []
+        hpak_pkgs = fetch_hpak_repos(hpak_urls)
+        existing_ids = {item["id"].lower() for item in catalog_items}
+
+        def extract_gh_repo(u: str) -> str:
+            m = re.search(r"https?://github\.com/([^/\s]+/[^/\s#?]+)", u or "", re.I)
+            return m.group(1).rstrip("/").removesuffix(".git").lower() if m else ""
+
+        by_gh_repo: dict[str, list[dict[str, Any]]] = {}
+        by_id_map: dict[str, dict[str, Any]] = {}
+        for item in catalog_items:
+            by_id_map[item["id"].lower()] = item
+            gh = extract_gh_repo(item.get("source", ""))
+            if gh:
+                by_gh_repo.setdefault(gh, []).append(item)
+
+        enriched_count = 0
+        added_hpak_count = 0
+        for pkg in hpak_pkgs:
+            hpak_id = (pkg.get("name") or "").strip()
+            gh_repo = extract_gh_repo(pkg.get("url") or pkg.get("source") or "")
+            deps = {
+                str(k).strip(): str(v).strip()
+                for k, v in (pkg.get("dependencies") or {}).items()
+                if str(k).strip()
+            } if isinstance(pkg.get("dependencies"), dict) else {}
+            req_del = normalize_sd_paths(pkg.get("requiredDeletion"))
+            usr_del = normalize_sd_paths(pkg.get("userDeletion"))
+            pkg_license = (pkg.get("license") or "").strip()
+            pkg_install_dir = normalize_sd_path(pkg.get("path") or "")
+            pkg_screenshots = [s for s in (pkg.get("screenshots") or []) if isinstance(s, str) and s.startswith("http")]
+            pkg_video = pkg.get("video") if isinstance(pkg.get("video"), str) and pkg["video"].startswith("http") else ""
+
+            matched: list[dict[str, Any]] = []
+            if hpak_id.lower() in by_id_map:
+                matched = [by_id_map[hpak_id.lower()]]
+            elif gh_repo and gh_repo in by_gh_repo:
+                matched = by_gh_repo[gh_repo]
+
+            if matched:
+                for m in matched:
+                    m["hpak_id"] = hpak_id
+                    if deps and not m.get("dependencies"):
+                        m["dependencies"] = deps
+                    if req_del and not m.get("required_deletions"):
+                        m["required_deletions"] = req_del
+                    if usr_del and not m.get("user_deletions"):
+                        m["user_deletions"] = usr_del
+                    if pkg_license and not m.get("license"):
+                        m["license"] = pkg_license
+                    if pkg_install_dir and not m.get("install_dir"):
+                        m["install_dir"] = pkg_install_dir
+                    if pkg_screenshots and not m.get("screenshots"):
+                        m["screenshots"] = pkg_screenshots
+                    if pkg_video and not m.get("video_url"):
+                        m["video_url"] = pkg_video
+                enriched_count += 1
+            else:
+                dl_url = (pkg.get("source") or pkg.get("direct_url") or "").strip()
+                filename = (pkg.get("file") or "").strip()
+                if not dl_url or not filename:
+                    continue
+                entry_id = slugify(hpak_id)
+                if entry_id in existing_ids:
+                    continue
+                existing_ids.add(entry_id)
+                install_type = "zip_sd_root" if filename.lower().endswith(".zip") else ("nro" if filename.lower().endswith(".nro") else "file")
+                notes_parts = [p for p in [pkg.get("details") or "", pkg.get("changelog") or ""] if p and p != "N/A"]
+                notes = "\n\n".join(notes_parts).strip()[:2000]
+                item: dict[str, Any] = {
+                    "id": entry_id,
+                    "hpak_id": hpak_id,
+                    "name": (pkg.get("title") or hpak_id).strip(),
+                    "filename": filename,
+                    "url": dl_url,
+                    "version": str(pkg.get("version") or "0.0.0").strip(),
+                    "last_update": parse_hpak_date(pkg.get("UpdateDateTime") or pkg.get("updated") or ""),
+                    "category": (pkg.get("category") or "Tools").strip(),
+                    "author": (pkg.get("author") or "Community").strip(),
+                    "description": (pkg.get("description") or f"{hpak_id} for Nintendo Switch 2.").strip(),
+                    "install_type": install_type,
+                    "install_dir": pkg_install_dir,
+                    "exclusive_group": gh_repo,
+                    "fork_group": "",
+                    "is_fork": False,
+                    "is_prerelease": False,
+                    "upstream_repo": gh_repo,
+                    "size": int(pkg.get("size") or 0),
+                    "checksum": (pkg.get("sha256") or "").strip().lower(),
+                    "icon_url": (pkg.get("icon") or "").strip(),
+                    "source": (pkg.get("url") or dl_url).strip(),
+                    "release_notes": notes,
+                }
+                if deps:
+                    item["dependencies"] = deps
+                if req_del:
+                    item["required_deletions"] = req_del
+                if usr_del:
+                    item["user_deletions"] = usr_del
+                if pkg_license:
+                    item["license"] = pkg_license
+                if pkg_screenshots:
+                    item["screenshots"] = pkg_screenshots
+                if pkg_video:
+                    item["video_url"] = pkg_video
+                catalog_items.append(item)
+                added_hpak_count += 1
+        print(f"[sync] hpak: enriched {enriched_count} apps, added {added_hpak_count} new packages")
 
     # Auto-detect fork & pre-release families: any 2+ apps sharing the same upstream_repo
     # get grouped under fork_group and marked mutually exclusive.
