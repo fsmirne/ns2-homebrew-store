@@ -187,33 +187,61 @@ def extract_hpak_release_metadata(release: dict[str, Any]) -> dict[str, Any]:
     return meta
 
 
-def parse_brewstore(payload: dict[str, Any]) -> list[dict[str, Any]]:
-    """Parse entries from HerXayah/brewstore-repo catalog.json."""
-    cat_map = {
+def normalize_category(raw: str, name: str = "", description: str = "") -> str:
+    """Normalize upstream category labels/abbreviations into clean store categories."""
+    cat = (raw or "").strip().lower()
+    text = f"{name} {description}".lower()
+    mapping = {
         "game": "Games",
         "games": "Games",
+        "gam": "Games",
         "port": "Games",
         "ports": "Games",
+        "emu": "Emulation",
         "emulator": "Emulation",
         "emulators": "Emulation",
         "emulation": "Emulation",
         "tool": "Tools",
         "tools": "Tools",
+        "uti": "Tools",
+        "util": "Tools",
         "utility": "Tools",
         "utilities": "Tools",
+        "sys": "System",
         "system": "System",
         "launcher": "Launchers",
         "launchers": "Launchers",
         "store": "Stores",
         "stores": "Stores",
         "media": "Media",
+        "fun": "Media",
+        "stream": "Streaming",
         "streaming": "Streaming",
         "transfer": "Transfer",
-        "plugin": "Plugins",
-        "plugins": "Plugins",
+        "plugin": "System",
+        "plugins": "System",
+        "lib": "Libraries",
         "library": "Libraries",
         "libraries": "Libraries",
     }
+    if cat in ("app", "apps"):
+        if "emulator" in text:
+            return "Emulation"
+        if "ftp" in name.lower() or "mtp" in name.lower():
+            return "Transfer"
+        return "Tools"
+    if cat in ("misc", "miscellaneous"):
+        if any(k in text for k in ("certificate", "tls", "kaihen", "firmware", "system")):
+            return "System"
+        return "Tools"
+    resolved = mapping.get(cat, raw.strip().title() if raw and raw.strip() else "Tools")
+    if resolved == "Tools" and any(k in name.lower() for k in ("ftp", "mtp")):
+        return "Transfer"
+    return resolved
+
+
+def parse_brewstore(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    """Parse entries from HerXayah/brewstore-repo catalog.json."""
     entries: list[dict[str, Any]] = []
     for pkg in payload.get("packages") or []:
         if not isinstance(pkg, dict):
@@ -226,8 +254,9 @@ def parse_brewstore(payload: dict[str, Any]) -> list[dict[str, Any]]:
         raw_cat = (pkg.get("category") or "").strip().lower()
         if raw_cat in ("development", "sdk", "dev"):
             continue
-        category = cat_map.get(raw_cat, raw_cat.title() if raw_cat else "Tools")
         name = (pkg.get("title") or pkg.get("name") or repo.split("/")[-1]).strip()
+        desc = (pkg.get("description") or f"{name} for Nintendo Switch 2.").strip()
+        category = normalize_category(raw_cat, name, desc)
         entry_id = slugify(pkg.get("name") or name)
         entry: dict[str, Any] = {
             "id": entry_id,
@@ -236,7 +265,7 @@ def parse_brewstore(payload: dict[str, Any]) -> list[dict[str, Any]]:
             "host": "github",
             "category": category,
             "author": (pkg.get("author") or repo.split("/")[0]).strip(),
-            "description": (pkg.get("description") or f"{name} for Nintendo Switch 2.").strip(),
+            "description": desc,
             "install_type": "zip_auto",
         }
         target_dir = normalize_sd_path(pkg.get("target") or "")
@@ -1108,6 +1137,13 @@ def main() -> int:
             for m in members:
                 if not m.get("exclusive_group"):
                     m["exclusive_group"] = key
+
+    for item in catalog_items:
+        item["category"] = normalize_category(
+            item.get("category", ""),
+            item.get("name", ""),
+            item.get("description", ""),
+        )
 
     catalog_items.sort(key=lambda x: (x.get("category", ""), x.get("name", "").lower()))
 
