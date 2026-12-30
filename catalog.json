@@ -2,7 +2,7 @@
   "schema_version": 1,
   "name": "Switch 2 Homebrew Store (Official)",
   "description": "Automated Switch 2 homebrew catalog tracking kaiHEN, hbmenu, MTP tools, utilities, emulators, and ports.",
-  "updated_at": "2026-12-30T03:19:19Z",
+  "updated_at": "2026-12-30T03:51:07Z",
   "apps": [
     {
       "id": "cemu-nx-by-nagaa95",
@@ -253,9 +253,11 @@
       "upstream_repo": "azahar-emu/azahar",
       "size": 34447882,
       "checksum": "33ced15bae8b53cfbaaacca011175b3c41863dd8185b12dbab896e6e967cbb31",
-      "icon_url": "https://avatars.githubusercontent.com/u/348304774?v=4&s=128",
+      "icon_url": "https://github.com/wowilookgood/kaizhar/releases/download/2126.2-kaizhar3/icon.jpg",
       "source": "https://github.com/wowilookgood/kaizhar",
-      "release_notes": "An unofficial build of the Azahar 3DS emulator (2126.2) for a Switch 2 running [kaiHEN](https://github.com/ouncebrew/kaihen).\nIt is a fork, not an Azahar release. Report problems to this repository, not to Azahar.\n\n## Changes since 2126.2-kaizhar2\n\n**New**\n\n- Multiplayer (− on the title list): local wireless play through rooms. Host a room, find rooms on your network, or join one by address.\n- Online play through Pretendo, set up once with your own 3DS. The README has the steps and what to do when one fails.\n- A Settings page (L on the title list): pointer options, what a click of the left stick does, Clear caches.\n- The right stick moves a touch pointer in titles that do not use a C-Stick.\n- Every layout is drawn at 4x. Before, only the large top screen layout was.\n- 120 Hz in handheld mode.\n- HTTPS.\n\n**Improved**\n\n- First launches are smoother, and the graphics driver is newer.\n- Handheld mode no longer holds the system's boost mode, so the GPU keeps its clock.\n- With a Joy-Con as a mouse, only ZL and ZR touch. L and R stay L and R.\n\n**Fixed**\n\n- The system's error screen a few seconds after leaving the title list.\n- Pressing both sticks in leaves a title even when it has stopped drawing.\n- A StreetPass write no longer ends the title.\n\n## Updating\n\nReplace `/switch/kaizhar.nro`. Saves, installed titles and the saved layout stay. The first start of each title is slower once, while its shader cache is rebuilt. The log is now `kaizhar_log.txt` (it was `azahar_log.txt`).\n\n## Known issues\n\n- A title's first launch hitches and drops sound briefly while code and shaders are compiled.\n- Encrypted `.cia` files are refused. No camera.\n- Clear caches leaves the graphics driver's shader cache and says the caches were partly cleared. To remove it too, delete the files in `/switch/Kaizhar/ouncevk/shader-cache/`.\n- Pretendo's guide supports official Azahar builds only: report problems with online play in Kaizhar here, not to Pretendo.\n\nMore in the [README](https://github.com/..."
+      "release_notes": "An unofficial build of the Azahar 3DS emulator (2126.2) for a Switch 2 running [kaiHEN](https://github.com/ouncebrew/kaihen).\nIt is a fork, not an Azahar release. Report problems to this repository, not to Azahar.\n\n## Changes since 2126.2-kaizhar2\n\n**New**\n\n- Multiplayer (− on the title list): local wireless play through rooms. Host a room, find rooms on your network, or join one by address.\n- Online play through Pretendo, set up once with your own 3DS. The README has the steps and what to do when one fails.\n- A Settings page (L on the title list): pointer options, what a click of the left stick does, Clear caches.\n- The right stick moves a touch pointer in titles that do not use a C-Stick.\n- Every layout is drawn at 4x. Before, only the large top screen layout was.\n- 120 Hz in handheld mode.\n- HTTPS.\n\n**Improved**\n\n- First launches are smoother, and the graphics driver is newer.\n- Handheld mode no longer holds the system's boost mode, so the GPU keeps its clock.\n- With a Joy-Con as a mouse, only ZL and ZR touch. L and R stay L and R.\n\n**Fixed**\n\n- The system's error screen a few seconds after leaving the title list.\n- Pressing both sticks in leaves a title even when it has stopped drawing.\n- A StreetPass write no longer ends the title.\n\n## Updating\n\nReplace `/switch/kaizhar.nro`. Saves, installed titles and the saved layout stay. The first start of each title is slower once, while its shader cache is rebuilt. The log is now `kaizhar_log.txt` (it was `azahar_log.txt`).\n\n## Known issues\n\n- A title's first launch hitches and drops sound briefly while code and shaders are compiled.\n- Encrypted `.cia` files are refused. No camera.\n- Clear caches leaves the graphics driver's shader cache and says the caches were partly cleared. To remove it too, delete the files in `/switch/Kaizhar/ouncevk/shader-cache/`.\n- Pretendo's guide supports official Azahar builds only: report problems with online play in Kaizhar here, not to Pretendo.\n\nMore in the [README](https://github.com/...",
+      "license": "GPL-2.0-or-later",
+      "hpak_id": "kaizhar"
     },
     {
       "id": "kirikroid-nx2",
@@ -325,6 +327,31 @@
       "icon_url": "https://avatars.githubusercontent.com/u/10972668?v=4&s=128",
       "source": "https://github.com/ac1dburnz/melonDS-switch2",
       "release_notes": "Experimental Switch 2 port of the melonDS 0.8.3 Switch frontend, with ounce-devkit/libounce and OunceVK OpenGL support.\n\nExtract the ZIP to the SD card root. It includes both `switch/melonds/melonds-switch2.nro` and the required `romlist.bin`, plus license notices. Put DS game dumps in `/roms/nds/`. Missing BIOS files use the included open-source replacements; original Nintendo BIOS dumps are not included.\n\nThe user confirmed Pokémon Black 2 starts after correcting a previously undersized save. Broad compatibility and performance remain unverified. The CPU uses the interpreter; there is no JIT or DSi support. Translucent screen overlays are not implemented yet.\n\nExisting saves and settings are not included or overwritten by this archive. Back up your saves before testing. If a previous installation without `romlist.bin` created an 8 KB save, installing this release will not automatically resize it.\n\nValidation: built with ounce-devkit, generated-system-file host tests passed, install ZIP integrity checked, and save database entry checked for Black 2 (512 KB)."
+    },
+    {
+      "id": "mgba-switch2",
+      "hpak_id": "mgba-switch2",
+      "name": "mGBA",
+      "filename": "mgba.nro",
+      "url": "https://github.com/wowilookgood/mgba/releases/download/0.10.5-switch2-1/mgba.nro",
+      "version": "0.10.5.1",
+      "last_update": "2026-11-14",
+      "category": "Emulation",
+      "author": "endrift and the mGBA contributors; Switch 2 port by wowilookgood",
+      "description": "An unofficial Switch 2 build of mGBA, the Game Boy Advance emulator.",
+      "install_type": "nro",
+      "install_dir": "",
+      "exclusive_group": "wowilookgood/mgba",
+      "fork_group": "",
+      "is_fork": false,
+      "is_prerelease": false,
+      "upstream_repo": "wowilookgood/mgba",
+      "size": 18192371,
+      "checksum": "4e0cb802ab24eb100611c7ee399f67a6e206f234147e792a7823bf42961f8e17",
+      "icon_url": "",
+      "source": "https://github.com/wowilookgood/mgba",
+      "release_notes": "mGBA runs your own Game Boy Advance, Game Boy and Game Boy Color game dumps. This is an unofficial build of mGBA 0.10.5 for a Switch 2 running kaiHEN, not an upstream release. The emulator core is unchanged. No games are included.\n\nThe picture is 1080p docked and handheld. In a game + is Start and X opens the menu. Configuration is in /mGBA/config.ini.\n\nReport Switch 2 problems in the fork's issues, not to upstream.\n\n0.10.5.1 (release 0.10.5-switch2-1): first Switch 2 build, from mGBA 0.10.5.",
+      "license": "MPL-2.0"
     },
     {
       "id": "ns2xn64-enhanced",
@@ -509,6 +536,34 @@
       "icon_url": "https://avatars.githubusercontent.com/u/20885679?v=4&s=128",
       "source": "https://github.com/NerdsMcGee/retroarch-s2",
       "release_notes": "RetroArch 1.22.2 for Nintendo Switch 2, built with libounce 20261127, OunceVK 20261123.1 and kaiHEN (libkaihen 20261201.1), Vulkan by default.\n\n## What's new since v0.5.3\n\nA bugfix release for PCSX ReARMed. Everything else is the same as v0.5.3.\n\n- **PlayStation games no longer hang waiting on the CD drive.** Some games, fan-translated discs in particular, froze at the first text or item window: the picture stopped, the music kept playing and the controls did nothing (issue #7). The game asks the drive to seek and then sends Pause before the seek has finished. A recent upstream PCSX ReARMed change let that Pause cancel the seek outright, so the emulated drive stayed seeking forever and every Pause the game sent afterwards failed. The seek now finishes on time, the game's next Pause works, and the game carries on. Existing save states still load.\n\n## Install\n\nUnzip `retroarch-switch2-v0.5.4.zip` to the root of the SD card, replacing the files from an earlier version. It's a complete drop-in and needs nothing else installed first. It contains:\n\n- `switch/retroarch/retroarch_switch.nro`: the frontend\n- `retroarch/cores/*_libretro_libnx.nro`: 25 cores, one NRO each (RetroArch with the core built in), melonDS among them as a work in progress\n- `retroarch/assets`: the menu assets (Ozone, XMB, RGUI, GLUI, sounds)\n- `retroarch/info`: core info files\n- `retroarch/database/rdb`: the databases that playlist scanning uses\n\nNo `retroarch.cfg` is included, so an existing config is kept. On a fresh card RetroArch starts on Vulkan with threaded video and audio rate control off.\n\nLaunch RetroArch from hbmenu. If an older config has `video_driver = \"gl\"`, switch it to `vulkan` under Settings > Drivers.\n\n## Install in another folder\n\nTo keep RetroArch in one folder somewhere else, put `retroarch_switch.nro` and the contents of the zip's `retroarch` folder together in that folder:\n\n```\n/switch/apps/retroarch/\n  retroarch_switch.nro\n  cores/\n  assets/\n  info/\n  database/\n```\n\nRetroAr..."
+    },
+    {
+      "id": "retroarch-switch2",
+      "hpak_id": "retroarch-switch2",
+      "name": "RetroArch",
+      "filename": "2026-11-29_RetroArch.7z",
+      "url": "https://buildbot.libretro.com/nightly/nintendo/switch2/libounce/2026-11-29_RetroArch.7z",
+      "version": "1.22.2.20261129",
+      "last_update": "2026-11-29",
+      "category": "Emulation",
+      "author": "Libretro",
+      "description": "RetroArch frontend for Nintendo Switch 2.",
+      "install_type": "file",
+      "install_dir": "",
+      "exclusive_group": "libretro/retroarch",
+      "fork_group": "",
+      "is_fork": false,
+      "is_prerelease": false,
+      "upstream_repo": "libretro/retroarch",
+      "size": 147879014,
+      "checksum": "2c15d62eeba38cde6723bbbc9aaa33ccebfc042516acce25ce0b0a971cbbc0d9",
+      "icon_url": "",
+      "source": "https://github.com/libretro/RetroArch",
+      "release_notes": "RetroArch is a frontend for emulators, game engines and media players.\n\n1.22.2.20261129: nightly snapshot of 2026-11-29 (upstream 1.22.2).",
+      "user_deletions": [
+        "retroarch"
+      ],
+      "license": "GPLv3"
     },
     {
       "id": "sw2nes",
@@ -778,9 +833,11 @@
       "upstream_repo": "souldbminerr/bad-apple-switch",
       "size": 59259489,
       "checksum": "8f097312ab4ebe073aa70edf6830a085255e8880bfa351befedb01321e6f9c02",
-      "icon_url": "https://avatars.githubusercontent.com/u/162390887?v=4&s=128",
+      "icon_url": "https://github.com/souldbminerr/bad-apple-switch/releases/download/bad_apple_ounce/icon.png",
       "source": "https://github.com/souldbminerr/bad-apple-switch",
-      "release_notes": ""
+      "release_notes": "",
+      "license": "GPLv2",
+      "hpak_id": "bad-apple-switch"
     },
     {
       "id": "donut",
@@ -1092,7 +1149,7 @@
       "author": "Souldbminer, elliottate",
       "description": "Donkey Kong Country 2 (Application) for Nintendo Switch 2.",
       "install_type": "zip_auto",
-      "install_dir": "",
+      "install_dir": "switch/dkc2",
       "exclusive_group": "mstan/dkc2recomp",
       "fork_group": "",
       "is_fork": true,
@@ -1100,9 +1157,19 @@
       "upstream_repo": "mstan/dkc2recomp",
       "size": 15755714,
       "checksum": "5d223b221e6dabd8b1ca1ff2bd082c06f53bc3b33f084e6eed8d1ef6972bff9a",
-      "icon_url": "https://avatars.githubusercontent.com/u/162390887?v=4&s=128",
+      "icon_url": "https://github.com/souldbminerr/DKC2Recomp-NX/releases/download/v0.0.5.1/icon.png",
       "source": "https://github.com/souldbminerr/DKC2Recomp-NX",
-      "release_notes": "**Full Changelog**: https://github.com/souldbminerr/DKC2Recomp-NX/compare/v0.0.5...v0.0.5.1"
+      "release_notes": "**Full Changelog**: https://github.com/souldbminerr/DKC2Recomp-NX/compare/v0.0.5...v0.0.5.1",
+      "dependencies": {
+        "sdl3": "3.4.x.x",
+        "drako3d": "x.x.x",
+        "ouncevk": "x.x.x"
+      },
+      "user_deletions": [
+        "switch/dkc2"
+      ],
+      "license": "MIT",
+      "hpak_id": "dkc2recomp-nx"
     },
     {
       "id": "donkey-kong-country-3",
@@ -1115,7 +1182,7 @@
       "author": "Souldbminer, elliottate",
       "description": "Native recompilation of Donkey Kong Country 3 (SNES), built the DKC2Recomp way on snesrecomp",
       "install_type": "zip_auto",
-      "install_dir": "",
+      "install_dir": "switch/dkc3",
       "exclusive_group": "elliotttate/dkc3recomp",
       "fork_group": "",
       "is_fork": true,
@@ -1123,9 +1190,19 @@
       "upstream_repo": "elliotttate/dkc3recomp",
       "size": 13054303,
       "checksum": "29e95ce8a3a8339bf20b77fd87d9900c1049c9b30b1d923a21e565f6f33a84e5",
-      "icon_url": "https://avatars.githubusercontent.com/u/162390887?v=4&s=128",
+      "icon_url": "https://github.com/souldbminerr/DKC3Recomp-NX/releases/download/0.0.5.1/icon.png",
       "source": "https://github.com/souldbminerr/DKC3Recomp-NX",
-      "release_notes": "**Full Changelog**: https://github.com/souldbminerr/DKC3Recomp-NX/compare/v0.0.5...0.0.5.1"
+      "release_notes": "**Full Changelog**: https://github.com/souldbminerr/DKC3Recomp-NX/compare/v0.0.5...0.0.5.1",
+      "dependencies": {
+        "sdl3": "3.4.x.x",
+        "drako3d": "x.x.x",
+        "ouncevk": "x.x.x"
+      },
+      "user_deletions": [
+        "switch/dkc3"
+      ],
+      "license": "MIT",
+      "hpak_id": "dkc3recomp-nx"
     },
     {
       "id": "dr-robotnik-s-ring-racers",
@@ -1192,9 +1269,11 @@
       "upstream_repo": "twilitrealm/dusklight",
       "size": 58616767,
       "checksum": "ba572af4b7edd1d6793b769e3e375220f928d7dd8dd71a422e042559b0213d80",
-      "icon_url": "https://avatars.githubusercontent.com/u/348304774?v=4&s=128",
+      "icon_url": "https://github.com/wowilookgood/dusklight/releases/download/v2.0.3-switch2-1/icon.jpg",
       "source": "https://github.com/wowilookgood/dusklight",
-      "release_notes": "Unofficial port of Dusklight v2.0.3 (upstream commit 77705f8bb) to a Switch 2 running kaiHEN (release 20261113).\nNot affiliated with Twilit Realm.\n\nAttached: `dusklight.nro`. No game data is included; you need your own GameCube disc image.\n\n## Install\n\nCopy `dusklight.nro` to `/switch/` and your plain `.iso` to `/switch/Dusklight/` on the SD card, then start it from the homebrew menu. Details are in `hen/README.switch2.md`.\n\n## What it does\n\n- Docked: 4K output, rendered at 1440p, 60 fps.\n- Handheld: 1080p, 60 fps.\n- Docking and undocking while the game runs; the picture stops for 0.4 to 0.6 s.\n- 60 fps is the default. The Internal Resolution setting is removed; resolution follows the console's mode.\n- Saves, settings and shader caches in `/switch/Dusklight/`.\n- Options from `/switch/Dusklight/hen-args.txt`, among them `--hen-log-file PATH` to write the log to the card.\n\nMeasured on 2026-11-13 with the USA GameCube disc on one console and one 4K TV. A development build of this source ran on kaiHEN release 20261113 on 2026-11-14: 60.0 fps median over 48 s docked.\n\n## Known issues\n\n- The first visit to an area hitches while its pipelines compile. The last complete frame stays up meanwhile, up to 265 ms measured. Later visits use the cache on the card.\n- Not tested on a 1080p TV. If the docked picture is cropped, put `--hen-output-height 1080` in `hen-args.txt`.\n- Not tested: European and Japanese discs, sleep and the HOME menu, the capture button.\n- Wii discs and compressed images (RVZ) do not open. Convert with `nodtool convert image.rvz image.iso`.\n- No code mods, updater or Discord presence.\n\n## Reporting problems\n\nReport them to this fork, not to upstream, with the file written by `--hen-log-file`.\n\n## Source\n\nSource for this binary: https://github.com/wowilookgood/dusklight/tree/v2.0.3-switch2-1 with its `extern/aurora` submodule (https://github.com/wowilookgood/aurora).\n\nSHA-256 of `dusklight.nro`: `ba572af4b7edd1d6793b769e3e375220f928d7dd8dd71a422e042559b021..."
+      "release_notes": "Unofficial port of Dusklight v2.0.3 (upstream commit 77705f8bb) to a Switch 2 running kaiHEN (release 20261113).\nNot affiliated with Twilit Realm.\n\nAttached: `dusklight.nro`. No game data is included; you need your own GameCube disc image.\n\n## Install\n\nCopy `dusklight.nro` to `/switch/` and your plain `.iso` to `/switch/Dusklight/` on the SD card, then start it from the homebrew menu. Details are in `hen/README.switch2.md`.\n\n## What it does\n\n- Docked: 4K output, rendered at 1440p, 60 fps.\n- Handheld: 1080p, 60 fps.\n- Docking and undocking while the game runs; the picture stops for 0.4 to 0.6 s.\n- 60 fps is the default. The Internal Resolution setting is removed; resolution follows the console's mode.\n- Saves, settings and shader caches in `/switch/Dusklight/`.\n- Options from `/switch/Dusklight/hen-args.txt`, among them `--hen-log-file PATH` to write the log to the card.\n\nMeasured on 2026-11-13 with the USA GameCube disc on one console and one 4K TV. A development build of this source ran on kaiHEN release 20261113 on 2026-11-14: 60.0 fps median over 48 s docked.\n\n## Known issues\n\n- The first visit to an area hitches while its pipelines compile. The last complete frame stays up meanwhile, up to 265 ms measured. Later visits use the cache on the card.\n- Not tested on a 1080p TV. If the docked picture is cropped, put `--hen-output-height 1080` in `hen-args.txt`.\n- Not tested: European and Japanese discs, sleep and the HOME menu, the capture button.\n- Wii discs and compressed images (RVZ) do not open. Convert with `nodtool convert image.rvz image.iso`.\n- No code mods, updater or Discord presence.\n\n## Reporting problems\n\nReport them to this fork, not to upstream, with the file written by `--hen-log-file`.\n\n## Source\n\nSource for this binary: https://github.com/wowilookgood/dusklight/tree/v2.0.3-switch2-1 with its `extern/aurora` submodule (https://github.com/wowilookgood/aurora).\n\nSHA-256 of `dusklight.nro`: `ba572af4b7edd1d6793b769e3e375220f928d7dd8dd71a422e042559b021...",
+      "license": "CC0-1.0",
+      "hpak_id": "dusklight-switch2"
     },
     {
       "id": "dusklight-nx2-pyro1992",
@@ -1238,9 +1317,13 @@
       "upstream_repo": "bugel/fo3ounce",
       "size": 77072206,
       "checksum": "87551fc9417eed624defb696e6527eace8f1c0bdd6e1c0c8380922278f68053f",
-      "icon_url": "https://avatars.githubusercontent.com/u/8763869?v=4&s=128",
+      "icon_url": "https://github.com/Bugel/fo3Ounce/releases/download/initialrelease/v1.11/icon.jpg",
       "source": "https://github.com/Bugel/fo3Ounce",
-      "release_notes": "# Fallout 3 for Switch 2 — 1.11\r\n\r\n**First release**, numbered to match the New Vegas port. Fallout 3 recompiled to run natively on the Switch 2, with\r\nthe same recompiler and platform layer as the New Vegas port.\r\n\r\n## Install\r\n\r\nCopy `fo3.nro` to `sdmc:/switch/fo3/`, then copy `Fallout3.exe`, `Fallout_default.ini` and the whole `Data` folder\r\nfrom your PC game folder next to it. See the README for the full setup. You need your own PC copy of the game\r\n(version 1.7.0.3).\r\n\r\n## Known issues\r\n\r\n- Only tested through the start of the game so far. Please send `fo3.log` (and `fo3_hang.log` after a freeze) with\r\n  crash reports."
+      "release_notes": "# Fallout 3 for Switch 2 — 1.11\r\n\r\n**First release**, numbered to match the New Vegas port. Fallout 3 recompiled to run natively on the Switch 2, with\r\nthe same recompiler and platform layer as the New Vegas port.\r\n\r\n## Install\r\n\r\nCopy `fo3.nro` to `sdmc:/switch/fo3/`, then copy `Fallout3.exe`, `Fallout_default.ini` and the whole `Data` folder\r\nfrom your PC game folder next to it. See the README for the full setup. You need your own PC copy of the game\r\n(version 1.7.0.3).\r\n\r\n## Known issues\r\n\r\n- Only tested through the start of the game so far. Please send `fo3.log` (and `fo3_hang.log` after a freeze) with\r\n  crash reports.",
+      "user_deletions": [
+        "switch/fo3"
+      ],
+      "license": "GPLv3"
     },
     {
       "id": "fnv-ounce",
@@ -1261,9 +1344,13 @@
       "upstream_repo": "bugel/fnvounce",
       "size": 86724423,
       "checksum": "650a75797cecc119acfeb914af9e8785f74adcb195c5768682f9cc21c6e401cf",
-      "icon_url": "https://avatars.githubusercontent.com/u/8763869?v=4&s=128",
+      "icon_url": "https://github.com/Bugel/fnvOunce/releases/download/v1.11/icon.jpg",
       "source": "https://github.com/Bugel/fnvOunce",
-      "release_notes": "Fixed crashing issue related to memory."
+      "release_notes": "Fixed crashing issue related to memory.",
+      "user_deletions": [
+        "switch/fnv"
+      ],
+      "license": "GPLv3"
     },
     {
       "id": "fear-recomp",
@@ -1767,9 +1854,10 @@
       "upstream_repo": "romalu86/nfshp2_nativeps2port",
       "size": 11673992,
       "checksum": "607b0def1b0c8a38afd9a3e58c81ed7f3552cbddc0bc12e9d90e1936c4d9e1a4",
-      "icon_url": "https://avatars.githubusercontent.com/u/23005416?v=4&s=128",
+      "icon_url": "https://github.com/HDErick/NFSHP2_Switch_Port/releases/download/v2.0/icon.jpg",
       "source": "https://github.com/HDErick/NFSHP2_Switch_Port",
-      "release_notes": "Nintendo Switch and Nintendo Switch 2 builds of Need for Speed: Hot Pursuit 2.\r\n\r\nUse the **PS2 PAL version 1.00 (SLES-50731)**. Game data is not included.\r\n\r\nUpdate 2.0 adds native Deko3D rendering and more stable performance.\r\n\r\n### Install\r\n\r\nUse the [**web installer**](https://HDErick.github.io/NFSHP2_Switch_Port/) with your unmodified PAL 1.00 ISO. Output is always a ZIP containing the selected NRO, ZDIR.BIN, and ZZDATA.BIN; extract it onto your SD card root. \r\n\r\nFor manual installation, download the appropriate loose NRO below and add your two archives:\r\n\r\n| Console | NRO | SD folder |\r\n| --- | --- | --- |\r\n| Switch | NFSHP2-Switch.nro | sdmc:/switch/NFSHP2-Switch/ |\r\n| Switch 2 | NFSHP2-Switch2.nro | sdmc:/switch/NFSHP2-Switch2/ |\r\n\r\n### Changes\r\n\r\n- Switch 2: 1080p handheld and docked. Default 60 FPS; 120 FPS with lower graphics fidelity is supported.\r\n- Switch 1: 720p handheld and docked, Default 30 FPS.\r\n\r\n### Other ports\r\n\r\n- [COD Black Ops](https://github.com/HDErick/OpenBLOPS-NX) Switch 1 + Switch 2\r\n- [COD Black Ops 2](https://github.com/HDErick/BO2-Requiem-NX) Switch 1 + Switch 2"
+      "release_notes": "Nintendo Switch and Nintendo Switch 2 builds of Need for Speed: Hot Pursuit 2.\r\n\r\nUse the **PS2 PAL version 1.00 (SLES-50731)**. Game data is not included.\r\n\r\nUpdate 2.0 adds native Deko3D rendering and more stable performance.\r\n\r\n### Install\r\n\r\nUse the [**web installer**](https://HDErick.github.io/NFSHP2_Switch_Port/) with your unmodified PAL 1.00 ISO. Output is always a ZIP containing the selected NRO, ZDIR.BIN, and ZZDATA.BIN; extract it onto your SD card root. \r\n\r\nFor manual installation, download the appropriate loose NRO below and add your two archives:\r\n\r\n| Console | NRO | SD folder |\r\n| --- | --- | --- |\r\n| Switch | NFSHP2-Switch.nro | sdmc:/switch/NFSHP2-Switch/ |\r\n| Switch 2 | NFSHP2-Switch2.nro | sdmc:/switch/NFSHP2-Switch2/ |\r\n\r\n### Changes\r\n\r\n- Switch 2: 1080p handheld and docked. Default 60 FPS; 120 FPS with lower graphics fidelity is supported.\r\n- Switch 1: 720p handheld and docked, Default 30 FPS.\r\n\r\n### Other ports\r\n\r\n- [COD Black Ops](https://github.com/HDErick/OpenBLOPS-NX) Switch 1 + Switch 2\r\n- [COD Black Ops 2](https://github.com/HDErick/BO2-Requiem-NX) Switch 1 + Switch 2",
+      "license": "GPLv3"
     },
     {
       "id": "nfsmw-nx2",
@@ -1974,9 +2062,14 @@
       "upstream_repo": "openrct2/openrct2",
       "size": 34373336,
       "checksum": "9c129e383c5f48186ca46a10e7ed1c221e4057b8e4943bff01a8a2d18a7782f4",
-      "icon_url": "https://avatars.githubusercontent.com/u/162390887?v=4&s=128",
+      "icon_url": "https://github.com/souldbminerr/OpenRCT2-Switch/releases/download/v1.0-ounce/icon.jpg",
       "source": "https://github.com/souldbminerr/OpenRCT2-Switch",
-      "release_notes": "**Full Changelog**: https://github.com/souldbminerr/OpenRCT2-Switch/commits/v1.0-ounce\r\n\r\nCopy NRO to switch/openrct2/openrct2.nro\r\n\r\nCopy game files to switch/openrct2/, in rct1 or rct2 folders.\r\n\r\nMouse mode is fully supported, alongside gamepad mode for playing on the go."
+      "release_notes": "**Full Changelog**: https://github.com/souldbminerr/OpenRCT2-Switch/commits/v1.0-ounce\r\n\r\nCopy NRO to switch/openrct2/openrct2.nro\r\n\r\nCopy game files to switch/openrct2/, in rct1 or rct2 folders.\r\n\r\nMouse mode is fully supported, alongside gamepad mode for playing on the go.",
+      "user_deletions": [
+        "switch/openrct2"
+      ],
+      "license": "GPLv3",
+      "hpak_id": "openrct2-switch"
     },
     {
       "id": "ounce-sm64-coop-dx",
@@ -3083,6 +3176,92 @@
       "release_notes": "# Sphaira 1.1.7\r\n\r\n### Switch & Switch 2 :\r\n- Added deleting saves from the Saves menu. ([#519](https://github.com/NaGaa95/sphaira/pull/519), @thefriendlyhedgehog)\r\n- Added NAND backup over MTP & MTP, with the option \"Show bis storage\". The partitions can only be read.\r\n- Improved the Spanish translation. ([#516](https://github.com/NaGaa95/sphaira/pull/516), @Eternalred05)\r\n\r\n### Switch :\r\n- Fixed crashes and freezes when a USB drive was unplugged while it was in use.\r\n- Fixed partitions missing on USB drives with several of them, and NTFS folders cut short by a damaged file.\r\n- Fixed jumping in `.ts` and `.mpg` videos.\r\n\r\n### Switch 2 :\r\n- Added USB drives, with FAT32, exFAT and NTFS.\r\n- Added the video player and Media. \r\n  - H.264, VP8, VP9 and AV1 use hardware decoding.\r\n  - It needs kaiHEN 20261201 or newer.\r\n- Added \"Reload kaiHEN\" in the Advanced options, to update it without restarting the console. ([#517](https://github.com/NaGaa95/sphaira/pull/517), @thefriendlyhedgehog)\r\n  - It needs a kaiHEN newer than 20261201.1. \r\n- Fixed tickets being shown as missing when the console doesn't let them be listed. ([#518](https://github.com/NaGaa95/sphaira/pull/518), @strongt1me)"
     },
     {
+      "id": "drako3d",
+      "hpak_id": "drako3d",
+      "name": "drako3d",
+      "filename": "libdrako3d.so.1",
+      "url": "https://github.com/ouncebrew/drako3d/releases/download/0.5.1/libdrako3d.so.1",
+      "version": "0.5.1",
+      "last_update": "2026-11-30",
+      "category": "Libraries",
+      "author": "ouncebrew",
+      "description": "A homebrew low-level 3D graphics API for the Nvidia Tegra T239.",
+      "install_type": "file",
+      "install_dir": "kaihen/lib",
+      "exclusive_group": "ouncebrew/drako3d",
+      "fork_group": "",
+      "is_fork": false,
+      "is_prerelease": false,
+      "upstream_repo": "ouncebrew/drako3d",
+      "size": 135168,
+      "checksum": "f92e9d8f89032ba75989544a08629c9827e2d5bf59187d5440778583030b4629",
+      "icon_url": "",
+      "source": "https://github.com/ouncebrew/drako3d/",
+      "release_notes": "drako3d is a (semi-)brand new homebrew low level 3D graphics API targeting the Nvidia Tegra T239 processor found inside the Nintendo Switch 2. It is heavily based on deko3d and aims to fill the same spot deko3d does in Nintendo Switch 1 homebrew.\n\n0.5.1: Update documentation for dylibs.",
+      "required_deletions": [
+        "kaihen/lib/libdrako3d.so.1"
+      ],
+      "license": "Zlib"
+    },
+    {
+      "id": "ouncevk",
+      "hpak_id": "ouncevk",
+      "name": "Mesa3D (OunceVK)",
+      "filename": "sdout.zip",
+      "url": "https://github.com/ouncebrew/ouncevk/releases/download/20261123.1/sdout.zip",
+      "version": "2026.11.23",
+      "last_update": "2026-11-23",
+      "category": "Libraries",
+      "author": "ouncebrew and Mesa3D",
+      "description": "Mesa3D for switch 2.",
+      "install_type": "zip_sd_root",
+      "install_dir": "",
+      "exclusive_group": "ouncebrew/ouncevk",
+      "fork_group": "",
+      "is_fork": false,
+      "is_prerelease": false,
+      "upstream_repo": "ouncebrew/ouncevk",
+      "size": 6479427,
+      "checksum": "bf0255ddd8bacaec5aab5c10450f3883cc171fc2f80236bc2679d11c0ca26978",
+      "icon_url": "",
+      "source": "https://github.com/ouncebrew/ouncevk/",
+      "release_notes": "Mesa3D/OunceVK is an open source Vulkan/OpenGL Driver for Nintendo Switch 2 consoles, with many hardware accellerations from Turing/Ampere/Ada Lovelace supported for the Switch 2's GA10F GPU\n\n2026.11.23: Add support for dynamic linking.",
+      "required_deletions": [
+        "kaihen/lib/libEGL.so.1",
+        "kaihen/lib/libGL.so.1",
+        "kaihen/lib/libGLESv2.so.2",
+        "kaihen/lib/libouncevk-gl.so.1",
+        "kaihen/lib/libouncevk.so.1",
+        "kaihen/lib/libvulkan.so.1"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "sdl3",
+      "hpak_id": "sdl3",
+      "name": "SDL3",
+      "filename": "libSDL3.so.0",
+      "url": "https://github.com/ouncebrew/SDL/releases/download/ounce-3.4.0/libSDL3.so.0",
+      "version": "3.4.0.0",
+      "last_update": "2026-11-25",
+      "category": "Libraries",
+      "author": "SDL, ouncebrew",
+      "description": "A low level API for management of applications",
+      "install_type": "file",
+      "install_dir": "kaihen/lib",
+      "exclusive_group": "ouncebrew/sdl",
+      "fork_group": "",
+      "is_fork": false,
+      "is_prerelease": false,
+      "upstream_repo": "ouncebrew/sdl",
+      "size": 1474560,
+      "checksum": "d9e977d33e1113e9f9efb85be2ebdf0875b6ac15c900796ce19f2075f4a4ccbd",
+      "icon_url": "",
+      "source": "https://github.com/ouncebrew/SDL/",
+      "release_notes": "Simple DirectMedia Layer (SDL for short) is a cross-platform library designed to make it easy to write multi-media software, such as games and emulators.",
+      "license": "Zlib"
+    },
+    {
       "id": "chromium-nx",
       "name": "Chromium NX",
       "filename": "chromium-nx2.nro",
@@ -3446,7 +3625,7 @@
       "upstream_repo": "nyathea/ouncecord",
       "size": 44789874,
       "checksum": "8dd88ec8b62cc9915b9fc01c622963a657a51c468f4a25fb514566a99035a241",
-      "icon_url": "https://avatars.githubusercontent.com/u/108613931?v=4&s=128",
+      "icon_url": "https://github.com/nyathea/OunceCord/releases/download/v0.3-beta/icon.jpg",
       "source": "https://github.com/nyathea/OunceCord",
       "release_notes": "- **Dictation:** speak a message into the console's microphone. It runs on the console itself, and the speech model (about 60 MB by default) downloads the first time you use it\r\n- **Server folders:** your folders and server order match the official Discord clients\r\n- **Unread indicators:** for servers, channels and DMs, with mention counts. DMs that ping you show up in the server bar\r\n- **Links:** open web links in the console's browser. Links to Discord servers, channels and messages open in the app\r\n- **USB keyboard support** - type on a keyboard to send messages\r\n- You can now send up to 10 attachments in one message\r\n- Klipy GIFs play when previously they were static\r\n\r\n## Known issues\r\n- Web links will need a patch for the browser applet (which requires kaiHEN PR 77 to be merged)\r\n- QR login will fail if Discord asks for a captcha. Use your email or phone number and password instead in that case"
     },
@@ -3492,9 +3671,14 @@
       "upstream_repo": "dragonflylee/switchfin",
       "size": 36618023,
       "checksum": "7cf3b4283724eff68281638be8624e6cd16a1ff112c3e25ab86d38a44674e849",
-      "icon_url": "https://avatars.githubusercontent.com/u/162390887?v=4&s=128",
+      "icon_url": "https://github.com/souldbminerr/ouncefin/releases/download/v1.0.0-ounce/icon.jpg",
       "source": "https://github.com/souldbminerr/ouncefin",
-      "release_notes": "NOTE: The nro name has changed, so you have to delete the old port\r\nGeneral fixes with touchscreen and subtitles\r\n\r\n**Full Changelog**: https://github.com/souldbminerr/ouncefin/compare/v0.9.5-ounce...v1.0.0-ounce"
+      "release_notes": "NOTE: The nro name has changed, so you have to delete the old port\r\nGeneral fixes with touchscreen and subtitles\r\n\r\n**Full Changelog**: https://github.com/souldbminerr/ouncefin/compare/v0.9.5-ounce...v1.0.0-ounce",
+      "user_deletions": [
+        "switch/Switchfin"
+      ],
+      "license": "Apache-2.0",
+      "hpak_id": "ouncefin"
     },
     {
       "id": "ouncetube",
@@ -3584,9 +3768,10 @@
       "upstream_repo": "acronmd/parsec-direct",
       "size": 19398935,
       "checksum": "07a87b464d14dd1a49c4c2da1b38258b698063d0f4075f3e5fda5f5c1e41fe07",
-      "icon_url": "https://avatars.githubusercontent.com/u/78101120?v=4&s=128",
+      "icon_url": "https://github.com/acronmd/parsec-direct/releases/download/v1.0.0/icon.jpg",
       "source": "https://github.com/acronmd/parsec-direct",
-      "release_notes": "# Parsec Direct 1.0.0\n\nStream from a PC running Parsec directly to Nintendo Switch 2. Browse your computers and friends’ available computers, sign in with 2FA, and play with controller input or Joy-Con 2 mouse mode. Includes hardware H.264 playback, stereo audio, fit and integer scaling, and adjustable fixed or adaptive bitrate."
+      "release_notes": "# Parsec Direct 1.0.0\n\nStream from a PC running Parsec directly to Nintendo Switch 2. Browse your computers and friends’ available computers, sign in with 2FA, and play with controller input or Joy-Con 2 mouse mode. Includes hardware H.264 playback, stereo audio, fit and integer scaling, and adjustable fixed or adaptive bitrate.",
+      "license": "GPL-3.0-only"
     },
     {
       "id": "nx2-stremio",
@@ -3796,6 +3981,31 @@
       "release_notes": "## New since v0.4.0\r\n\r\n- Search `/music` and its subfolders by filename, title, artist or album. Play results or add tracks to the queue or favorites.\r\n- Queue tracks to play next, even in shuffle mode, or add them to the end.\r\n- Save favorites to the SD card and browse them from MIX.\r\n- Apply Flat, Rock or Hip-Hop EQ presets, or save and load a custom preset.\r\n- View track details and embedded JPEG cover art.\r\n- Switch between spectrum and oscilloscope in the full-screen visualizer.\r\n\r\n## Install\r\n\r\nExtract `WinampNX2-v0.6.0-SD.zip` to the root of your SD card and launch WinampNX2 from hbmenu. If upgrading, replace the existing `WinampNX2.nro`.\r\n\r\n[Full changelog](https://github.com/amariscalc/WinampNX2/blob/v0.6.0/CHANGELOG.md)"
     },
     {
+      "id": "cacert",
+      "hpak_id": "cacert",
+      "name": "CA Certificate Bundle",
+      "filename": "cacert.pem",
+      "url": "https://curl.se/ca/cacert-2026-12-03.pem",
+      "version": "2026.12.03",
+      "last_update": "2026-12-03",
+      "category": "Miscellaneous",
+      "author": "Mozilla",
+      "description": "TLS Root Certificates for HTTPS",
+      "install_type": "file",
+      "install_dir": "kaihen/lib",
+      "exclusive_group": "",
+      "fork_group": "",
+      "is_fork": false,
+      "is_prerelease": false,
+      "upstream_repo": "",
+      "size": 189475,
+      "checksum": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+      "icon_url": "",
+      "source": "https://curl.se/docs/caextract.html",
+      "release_notes": "Provides cacert.pem for HTTPS/TLS.\n\n2026.11.05: Mozilla CA store update (118 certificates).",
+      "license": "MPL-2.0"
+    },
+    {
       "id": "chiaki-ng-akira",
       "name": "Chiaki-ng/Akira",
       "filename": "akira-ounce-1.2.0.zip",
@@ -3814,9 +4024,14 @@
       "upstream_repo": "chiaki-ng/akira-ounce",
       "size": 11250134,
       "checksum": "214b60d8317f859df2b24ebf399bab84be8ca44970685bfa4cecb9e8aa653c08",
-      "icon_url": "https://avatars.githubusercontent.com/u/338294606?v=4&s=128",
+      "icon_url": "https://github.com/chiaki-ng/akira-ounce/releases/download/v1.2.0/icon.jpg",
       "source": "https://github.com/chiaki-ng/akira-ounce",
-      "release_notes": "**Full Changelog**: https://github.com/chiaki-ng/akira/compare/v1.1.0...v1.2.0\r\n\r\nWith thanks to victor.gbr who sat down with me to debug this instead of making youtube videos and complaining that things don't work,\r\n\r\nRe-enabled the Senkusha tests on Internet connections, as arbitrarily setting a default MTU messes things up when the PS5 sends video packets that are too big for the connection as they end up getting dropped, primary symptom being that there is no picture\n\n\n\n## Built from\n\n| Component | Version |\n| --- | --- |\n| akira | `4f8dcf7891db2186f913b17d1d24b552b3076cc9` |\n| Builder base | `ghcr.io/chiaki-ng/ounce@sha256:b9f40fb5cc875c3e62645d080d24d5b9e53d0f0723155ce5280bebfcd340548b` |\n| Native libraries | [`ounce-deps-281126`](https://github.com/chiaki-ng/native-deps/releases/tag/ounce-deps-281126) |\n\n## Submodules\n\n| Path | Repository | Branch | Commit |\n| --- | --- | --- | --- |\n| library/tomlplusplus | https://github.com/marzer/tomlplusplus.git | - | `7807a314ad1c0c9c227d9dbd68f23f187163372e` |\n| library/switch-wireguard | https://github.com/xlanor/wg-nx.git | - | `314cfab378164e0abbe4c4486d459b3fa0d83413` |\n| library/lwip | https://github.com/lwip-tcpip/lwip.git | - | `4599f551dead9eac233b91c0b9ee5879f5d0620a` |\n| library/libchiaki-core | git@github.com:chiaki-ng/chiaki-ng-core.git | - | `a3fce4a7e5661650f65918c57b16e2ddf84b824b` |\n| library/arisa | https://github.com/xlanor/arisa.git | - | `69f89779c1e9b18f5734d8cd45c2b72aca44a898` |\n\n## devkitPro packages\n\n```\ndevkit-env 1.0.1-2\ndevkitA64 r30-1\ndevkita64-binutils 2.46.0-1\ndevkita64-cmake 1.1.3-1\ndevkita64-gcc 16.1.0-1\ndevkita64-newlib 4.6.0.20260123-4\ndevkita64-rules 1.1.1-1\ndevkitpro-keyring 20241017-2\ndkp-cmake-common-utils 1.5.3-1\ndkp-meson-scripts 1.1.0-1\ndkp-toolchain-vars 1.0.5-1\ngeneral-tools 1.4.4-1\nlibkaihen 20261127.1-1\nlibounce 20261127-1\nouncevk 20261123.1-1\npacman 6.0.2-6\nswitch-cmake 1.5.2-1\nswitch-pkg-config 0.28-4\nswitch-tools 1.13.1-1\nswitch-zlib 1.3.1-1\nuam 1.1.0-1\n```"
+      "release_notes": "**Full Changelog**: https://github.com/chiaki-ng/akira/compare/v1.1.0...v1.2.0\r\n\r\nWith thanks to victor.gbr who sat down with me to debug this instead of making youtube videos and complaining that things don't work,\r\n\r\nRe-enabled the Senkusha tests on Internet connections, as arbitrarily setting a default MTU messes things up when the PS5 sends video packets that are too big for the connection as they end up getting dropped, primary symptom being that there is no picture\n\n\n\n## Built from\n\n| Component | Version |\n| --- | --- |\n| akira | `4f8dcf7891db2186f913b17d1d24b552b3076cc9` |\n| Builder base | `ghcr.io/chiaki-ng/ounce@sha256:b9f40fb5cc875c3e62645d080d24d5b9e53d0f0723155ce5280bebfcd340548b` |\n| Native libraries | [`ounce-deps-281126`](https://github.com/chiaki-ng/native-deps/releases/tag/ounce-deps-281126) |\n\n## Submodules\n\n| Path | Repository | Branch | Commit |\n| --- | --- | --- | --- |\n| library/tomlplusplus | https://github.com/marzer/tomlplusplus.git | - | `7807a314ad1c0c9c227d9dbd68f23f187163372e` |\n| library/switch-wireguard | https://github.com/xlanor/wg-nx.git | - | `314cfab378164e0abbe4c4486d459b3fa0d83413` |\n| library/lwip | https://github.com/lwip-tcpip/lwip.git | - | `4599f551dead9eac233b91c0b9ee5879f5d0620a` |\n| library/libchiaki-core | git@github.com:chiaki-ng/chiaki-ng-core.git | - | `a3fce4a7e5661650f65918c57b16e2ddf84b824b` |\n| library/arisa | https://github.com/xlanor/arisa.git | - | `69f89779c1e9b18f5734d8cd45c2b72aca44a898` |\n\n## devkitPro packages\n\n```\ndevkit-env 1.0.1-2\ndevkitA64 r30-1\ndevkita64-binutils 2.46.0-1\ndevkita64-cmake 1.1.3-1\ndevkita64-gcc 16.1.0-1\ndevkita64-newlib 4.6.0.20260123-4\ndevkita64-rules 1.1.1-1\ndevkitpro-keyring 20241017-2\ndkp-cmake-common-utils 1.5.3-1\ndkp-meson-scripts 1.1.0-1\ndkp-toolchain-vars 1.0.5-1\ngeneral-tools 1.4.4-1\nlibkaihen 20261127.1-1\nlibounce 20261127-1\nouncevk 20261123.1-1\npacman 6.0.2-6\nswitch-cmake 1.5.2-1\nswitch-pkg-config 0.28-4\nswitch-tools 1.13.1-1\nswitch-zlib 1.3.1-1\nuam 1.1.0-1\n```",
+      "user_deletions": [
+        "switch/akira"
+      ],
+      "license": "AGPLv3",
+      "hpak_id": "akira-ounce"
     },
     {
       "id": "green-nx",
@@ -4109,9 +4324,11 @@
       "upstream_repo": "ouncebrew/hpak",
       "size": 1054601,
       "checksum": "59bb8fe242d397c1d5ea9492f8f1f30628f6c5974c7d9c3e4e2d2bf1dfb17474",
-      "icon_url": "https://avatars.githubusercontent.com/u/347183832?v=4&s=128",
+      "icon_url": "https://github.com/ouncebrew/hpak/releases/download/1.0.1/icon.jpg",
       "source": "https://github.com/ouncebrew/hpak",
-      "release_notes": "## What's Changed\r\n* Fix RecyclerFrame scroll-up lockup, icon queue drops, and double-v version labels by @any-victor in https://github.com/ouncebrew/hpak/pull/3\r\n\r\n## New Contributors\r\n* @any-victor made their first contribution in https://github.com/ouncebrew/hpak/pull/3\r\n\r\n**Full Changelog**: https://github.com/ouncebrew/hpak/compare/1.0.0...1.0.1"
+      "release_notes": "## What's Changed\r\n* Fix RecyclerFrame scroll-up lockup, icon queue drops, and double-v version labels by @any-victor in https://github.com/ouncebrew/hpak/pull/3\r\n\r\n## New Contributors\r\n* @any-victor made their first contribution in https://github.com/ouncebrew/hpak/pull/3\r\n\r\n**Full Changelog**: https://github.com/ouncebrew/hpak/compare/1.0.0...1.0.1",
+      "license": "GPLv3",
+      "hpak_id": "hpak"
     },
     {
       "id": "kaihen",
@@ -4178,9 +4395,11 @@
       "upstream_repo": "sthetix/90dns-tester",
       "size": 444366,
       "checksum": "a33cd6925822b5b890a1a7366ad2e433dd49e240508cd82f8f726465fad83316",
-      "icon_url": "https://avatars.githubusercontent.com/u/162390887?v=4&s=128",
+      "icon_url": "https://github.com/souldbminerr/90DNS-Tester/releases/download/1.0.5-Ounce/icon.jpg",
       "source": "https://github.com/souldbminerr/90DNS-Tester",
-      "release_notes": "**Full Changelog**: https://github.com/souldbminerr/90DNS-Tester/commits/1.0.5-Ounce"
+      "release_notes": "**Full Changelog**: https://github.com/souldbminerr/90DNS-Tester/commits/1.0.5-Ounce",
+      "license": "GPLv3",
+      "hpak_id": "90dns-tester"
     },
     {
       "id": "all-that-is-kept-there",
@@ -4249,7 +4468,9 @@
       "checksum": "4f49a482668fa2560188c4cb409534e9c802a3e273d2e9a4fc057966f3b7d381",
       "icon_url": "https://avatars.githubusercontent.com/u/54530984?v=4&s=128",
       "source": "https://github.com/s8n/blacklist-tool",
-      "release_notes": "- Split off \"Write payload from SD\" to its own option\r\n- Added an option to sync BCAT to the data from sysmodule, if BCAT is on a later version. This can be used to revert to a safe state.\r\n\r\n## Usage\r\n\r\n- (Boot to something like kaiHEN. You can transfer the file over FTP later.)\r\n- Download .nro from [Releases](https://github.com/s8n/blacklist-tool/releases), and copy on your Switch 2 microSD's /switch folder.\r\n- Open the blacklist-tool in homebrew menu.\r\n- You can press left and right to select different options.\r\n- If you modify your blacklist, reboot afterwards.\r\n\r\n## Warning\r\n\r\nWriting the BCAT copy may lead to a console ban if Nintendo wants to do so. They may also not ban you. As with all homebrew, you assume the risk.\r\n\r\nDo not blame anyone but yourself if that happens. Complaining about bans will get you banned from this github org. PRs to note that you got banned just for using this are fine.\r\n\r\nBeware that changes through this persist reboots, and possibly even factory resets."
+      "release_notes": "- Split off \"Write payload from SD\" to its own option\r\n- Added an option to sync BCAT to the data from sysmodule, if BCAT is on a later version. This can be used to revert to a safe state.\r\n\r\n## Usage\r\n\r\n- (Boot to something like kaiHEN. You can transfer the file over FTP later.)\r\n- Download .nro from [Releases](https://github.com/s8n/blacklist-tool/releases), and copy on your Switch 2 microSD's /switch folder.\r\n- Open the blacklist-tool in homebrew menu.\r\n- You can press left and right to select different options.\r\n- If you modify your blacklist, reboot afterwards.\r\n\r\n## Warning\r\n\r\nWriting the BCAT copy may lead to a console ban if Nintendo wants to do so. They may also not ban you. As with all homebrew, you assume the risk.\r\n\r\nDo not blame anyone but yourself if that happens. Complaining about bans will get you banned from this github org. PRs to note that you got banned just for using this are fine.\r\n\r\nBeware that changes through this persist reboots, and possibly even factory resets.",
+      "license": "MIT",
+      "hpak_id": "blacklist-tool"
     },
     {
       "id": "checkpoint",
@@ -4270,9 +4491,36 @@
       "upstream_repo": "bernardogiordano/checkpoint",
       "size": 21403221,
       "checksum": "29ce2ebe25d5c2e2abfff034c35ea1d3b89cfd49c9e955face32e4945b51633b",
-      "icon_url": "https://avatars.githubusercontent.com/u/348304774?v=4&s=128",
+      "icon_url": "https://github.com/wowilookgood/Checkpoint/releases/download/v5.3.0-switch2-3/icon.jpg",
       "source": "https://github.com/wowilookgood/Checkpoint",
-      "release_notes": "**Game names and icons now show on consoles where earlier builds listed only title IDs.**\n\nAlso in this build:\n- Backups made while a game was listed by its ID show up in that game's list again. They stay where they are on the SD card.\n- When the system can't give a game's name in the console's language, Checkpoint picks the name itself: the console's language first, then the first language the game has a name in.\n- The log records how the names were looked up, so a report shows why a name is missing.\n\nTo install, copy `Checkpoint-hen.nro` to `/switch/` on the SD card, replacing build 2, or update through hpak.\n\nThis is an unofficial Switch 2 build of Checkpoint for kaiHEN, not an upstream release. Modified from Checkpoint 5.3.0, December 2026. Source: https://github.com/wowilookgood/Checkpoint/tree/v5.3.0-switch2-3\n\nSHA-256 of `Checkpoint-hen.nro`: `29ce2ebe25d5c2e2abfff034c35ea1d3b89cfd49c9e955face32e4945b51633b`"
+      "release_notes": "**Game names and icons now show on consoles where earlier builds listed only title IDs.**\n\nAlso in this build:\n- Backups made while a game was listed by its ID show up in that game's list again. They stay where they are on the SD card.\n- When the system can't give a game's name in the console's language, Checkpoint picks the name itself: the console's language first, then the first language the game has a name in.\n- The log records how the names were looked up, so a report shows why a name is missing.\n\nTo install, copy `Checkpoint-hen.nro` to `/switch/` on the SD card, replacing build 2, or update through hpak.\n\nThis is an unofficial Switch 2 build of Checkpoint for kaiHEN, not an upstream release. Modified from Checkpoint 5.3.0, December 2026. Source: https://github.com/wowilookgood/Checkpoint/tree/v5.3.0-switch2-3\n\nSHA-256 of `Checkpoint-hen.nro`: `29ce2ebe25d5c2e2abfff034c35ea1d3b89cfd49c9e955face32e4945b51633b`",
+      "license": "GPL-3.0",
+      "hpak_id": "checkpoint-switch2"
+    },
+    {
+      "id": "cheeky-nands",
+      "hpak_id": "cheeky-nands",
+      "name": "cheeky-nands",
+      "filename": "cheeky-nands-switch2.nro",
+      "url": "https://github.com/s8n/cheeky-nands/releases/download/v0.2/cheeky-nands-switch2.nro",
+      "version": "0.2.0",
+      "last_update": "2026-12-01",
+      "category": "Tools",
+      "author": "ave",
+      "description": "NAND dumper for switch 2",
+      "install_type": "nro",
+      "install_dir": "",
+      "exclusive_group": "s8n/cheeky-nands",
+      "fork_group": "",
+      "is_fork": false,
+      "is_prerelease": false,
+      "upstream_repo": "s8n/cheeky-nands",
+      "size": 465093,
+      "checksum": "2678c16289142725fbe35cb6420227fca56d9917a1d819ab93e22927b5ae9587",
+      "icon_url": "",
+      "source": "https://github.com/s8n/cheeky-nands",
+      "release_notes": "On the Switch 2: 0 (BootPartition1Root, LUN0), 10 (BootPartition2Root, LUN1) and UserDataRoot (20) could be used to reconstruct the UFS contents after a brick. UserDataRoot contains the encrypted contents, the rest are all decrypted. Beware: UserDataRoot is 256GB, and over network it'll take 2-6 hours to dump it, and ~2 more to validate it. You still want to dump it, but maybe leave it overnight. Plug it to power or smth. Make sure you have enough free space beforehand. If dumping to a microsd express, it should be ~10x faster.\n\nv0.2 adds support for dumping partition contents, in this case for PRODINFOF (calibration files). Don't be dumb with it! It's less exciting than it seems, mainly useful for recovering from accidental or intentional damage.",
+      "license": "MIT"
     },
     {
       "id": "chiral-ftp",
@@ -4339,9 +4587,10 @@
       "upstream_repo": "paulocode/switch_internal_speakers_nro",
       "size": 364711,
       "checksum": "4c2c1eab0f6114122a5216938ff027d70c7e27ded3ab728b35317ba09d1d9bff",
-      "icon_url": "https://avatars.githubusercontent.com/u/162390887?v=4&s=128",
+      "icon_url": "https://github.com/souldbminerr/switch_internal_speakers_nro/releases/download/v1.0.0-ounce/icon.png",
       "source": "https://github.com/souldbminerr/switch_internal_speakers_nro",
-      "release_notes": ""
+      "release_notes": "",
+      "hpak_id": "force-internal-speaker"
     },
     {
       "id": "ftpd-plugin",
@@ -5328,9 +5577,11 @@
       "upstream_repo": "iultimatelp/nxgallery",
       "size": 20421866,
       "checksum": "86574515d2a5d61cbbb44411503ac888a2725375d9d864c8f0cec0efd3e9e0a2",
-      "icon_url": "https://avatars.githubusercontent.com/u/348304774?v=4&s=128",
+      "icon_url": "https://github.com/wowilookgood/NXGallery/releases/download/2.0.0-switch2-1/icon.jpg",
       "source": "https://github.com/wowilookgood/NXGallery",
-      "release_notes": "`NXGallery-hen.nro` is NXGallery built for a Switch 2 running kaiHEN (release 20261113). This is an unofficial build, not a release of upstream NXGallery.\n\nDrag it to the `switch/` folder of your SD card, start it, and open the address it shows (port 1234) on your phone or computer.\n\nOn Switch 2 the album is listed and read through the system's album service, for captures in the internal storage and on the SD card. A download from the SD card keeps the capture's file name; one from the internal storage is named by its date.\n\nChecked on two consoles on 2026-11-14: 929 captures on one (460 internal, 469 SD card) and 186 on the other (all internal). Listing, thumbnails, and screenshots and movies opening and downloading.\n\nNot checked yet: the SD card fallback, and captures of the \"extra\" types.\n\nIf a capture does not load, open `http://<address>:1234/debug` and attach its output to a report. It includes the title IDs of four captures, no game names and no image data.\n\nSource for this binary: https://github.com/wowilookgood/NXGallery/tree/2.0.0-switch2-1\n\nSHA-256 of `NXGallery-hen.nro`: `86574515d2a5d61cbbb44411503ac888a2725375d9d864c8f0cec0efd3e9e0a2`"
+      "release_notes": "`NXGallery-hen.nro` is NXGallery built for a Switch 2 running kaiHEN (release 20261113). This is an unofficial build, not a release of upstream NXGallery.\n\nDrag it to the `switch/` folder of your SD card, start it, and open the address it shows (port 1234) on your phone or computer.\n\nOn Switch 2 the album is listed and read through the system's album service, for captures in the internal storage and on the SD card. A download from the SD card keeps the capture's file name; one from the internal storage is named by its date.\n\nChecked on two consoles on 2026-11-14: 929 captures on one (460 internal, 469 SD card) and 186 on the other (all internal). Listing, thumbnails, and screenshots and movies opening and downloading.\n\nNot checked yet: the SD card fallback, and captures of the \"extra\" types.\n\nIf a capture does not load, open `http://<address>:1234/debug` and attach its output to a report. It includes the title IDs of four captures, no game names and no image data.\n\nSource for this binary: https://github.com/wowilookgood/NXGallery/tree/2.0.0-switch2-1\n\nSHA-256 of `NXGallery-hen.nro`: `86574515d2a5d61cbbb44411503ac888a2725375d9d864c8f0cec0efd3e9e0a2`",
+      "license": "MIT",
+      "hpak_id": "nxgallery-switch2"
     },
     {
       "id": "orbit-switch",
@@ -5420,9 +5671,16 @@
       "upstream_repo": "rushinzz/ouncecontrol",
       "size": 552871,
       "checksum": "b57b516f79c0b134f3e4bac260244ed6c0a381f5b5a856f11690b6c8461560d9",
-      "icon_url": "https://avatars.githubusercontent.com/u/334094543?v=4&s=128",
+      "icon_url": "https://github.com/rushinzz/OunceControl/releases/download/v1.0.1/icon.jpg",
       "source": "https://github.com/rushinzz/OunceControl",
-      "release_notes": "### What's New\n- Added **Xbox Nano Controller** support over wired USB (`045E:0B4E`) and Bluetooth LE (`045E:0B4F`), including Microsoft Swift Pair BLE discovery and 15-byte input report parsing.\n\nExtract `OunceControl-kaiHEN.zip` to the root of your SD card and launch `ounce-control.nro` from `hbmenu`."
+      "release_notes": "### What's New\n- Added **Xbox Nano Controller** support over wired USB (`045E:0B4E`) and Bluetooth LE (`045E:0B4F`), including Microsoft Swift Pair BLE discovery and 15-byte input report parsing.\n\nExtract `OunceControl-kaiHEN.zip` to the root of your SD card and launch `ounce-control.nro` from `hbmenu`.",
+      "required_deletions": [
+        "switch/ounce-control.nro",
+        "kaihen/plugins/ounce-control.nso",
+        "kaihen/plugins/ounce-control/ounce-control.nso",
+        "kaihen/plugins/ounce-control/ounce-control.nsp"
+      ],
+      "license": "MIT"
     },
     {
       "id": "pkforge-console",
@@ -5489,9 +5747,11 @@
       "upstream_repo": "wowilookgood/pksm",
       "size": 28274964,
       "checksum": "5d406215feba4c33483829855b21eaad18be5e2142b0ab3204dc2e3d63a2f860",
-      "icon_url": "https://avatars.githubusercontent.com/u/348304774?v=4&s=128",
+      "icon_url": "https://github.com/wowilookgood/PKSM/releases/download/10.4.0-switch2-1/icon.jpg",
       "source": "https://github.com/wowilookgood/PKSM",
-      "release_notes": "`PKSM-hen.nro` is PKSM's Switch port built for a Switch 2 running kaiHEN (release 20261113). This is an unofficial build, not a release of upstream PKSM.\n\nCopy it to `/switch/` on the SD card. The first launch needs a connection: it downloads five sprite sheets from this repository's `switch-assets-v8` release to `/switch/PKSM/assets`.\n\nPKSM backs up a save to `/switch/PKSM/backups` before it writes. Keep your own copy as well.\n\nOn this build (2026-11-14): PKSM opens, loads a save and basic use works. Nothing else has been rechecked on it.\n\nChecked under an earlier pre-release of the HEN, from 2026-11-09 to 2026-11-13: Sword, Scarlet and Violet saves are listed per user. Sword was edited (boxes and party) and saved, and the game loaded the changes. An edit to an mGBA Emerald `.sav` shows in game.\n\nNot checked yet: editing Scarlet and Violet, the game card slot, title names and icons, + from the main menu with unsaved changes.\n\nSource for this binary: https://github.com/wowilookgood/PKSM/tree/10.4.0-switch2-1 with its submodules `core` and `switch/Plutonium`.\n\nSHA-256 of `PKSM-hen.nro`: `5d406215feba4c33483829855b21eaad18be5e2142b0ab3204dc2e3d63a2f860`"
+      "release_notes": "`PKSM-hen.nro` is PKSM's Switch port built for a Switch 2 running kaiHEN (release 20261113). This is an unofficial build, not a release of upstream PKSM.\n\nCopy it to `/switch/` on the SD card. The first launch needs a connection: it downloads five sprite sheets from this repository's `switch-assets-v8` release to `/switch/PKSM/assets`.\n\nPKSM backs up a save to `/switch/PKSM/backups` before it writes. Keep your own copy as well.\n\nOn this build (2026-11-14): PKSM opens, loads a save and basic use works. Nothing else has been rechecked on it.\n\nChecked under an earlier pre-release of the HEN, from 2026-11-09 to 2026-11-13: Sword, Scarlet and Violet saves are listed per user. Sword was edited (boxes and party) and saved, and the game loaded the changes. An edit to an mGBA Emerald `.sav` shows in game.\n\nNot checked yet: editing Scarlet and Violet, the game card slot, title names and icons, + from the main menu with unsaved changes.\n\nSource for this binary: https://github.com/wowilookgood/PKSM/tree/10.4.0-switch2-1 with its submodules `core` and `switch/Plutonium`.\n\nSHA-256 of `PKSM-hen.nro`: `5d406215feba4c33483829855b21eaad18be5e2142b0ab3204dc2e3d63a2f860`",
+      "license": "GPL-3.0",
+      "hpak_id": "pksm-switch2"
     },
     {
       "id": "pokoedit",
@@ -5678,6 +5938,31 @@
       "release_notes": "- Reviewing an editor with large data files no longer slows the screen down, which also lost button presses\r\n  (Back, Install). Very long lines continue on the next rows.\r\n- Back and Install no longer stop working after a progress window closes.\r\n- Editors: moving through the page list no longer opens every page on the way, and letters such as g and q are not\r\n  cut off in it.\r\n- Editors: Back from a page returns to the row that opened it.\r\n- Review: the right stick scrolls smoothly in every direction, and dragging scrolls sideways too.\r\n- Faster lists and dialogs: rows out of view are not drawn, game icons load as they scroll in, and the write\r\n  review, backup lists, hex comparison and QR codes are no longer worked out again every frame.\r\n- Editors: `list` widget to add, change and remove values, picked by name when the editor knows them.\r\n- Installing and opening an editor's code run in the background with a progress window. Installs are logged.\r\n- Lua: `st.game_data.read` takes `offset` and `length`, so editors can read parts of game files of any size.\r\n\r\n\r\n3DS download:\r\n\r\n![3DS QR code](https://github.com/mrissaoussama/SaveTinker/releases/download/v0.6.0/SaveTinker-3ds-qr.png)"
     },
     {
+      "id": "screentester-ounce",
+      "hpak_id": "screentester-ounce",
+      "name": "ScreenTester-Ounce",
+      "filename": "ScreenTester-Ounce.nro",
+      "url": "https://github.com/syboxez/ScreenTester-Ounce/releases/download/0.0.1/ScreenTester-Ounce.nro",
+      "version": "0.0.1",
+      "last_update": "2026-11-14",
+      "category": "Tools",
+      "author": "Marice, clamintus, impeeza; Switch 2 port by Syboxez",
+      "description": "An unofficial Switch 2 port of ScreenTester-NX",
+      "install_type": "nro",
+      "install_dir": "",
+      "exclusive_group": "syboxez/screentester-ounce",
+      "fork_group": "",
+      "is_fork": false,
+      "is_prerelease": false,
+      "upstream_repo": "syboxez/screentester-ounce",
+      "size": 17856772,
+      "checksum": "b9e0b9e0dbbdaf454ea85d744727c0250a6c63bc058cf0280e4ffc94c7dab511",
+      "icon_url": "",
+      "source": "https://github.com/syboxez/ScreenTester-Ounce",
+      "release_notes": "ScreenTester-Ounce displays different solid colors to aid in the detection of stuck or dead pixels on your Switch 2 screen.\n\nThere is also a mode to rapidly cycle colors to attempt to repair stuck pixels.\n\n0.0.1: Initial release",
+      "license": "GPL-3.0"
+    },
+    {
       "id": "sd-bench",
       "name": "SD Bench",
       "filename": "sdbench-nx2-1.0.0.zip",
@@ -5699,6 +5984,31 @@
       "icon_url": "https://avatars.githubusercontent.com/u/338085035?v=4&s=128",
       "source": "https://github.com/OverkillLabs3/sdbench-nx2",
       "release_notes": "# SD Bench for Switch 2 1.0.0\n\n![SD Bench running on a Nintendo Switch 2](https://raw.githubusercontent.com/OverkillLabs3/sdbench-nx2/main/docs/screenshot.jpg)\n\n**An SD card speed test for the Nintendo Switch 2, as native homebrew.**\n\nRun it on the console to see what your microSD or microSD Express card really does there, and compare two cards. Built with the Switch 2 runtime and graphics driver of the ounce-devkit. The source code is in this repository.\n\n## Install\nUnzip `sdbench-nx2-1.0.0.zip` onto the root of the console's SD card and start **SD Bench** from the homebrew menu. The full guide is in `INSTALL.md`.\n\n## Highlights of 1.0.0\n- Sequential write and read of a 512 MB file\n- Random read and write with 4 KB blocks, in IOPS\n- Small files: how many files per second it can create and delete\n- A write sweep (press X) that shows how write speed depends on the block size\n- Results are shown on screen and added to `switch/sdbench/results.txt`, with the card size, so two cards are easy to compare\n\n## Changelog\n\n### 1.0.0\n- **First release.**\n- **Known:** the numbers are measured through the console's file system, so they are not the raw speed of the card. The system can cache reads, which can make read speeds come out higher than the card delivers."
+    },
+    {
+      "id": "sdbench-ounce",
+      "hpak_id": "sdbench-ounce",
+      "name": "SDBench",
+      "filename": "sdbench_ounce.nro",
+      "url": "https://github.com/Horizon-OC/sdbench/releases/download/1.1.0/sdbench_ounce.nro",
+      "version": "1.1.0",
+      "last_update": "2026-11-22",
+      "category": "Tools",
+      "author": "Souldbminer and Lightos_",
+      "description": "A simple SD card benchmarking tool",
+      "install_type": "nro",
+      "install_dir": "",
+      "exclusive_group": "horizon-oc/sdbench",
+      "fork_group": "",
+      "is_fork": false,
+      "is_prerelease": false,
+      "upstream_repo": "horizon-oc/sdbench",
+      "size": 382228,
+      "checksum": "00f7730fe8eef554e1f05b536849970d945a9ee20d56d93d36217afba9b3eb18",
+      "icon_url": "",
+      "source": "https://github.com/Horizon-OC/sdbench",
+      "release_notes": "SDBench is a simple SD Card benchmark tool. It supports both Switch 1 and Switch 2, and can be used to determine SD card health and overall speed\n\n1.1.0: Improve benchmark relability and support both NX and OUNCE targets (S1/S2)\n1.0.0: Initial release",
+      "license": "GPLv2"
     },
     {
       "id": "sd-card-probe-ns2",
@@ -6179,7 +6489,7 @@
       "upstream_repo": "maxliebe/versionforge",
       "size": 507853,
       "checksum": "8304c8d4dcd36da57a37429733851aeeb7a926048394d45627f46c5e728625b4",
-      "icon_url": "https://avatars.githubusercontent.com/u/38863575?v=4&s=128",
+      "icon_url": "https://github.com/MaxLiebe/VersionForge/releases/download/v2.3.0/icon.jpg",
       "source": "https://github.com/MaxLiebe/VersionForge",
       "release_notes": "VersionForge is a Switch 2 homebrew app for kaiHEN. It downgrades Switch and Switch 2 games to 1.0.0 and restores their updates later.\n\n## Changes\n- **Hide the update notice:** downgraded games no longer have to show \"A new update is available\" every time they start. VersionForge offers to hide it right after a downgrade, and it's also in each game's menu. It edits Nintendo's version list on the console so the installed version counts as the newest.\n  - Only that game's entry changes, and the original list is saved to `sdmc:/VersionForge/version_list_backup.bin` first.\n  - Connecting to Nintendo's servers may bring the notice back. You can hide it again when that happens.\n- **Details** now shows the newest update Nintendo's version list knows of for each game. Before, this lookup used the wrong ID and always came up empty.\n\n## Install\nCopy `VersionForge.nro` to `/switch/` on your SD card and open it from the homebrew menu through kaiHEN. `icon.jpg` is the app icon, for use in listings or a custom homebrew menu setup; the .nro already has it built in.\n\n**Back up your saves first** (for example with JKSV): save data made with a newer version may not load on 1.0.0."
     },
@@ -6348,24 +6658,24 @@
       "id": "ouncevault",
       "name": "OunceVault",
       "filename": "OunceVault_v2b.nro",
-      "url": "https://github.com/345688646789-ui/ounce-vault/releases/download/v2.0.0-b4/OunceVault_v2b.nro",
-      "version": "v2.0.0-b4",
+      "url": "https://github.com/345688646789-ui/ounce-vault/releases/download/v2.0.0-b5/OunceVault_v2b.nro",
+      "version": "v2.0.0-b5",
       "last_update": "2026-12-30",
       "category": "Transfer",
       "author": "CATLANTERN",
       "description": "Organize game files, mods, saves and custom covers offline. The built-in MTP server transfers files over USB-C without removing the microSD card.",
       "install_type": "zip_auto",
-      "install_dir": "",
+      "install_dir": "switch/nx2-flow",
       "exclusive_group": "345688646789-ui/ounce-vault",
       "fork_group": "",
       "is_fork": false,
       "is_prerelease": false,
       "upstream_repo": "345688646789-ui/ounce-vault",
-      "size": 3762208,
-      "checksum": "74a6356434e61b76b0adf76a642d04e96aed1542b4f4a378437cd08d2e2f43cb",
+      "size": 3799072,
+      "checksum": "66777568b712f3fd5e0d990b5b9607716f138d824aa9d5cc96147483bd664012",
       "icon_url": "https://avatars.githubusercontent.com/u/351437912?v=4&s=128",
       "source": "https://github.com/345688646789-ui/ounce-vault",
-      "release_notes": "## Downloads\n\n- **OunceVault_v2b.nro** — Switch 2 application. Copy it to `user:/project_spider/apps/` or `sdmc:/switch/` and launch it from kaiHEN / the homebrew loader.\n- **OunceVault-MTP-Native-Mac.zip** — Updated native macOS MTP companion. Update both the console app and the Mac companion to use Switch-driven preload negotiation.\n\n## What's new\n\n### Themes and layouts\n- A new **Themes** tab brings together **9 custom themes** and **4 interface layouts**.\n- Added **Cobalt Damask** (PlayStation-inspired) and **Emerald Velvet** (Xbox-inspired).\n- Switch instantly between **Classic**, **Console Cards**, **Command Rail**, and **Bottom Dock**. The selected theme and layout are saved automatically in `ui_settings.cfg`.\n\n### Mini-arcade\n- Five games to play while a USB-C transfer or installation is running: **Space Shooter**, **Breakout**, **Neon Runner**, **Snake**, and touchscreen **Fruit Slice**.\n- Press **Y** during a transfer or installation, or **L3** from the USB (MTP) or Themes tab.\n- Use **L** / **R** or the touchscreen to switch games. A live progress bar shows transfer or installation progress, and high scores are saved in `arcade_scores.cfg`.\n- Leaving the arcade does not stop the installation or USB session.\n\n### USB-C streaming\n- The Switch 2 now inspects game files and requests the preload ranges it needs from the Mac companion. The Mac companion automatically falls back to its previous behavior with older OunceVault builds.\n- The Mac companion now waits up to **30 minutes** for the final chunk, giving large games more time to finish installing to HOME.\n\n### File validation\n- Structural checks detect corrupted or truncated **.nup**, **.nsp**, **.nsz**, **.xci**, and **.xcz** files before installation or streaming, with an explanation of the problem.\n- Fixed a validation error that incorrectly reported readable files as corrupted. Preflight now also displays free storage and `prod.keys` status before reporting a validation failure.\n- Content checksum m..."
+      "release_notes": "## Downloads\n\n- **OunceVault_v2b.nro** — Switch 2 application. Copy it to `user:/project_spider/apps/` or `sdmc:/switch/` and launch it from kaiHEN / the homebrew loader.\n- **OunceVault-MTP-Native-Mac.zip** — Updated native macOS MTP companion with Folder & Multi-File Bundle Direct Install.\n\n## What's new in v2.0.0-b5\n\n### Persistent background USB/MTP & cross-tab progress banner\n- USB/MTP stays active in the background while you browse other tabs in OunceVault.\n- A live cross-tab progress banner shows active USB-C transfers and direct installs from anywhere in the app.\n\n### 5 built-in BGM tracks in Themes\n- Choose from **5 built-in BGM tracks** directly in **Themes → Music** with smooth crossfade and live preview (saved in `ui_settings.cfg`):\n  - **Classic Vault** (restored original calm ambient, default)\n  - **Neon Pulse** (118 BPM synth-pop)\n  - **Midnight Lofi** (84 BPM Rhodes lofi)\n  - **Cyber Drift** (126 BPM synthwave arpeggio)\n  - **Sakura Breeze** (108 BPM marimba groove)\n- Custom `bgm.wav` files are still loaded automatically when present.\n\n### Offline Per-Game Extras Finder (`L3` in Games → HOME)\n- Press **L3** (or tap `L3 Extras`) on any HOME title to scan SD and `user:/project_spider/` offline for:\n  - **Updates** and **DLC** (`.nsp`/`.nsz`/`.xci`/`.xcz`/`.nup` matched by TitleID — press `A` to install)\n  - **Mods** (`atmosphere/contents`, `kaihen/contents`, `switch/nx2-flow/mods`, and `.zip` — press `A` to enable/disable via `.disabled`)\n  - **Saves** (OunceVault, JKSV, and Checkpoint backups by TitleID or game name)\n  - **Covers** (`.jpg`/`.png` matched to the title)\n\n### Mac Companion Folder & Multi-File Bundle Direct Install\n- Drag and drop an **entire game folder** (e.g. Base + Update + `DLC/` subfolder) or **multiple files/folders** directly onto **Direct Install** (or select a folder in the Mac pane and click **⚡ Direct Install**).\n- Recursively scans `.nup`/`.nsp`/`.nsz`/`.xci`/`.xcz` (ignoring macOS metadata like `._*`, `.DS_Store`, `__MACOS..."
     },
     {
       "id": "s2xfer",
