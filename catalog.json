@@ -2,7 +2,7 @@
   "schema_version": 1,
   "name": "Switch 2 Homebrew Store (Official)",
   "description": "Automated Switch 2 homebrew catalog tracking kaiHEN, hbmenu, MTP tools, utilities, emulators, and ports.",
-  "updated_at": "2026-12-30T23:28:20Z",
+  "updated_at": "2026-12-31T05:53:33Z",
   "apps": [
     {
       "id": "cemu-nx-by-nagaa95",
@@ -564,10 +564,10 @@
       "id": "retroarch-switch2",
       "hpak_id": "retroarch-switch2",
       "name": "RetroArch",
-      "filename": "2026-11-29_RetroArch.7z",
-      "url": "https://buildbot.libretro.com/nightly/nintendo/switch2/libounce/2026-11-29_RetroArch.7z",
-      "version": "1.22.2.20261129",
-      "last_update": "2026-11-29",
+      "filename": "RetroArch.7z",
+      "url": "https://buildbot.libretro.com/nightly/nintendo/switch2/libounce/RetroArch.7z",
+      "version": "1.22.2.20261230",
+      "last_update": "2026-12-30",
       "category": "Emulation",
       "author": "Libretro",
       "description": "RetroArch frontend for Nintendo Switch 2.",
@@ -578,11 +578,11 @@
       "is_fork": false,
       "is_prerelease": false,
       "upstream_repo": "libretro/retroarch",
-      "size": 147879014,
-      "checksum": "2c15d62eeba38cde6723bbbc9aaa33ccebfc042516acce25ce0b0a971cbbc0d9",
+      "size": 329303715,
+      "checksum": "88151e7c100aa8c94d85285b9130a00c63510b6b9d0796814a48a9966b7ee01c",
       "icon_url": "",
       "source": "https://github.com/libretro/RetroArch",
-      "release_notes": "RetroArch is a frontend for emulators, game engines and media players.\n\n1.22.2.20261129: nightly snapshot of 2026-11-29 (upstream 1.22.2).",
+      "release_notes": "RetroArch is a frontend for emulators, game engines and media players.\n\n1.22.2.20261229: nightly build from the libounce buildbot (upstream 1.22.2).",
       "user_deletions": [
         "retroarch"
       ],
@@ -863,7 +863,8 @@
         "aw-nx2",
         "switch/aw-nx2"
       ],
-      "license": "GPLv3"
+      "license": "GPLv3",
+      "hpak_id": "aw-nx2"
     },
     {
       "id": "angry-birds-reloaded",
@@ -959,7 +960,8 @@
       "user_deletions": [
         "switch/t6gameSW2"
       ],
-      "license": "GPLv3"
+      "license": "GPLv3",
+      "hpak_id": "bo2requiem-switch2"
     },
     {
       "id": "hopeops3",
@@ -1375,6 +1377,34 @@
       "release_notes": "# Fallout 3 for Switch 2 — 1.11\r\n\r\n**First release**, numbered to match the New Vegas port. Fallout 3 recompiled to run natively on the Switch 2, with\r\nthe same recompiler and platform layer as the New Vegas port.\r\n\r\n## Install\r\n\r\nCopy `fo3.nro` to `sdmc:/switch/fo3/`, then copy `Fallout3.exe`, `Fallout_default.ini` and the whole `Data` folder\r\nfrom your PC game folder next to it. See the README for the full setup. You need your own PC copy of the game\r\n(version 1.7.0.3).\r\n\r\n## Known issues\r\n\r\n- Only tested through the start of the game so far. Please send `fo3.log` (and `fo3_hang.log` after a freeze) with\r\n  crash reports.",
       "user_deletions": [
         "switch/fo3"
+      ],
+      "license": "GPLv3"
+    },
+    {
+      "id": "fo4ounce",
+      "hpak_id": "fo4ounce",
+      "name": "Fallout 4 (native port)",
+      "filename": "fo4.nro",
+      "url": "https://github.com/Bugel/fo4Ounce/releases/download/v1.1/fo4.nro",
+      "version": "1.1",
+      "last_update": "2026-12-29",
+      "category": "Games",
+      "author": "Bugel",
+      "description": "Fallout 4 running natively on Switch 2 (needs your own PC copy of the game, version 1.10.163).",
+      "install_type": "nro",
+      "install_dir": "",
+      "exclusive_group": "bugel/fo4ounce",
+      "fork_group": "",
+      "is_fork": false,
+      "is_prerelease": false,
+      "upstream_repo": "bugel/fo4ounce",
+      "size": 80627909,
+      "checksum": "610959c3554db03bb5d799403828e721a87b01bbba1d974e9cc135402981a5dd",
+      "icon_url": "",
+      "source": "https://github.com/Bugel/fo4Ounce",
+      "release_notes": "Fallout 4 running natively on the Nintendo Switch 2. The game's code is compiled for ARM64 from the community decompilation: no emulator. Direct3D 11 runs through DXVK on Vulkan.\n\nYou need your own PC copy of Fallout 4, version 1.10.163, with an exe that isn't encrypted. This package contains no game files.\n\nAfter installing, copy these from your PC game folder to sdmc:/switch/fo4/:\n - Fallout4.exe\n - Fallout4_Default.ini, Fallout4.ccc, Low.ini, Medium.ini, High.ini, Ultra.ini\n - the whole Data folder (about 35 GB)\n\nStart hbmenu by holding R while starting a game: from the album there is too little memory.\n\nOptional settings: sdmc:/switch/fo4/fo4_options.txt (from the release page).\nSaves are in sdmc:/switch/fo4/user/Documents/My Games/Fallout4/Saves.\n\nUninstalling removes the app. It then asks whether to remove its data too: that deletes the whole sdmc:/switch/fo4/ folder, including your saves and the game files you copied (keep them if you want to reinstall).\n\n1.1: experimental memory overclocking (off unless you turn it on in fo4_options.txt).\n1.0: first release.",
+      "user_deletions": [
+        "switch/fo4"
       ],
       "license": "GPLv3"
     },
@@ -2025,7 +2055,8 @@
       "icon_url": "https://github.com/HDErick/NFSHP2_Switch_Port/releases/download/v2.0/icon.jpg",
       "source": "https://github.com/HDErick/NFSHP2_Switch_Port",
       "release_notes": "Nintendo Switch and Nintendo Switch 2 builds of Need for Speed: Hot Pursuit 2.\r\n\r\nUse the **PS2 PAL version 1.00 (SLES-50731)**. Game data is not included.\r\n\r\nUpdate 2.0 adds native Deko3D rendering and more stable performance.\r\n\r\n### Install\r\n\r\nUse the [**web installer**](https://HDErick.github.io/NFSHP2_Switch_Port/) with your unmodified PAL 1.00 ISO. Output is always a ZIP containing the selected NRO, ZDIR.BIN, and ZZDATA.BIN; extract it onto your SD card root. \r\n\r\nFor manual installation, download the appropriate loose NRO below and add your two archives:\r\n\r\n| Console | NRO | SD folder |\r\n| --- | --- | --- |\r\n| Switch | NFSHP2-Switch.nro | sdmc:/switch/NFSHP2-Switch/ |\r\n| Switch 2 | NFSHP2-Switch2.nro | sdmc:/switch/NFSHP2-Switch2/ |\r\n\r\n### Changes\r\n\r\n- Switch 2: 1080p handheld and docked. Default 60 FPS; 120 FPS with lower graphics fidelity is supported.\r\n- Switch 1: 720p handheld and docked, Default 30 FPS.\r\n\r\n### Other ports\r\n\r\n- [COD Black Ops](https://github.com/HDErick/OpenBLOPS-NX) Switch 1 + Switch 2\r\n- [COD Black Ops 2](https://github.com/HDErick/BO2-Requiem-NX) Switch 1 + Switch 2",
-      "license": "GPLv3"
+      "license": "GPLv3",
+      "hpak_id": "nfshp2-switch2"
     },
     {
       "id": "nfsmw-nx2",
@@ -3351,9 +3382,9 @@
       "id": "ounce-hbmenu-doofenshmirtz",
       "name": "Ounce HBMenu by Doofenshmirtz",
       "filename": "ounce-hbmenu.zip",
-      "url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/ounce-hbmenu/releases/download/build-770afa9ad53d82dce143a587f0b24746fc5fa9a2/ounce-hbmenu.zip",
-      "version": "build-770afa9ad53d82dce143a587f0b24746fc5fa9a2",
-      "last_update": "2026-12-07",
+      "url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/ounce-hbmenu/releases/download/build-ac988056b8795d5a4ed7245bd98d443e5fa08e7b/ounce-hbmenu.zip",
+      "version": "build-ac988056b8795d5a4ed7245bd98d443e5fa08e7b",
+      "last_update": "2026-12-30",
       "category": "Launchers",
       "author": "Doofenshmirtz-Homebrew-Incorporated",
       "description": "A homebrew menu based on ImDella’s HOME interface. Switch between a carousel and an app grid, with additional Switch 2 and PS4 visual styles.",
@@ -3364,11 +3395,11 @@
       "is_fork": true,
       "is_prerelease": false,
       "upstream_repo": "ouncebrew/ounce-hbmenu",
-      "size": 4081671,
-      "checksum": "14b749234a4f6a16731b847cc2632fb1140961316e1f5e21647db94f8c434e10",
+      "size": 4087252,
+      "checksum": "7203e772e9836c8a5cc5de2b742489388eec38df070d83a1097f0bea56e88cea",
       "icon_url": "https://avatars.githubusercontent.com/u/362335996?v=4&s=128",
       "source": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/ounce-hbmenu",
-      "release_notes": "Build from commit 770afa9ad53d82dce143a587f0b24746fc5fa9a2."
+      "release_notes": "Build from commit ac988056b8795d5a4ed7245bd98d443e5fa08e7b."
     },
     {
       "id": "seedswap",
@@ -4227,9 +4258,9 @@
       "id": "wiliwili-plus-prerelease",
       "name": "wiliwili-plus (Pre-release)",
       "filename": "wiliwili-switch2-sd.zip",
-      "url": "https://github.com/thedavidweng/wiliwili-plus/releases/download/nightly-c80750cc5901/wiliwili-switch2-sd.zip",
-      "version": "nightly-c80750cc5901",
-      "last_update": "2026-12-06",
+      "url": "https://github.com/thedavidweng/wiliwili-plus/releases/download/nightly-f97687ee1d74/wiliwili-switch2-sd.zip",
+      "version": "nightly-f97687ee1d74",
+      "last_update": "2026-12-31",
       "category": "Media",
       "author": "thedavidweng",
       "description": "Third-party Bilibili video client ported to Nintendo Switch 2 by thedavidweng. Features include on-screen comments, multiple CDN options, and touch and controller input.",
@@ -4240,11 +4271,11 @@
       "is_fork": true,
       "is_prerelease": true,
       "upstream_repo": "xfangfang/wiliwili",
-      "size": 41704857,
-      "checksum": "f11b263faa65804cea9ac8e3c23ce414cd2e6f3644ce71bda33b4186efd45055",
+      "size": 41705769,
+      "checksum": "83baad83f91d952ba70ab24587f281de4f0b293d6a3e8f516b869b7da285891d",
       "icon_url": "https://avatars.githubusercontent.com/u/95214375?v=4&s=128",
       "source": "https://github.com/thedavidweng/wiliwili-plus",
-      "release_notes": "Automated test build of `c80750cc59012fdb61d0bbc88eee3a8e23e78576`.\n\n- **Switch 2** — extract `wiliwili-switch2-sd.zip` at the SD card root to install `/switch/wiliwili/wiliwili.nro`. CI verifies the NRO and its checksum. Console acceptance gates remain separate.\n- **Xbox / Windows UWP (x64)** — extract `wiliwili-uwp-X64.zip` for sideloading. The ZIP includes the app package and any certificate and dependencies produced by MSBuild.\n- **Other platforms** — choose the package for your OS, architecture and renderer.\n- See `SHA256SUMS` for checksums and [Actions run](https://github.com/thedavidweng/wiliwili-plus/actions/runs/47687310388) for build logs."
+      "release_notes": "Automated test build of `f97687ee1d7470b8b2d9928c30338bb8d6ccd83f`.\n\n- **Switch 2** — extract `wiliwili-switch2-sd.zip` at the SD card root to install `/switch/wiliwili/wiliwili.nro`. CI verifies the NRO and its checksum. Console acceptance gates remain separate.\n- **Xbox / Windows UWP (x64)** — extract `wiliwili-uwp-X64.zip` for sideloading. The ZIP includes the app package and any certificate and dependencies produced by MSBuild.\n- **Other platforms** — choose the package for your OS, architecture and renderer.\n- See `SHA256SUMS` for checksums and [Actions run](https://github.com/thedavidweng/wiliwili-plus/actions/runs/52879709220) for build logs."
     },
     {
       "id": "winampnx2",
@@ -4592,7 +4623,12 @@
       "checksum": "245df4ee5aad9228940d596d7c3b12988ba21ac73f99b885224454f46601093c",
       "icon_url": "https://avatars.githubusercontent.com/u/91443760?v=4&s=128",
       "source": "https://github.com/Ben216k/Chlorine",
-      "release_notes": "Chlorine for kaiHEN 1.0.0! You don't need some forked version of kaiHEN anymore, 1.0.0 has built in crash reporting based on Chlorine and Chlorine's homebrew app can pull the logs to your error log.\r\n\r\n### Changes\r\n- Chlorine will no longer complain about not knowing if kaiHEN 1.0.0 supports it\r\n- yeah that's it, v1.3.0 did more.\r\n\r\n\r\n**To install:** make sure you updated to kaiHEN 1.0.0, then download `chlorine.nro` from this release and put it at `sdmc:/switch/chlorine.nro`.\r\n\r\nThis release does not contain an `rtld` file for a `creport` replacement, as that's bundled into kaiHEN 1.0.0. If you used Chlorine before kaiHEN 1.0.0 please delete `sdmc:/kaihen/contents/0400000000000036/exefs/rtld`, because it will override kaiHEN's."
+      "release_notes": "Chlorine for kaiHEN 1.0.0! You don't need some forked version of kaiHEN anymore, 1.0.0 has built in crash reporting based on Chlorine and Chlorine's homebrew app can pull the logs to your error log.\r\n\r\n### Changes\r\n- Chlorine will no longer complain about not knowing if kaiHEN 1.0.0 supports it\r\n- yeah that's it, v1.3.0 did more.\r\n\r\n\r\n**To install:** make sure you updated to kaiHEN 1.0.0, then download `chlorine.nro` from this release and put it at `sdmc:/switch/chlorine.nro`.\r\n\r\nThis release does not contain an `rtld` file for a `creport` replacement, as that's bundled into kaiHEN 1.0.0. If you used Chlorine before kaiHEN 1.0.0 please delete `sdmc:/kaihen/contents/0400000000000036/exefs/rtld`, because it will override kaiHEN's.",
+      "hpak_id": "chlorine",
+      "user_deletions": [
+        "chlorine"
+      ],
+      "license": "GPL-2.0-only"
     },
     {
       "id": "civ-autoloader",
@@ -4621,9 +4657,9 @@
       "id": "hpak",
       "name": "hpak",
       "filename": "hpak.nro",
-      "url": "https://github.com/ouncebrew/hpak/releases/download/1.0.2/hpak.nro",
-      "version": "1.0.2",
-      "last_update": "2026-12-30",
+      "url": "https://github.com/ouncebrew/hpak/releases/download/1.0.3/hpak.nro",
+      "version": "1.0.3",
+      "last_update": "2026-12-31",
       "category": "System",
       "author": "ouncebrew",
       "description": "Horizon OS Package Manager for Switch 2.",
@@ -4635,10 +4671,10 @@
       "is_prerelease": false,
       "upstream_repo": "ouncebrew/hpak",
       "size": 1038217,
-      "checksum": "2f66ede2c0699243bc075a96b19445bae2b0374d323ddb7397f6ce56f5f7552f",
-      "icon_url": "https://github.com/ouncebrew/hpak/releases/download/1.0.2/icon.jpg",
+      "checksum": "bde88194585a79b5a98ff0b77087045d66fc68b8fa8a31cd600eabcf5109c0aa",
+      "icon_url": "https://github.com/ouncebrew/hpak/releases/download/1.0.3/icon.jpg",
       "source": "https://github.com/ouncebrew/hpak",
-      "release_notes": "**Full Changelog**: https://github.com/ouncebrew/hpak/compare/1.0.1...1.0.2",
+      "release_notes": "",
       "license": "GPLv3",
       "hpak_id": "hpak"
     },
@@ -4881,6 +4917,36 @@
       "license": "MIT"
     },
     {
+      "id": "chlorinate",
+      "hpak_id": "chlorinate",
+      "name": "Chlorinate",
+      "filename": "chlorinate.nso",
+      "url": "https://github.com/Ben216k/Chlorinate/releases/download/v1.0.0/chlorinate.nso",
+      "version": "1.0.0",
+      "last_update": "2026-12-28",
+      "category": "Tools",
+      "author": "Ben216k",
+      "description": "Error SD Redirect",
+      "install_type": "file",
+      "install_dir": "kaihen/plugins/chlorinate",
+      "exclusive_group": "ben216k/chlorinate",
+      "fork_group": "",
+      "is_fork": false,
+      "is_prerelease": false,
+      "upstream_repo": "ben216k/chlorinate",
+      "size": 228753,
+      "checksum": "eb593eac88367a48f41a6ab04b620ea54dcad800672a0e5510bf478e4c045028",
+      "icon_url": "",
+      "source": "https://github.com/Ben216k/Chlorinate",
+      "release_notes": "Chlorinate is a kaiHEN plugin that redirects the console Error History on the NAND to the SD card while booted into kaiHEN. It also automatically extracts Chlorine crash reports from the log into an accessible place on the SD card.\n\nChlorinate requires kaiHEN v1.0.0 or later. Redirection requires exFAT firmware (v23.0.1 variant b). Without, redirection is skipped and errors continue going to the console Error History on the NAND.\n\nAfter installing, reload HEN or use a plugin manager to start Chlorinate.\n\nTo uninstall, remove the plugin, then reboot your console. erpt will continue to write to the SD card until your console reboots. It is only safe to delete sdmc:/kaihen/erpt AFTER rebooting your console.\n\nDo not share sdmc:/kaihen/erpt. It holds your console's serial number and connected WiFi names.\n\n1.0.0: The initial release of Chlorinate!",
+      "required_deletions": [
+        "kaihen/plugins/chlorinate/chlorinate.nsp",
+        "kaihen/plugins/chlorinate/log.txt",
+        "kaihen/plugins/chlorinate/log-old.txt"
+      ],
+      "license": "GPL-2.0-only"
+    },
+    {
       "id": "files",
       "name": "Files",
       "filename": "FileExplorerPremium.nro",
@@ -5023,9 +5089,9 @@
       "id": "hen-switcher",
       "name": "hen-switcher",
       "filename": "hen-switcher.nro",
-      "url": "https://github.com/Garnet0115/hen-switcher/releases/download/v0.1.5/hen-switcher.nro",
-      "version": "v0.1.5",
-      "last_update": "2026-12-30",
+      "url": "https://github.com/Garnet0115/hen-switcher/releases/download/v0.1.6/hen-switcher.nro",
+      "version": "v0.1.6",
+      "last_update": "2026-12-31",
       "category": "Tools",
       "author": "Muse feat.Garnet",
       "description": "Save and switch between kaiHEN profiles on the console, manage plugins and restore the previous configuration. The author describes this as a prototype.",
@@ -5036,8 +5102,8 @@
       "is_fork": false,
       "is_prerelease": false,
       "upstream_repo": "garnet0115/hen-switcher",
-      "size": 5262722,
-      "checksum": "eec3bf37dd6c6a564cbb65b4187888aa60d972a2618762effac20384292f2066",
+      "size": 5270914,
+      "checksum": "5c1ef849b47dee73006a394e0a1ac16469505873603a3fca7ecb6c26644efc32",
       "icon_url": "https://avatars.githubusercontent.com/u/196542130?v=4&s=128",
       "source": "https://github.com/Garnet0115/hen-switcher",
       "release_notes": ""
@@ -5917,6 +5983,35 @@
       "release_notes": "> [!IMPORTANT]\n> **You only need one file: [`NX2PC-0.5.5.zip`](https://github.com/EreCore/NX2PC/releases/download/v0.5.5/NX2PC-0.5.5.zip).** Extract it to your microSD card and start. The complete Linux system is inside.\n>\n> The other 23 files below are checksums and the source code that the licenses ask for. They are for developers. \"Source code (zip)\" is not the program either.\n\n**Arch Linux® ARM with the KDE Plasma desktop on Nintendo Switch 2, as a homebrew application. Formerly *NX2Linux*.** This is the first release under the new name.\n\n## What's new & performance boosts (0.5.1 → 0.5.5)\n\n| | NX2Linux 0.5.1 | NX2PC 0.5.5 |\n|---|---|---|\n| **Setup** | an installer on an x86-64 PC with Arch Linux, 32 GB free there | **extract one ZIP file**, any computer |\n| **Graphics** | drawn by the processor | **graphics chip**, through OunceVK and Zink |\n| **Desktop** | slow, 30 frames per second at most | **60 frames per second** |\n| **Processor** | Linux used one core | **six cores** |\n| **Games** | no graphics acceleration | **60 frames per second** in SuperTuxKart (3D), SuperTux and OpenTTD |\n| **Video** | no graphics acceleration, no sound | **1080p in `mpv`** without dropped pictures, 15 % of the processor |\n| **Sound** | none | **yes**, through PipeWire, PulseAudio and ALSA |\n| **Web browser** | none included | **LibreWolf 162.0.1** with uBlock Origin 1.77.4, 32 heavy tabs without a crash |\n| **Linux disk** | always 8 GB | **grows while you use it**, from 8 up to 256 GB, and never fills the card |\n| **`pacman`** | set up its keys at the first start and could hang there | **ready to use**, nothing to set up |\n| **Closing** | closing the desktop could hang | **returns cleanly** to the homebrew menu |\n\n### Measured on the console\n\n| Version 0.5.5 | Opens in | Frames per second | Notes |\n|---|---:|---:|---|\n| KDE Plasma | 6.3 s to the first picture | 60 | |\n| LibreWolf | 4.2 s, or 7.2 s with nothing in memory yet | 60 while scrolling | video with sound |\n| SuperTuxKart..."
     },
     {
+      "id": "nx2upload",
+      "hpak_id": "nx2upload",
+      "name": "nx2upload Companion",
+      "filename": "nx2upload.nro",
+      "url": "https://github.com/nx2upload/nx2upload/releases/download/v0.1.5/nx2upload.nro",
+      "version": "0.1.5",
+      "last_update": "2026-12-30",
+      "category": "Tools",
+      "author": "nx2upload",
+      "description": "Files, homebrew, saves and kaiHEN plugins, with an app for your computer.",
+      "install_type": "nro",
+      "install_dir": "switch/nx2upload",
+      "exclusive_group": "nx2upload/nx2upload",
+      "fork_group": "",
+      "is_fork": false,
+      "is_prerelease": false,
+      "upstream_repo": "nx2upload/nx2upload",
+      "size": 3816335,
+      "checksum": "71b6119264fbaaf002b05843c7739c294a1f75251a0b34d584bec65e97b1b1be",
+      "icon_url": "",
+      "source": "https://github.com/nx2upload/nx2upload",
+      "release_notes": "The console's part of nx2upload. It installs a small kaiHEN plugin that lets the nx2upload app on Windows, Mac or Linux send files over Wi-Fi or USB, manage homebrew, mods, cheats and saves, and make backups.\n\nOpen it once from the homebrew menu and choose Install. The app for your computer is at github.com/nx2upload/nx2upload.\n\n- The Store shows downloads and GitHub stars, and can be sorted by both.\n- Games look like Apps and Store: filters, search, sort, and columns for last played, version and size. The version comes from the game file itself (NUP).\n- Apps and Store have icons as buttons, and \"Installed\" stands beside the name, as in the desktop app. The bottom of the screen says what the chosen button does.\n- The Files button in Apps is gone.\n- The \"With kaiHEN\" switch works with kaiHEN 1.0.0 too.\n- A tap on a page or a filter no longer marks an app or a game that you did not choose.\n- Lists fill the page to the bottom. A gap there looked like the end of the list.",
+      "user_deletions": [
+        "switch/nx2upload",
+        "kaihen/plugins/nx2upload/nx2upload.nso"
+      ],
+      "license": "GPLv3"
+    },
+    {
       "id": "nxgallery",
       "name": "NXGallery",
       "filename": "NXGallery-hen.nro",
@@ -6206,10 +6301,10 @@
     {
       "id": "rpynx-switch2",
       "name": "rpynx-switch2",
-      "filename": "rpynx-switch2-v1.1.0-sd.zip",
-      "url": "https://github.com/Tiomehsh/rpynx-switch2/releases/download/v1.1.0/rpynx-switch2-v1.1.0-sd.zip",
-      "version": "v1.1.0",
-      "last_update": "2026-12-30",
+      "filename": "rpynx-switch2-v1.1.1-sd.zip",
+      "url": "https://github.com/Tiomehsh/rpynx-switch2/releases/download/v1.1.1/rpynx-switch2-v1.1.1-sd.zip",
+      "version": "v1.1.1",
+      "last_update": "2026-12-31",
       "category": "Tools",
       "author": "Tiomehsh",
       "description": "Switch 2 launcher and runtime for compatible DRM-free Ren’Py visual novels. Based on rpynx, with Ren’Py 8.5.3, a Simplified Chinese interface and an optional desktop import tool.",
@@ -6220,11 +6315,11 @@
       "is_fork": true,
       "is_prerelease": false,
       "upstream_repo": "nixentric/rpynx",
-      "size": 32282179,
-      "checksum": "9fcdb4c0f3b25a1469a5b3f7e87bf1361da03b9a45fa7f912e2589eb92dee71b",
+      "size": 32279567,
+      "checksum": "278de8df4e8600fe22b1df31143dd496039a5f256fe2862d136de7095907683b",
       "icon_url": "https://avatars.githubusercontent.com/u/159948445?v=4&s=128",
       "source": "https://github.com/Tiomehsh/rpynx-switch2",
-      "release_notes": "Nintendo Switch 2 release **v1.1.0** of **rpynx-switch2** (Ren'Py 8.5.3 + CPython 3.12.8).\n\n### What's New in v1.1.0\n- **Switch 2 Performance & Memory Tuning**:\n  - Automatically increases Ren'Py's active image cache limit to **1200 MB** (`im.cache.init()`) and statement prediction to **48** on Switch 2's ~6.8 GiB full-memory budget, reducing repeated SD reads in large 1080p games (10 GB+).\n  - Added O(1) archive directory indexing for `os.listdir()` and disabled per-keypress SD logging by default (`RSL_LOG_INPUT=1` to re-enable).\n- **OLED L3 Quick Overlay & Optional Top-Right Performance HUD**:\n  - Press **L3 (Left Stick click)** in-game to open a compact OLED dark quick menu matched to the launcher's design language and user accent colour (`config/loader.json`).\n  - Includes Quick Save/Load, Hide UI, Dialogue History, Auto-Forward, Game Menu, live **120 Hz VRR ↔ 60 Hz power-save** toggle, pointer speed cycle, and clean **Quit to Launcher**.\n  - Added a **Performance HUD** toggle to show a non-intrusive top-right pill with live **FPS / static-frame status, active image cache (`used/1200M`), SoC temperature, and battery**.\n- **Joy-Con 2 Desktop Mouse & Multi-Touch Gestures**:\n  - Native Switch 2 Joy-Con 2 mouse (`PadPointer` / `hidInitializeNmouse`) and USB/Bluetooth `HidMouse` support, with same-side shoulder (`R/ZR` or `L/ZL`) pad suppression while mouse-engaged.\n  - Added touchscreen **2-finger tap** (game menu) and **3-finger tap** (hide UI).\n- **Launcher Cleanup for Switch 2**:\n  - Removed Switch 1 HOME-menu forwarder button and first-launch shortcut prompt that do not apply on Switch 2.\n\n### Quick Install\nExtract **`rpynx-switch2-v1.1.0-sd.zip`** directly to the root of your Switch 2 SD card (or place `renpy-loader.nro` in `/switch/renpy-loader/` and `renpy-runtime.nro` in `/switch/renpy-loader/runtimes/`).\n\nLaunch `rpynx` in **full-memory mode** (hold **R** while opening any title from the HOME menu to enter Homebrew Menu)."
+      "release_notes": "Hotfix release **v1.1.1** for **rpynx-switch2** (Ren'Py 8.5.3 + CPython 3.12.8).\n\n### Fixes\n- **Prevent persistent corner HUD buttons from stealing `A` during dialogue** (`rsl_focus.py`):\n  - Restricted auto-focus to menus (`_menu` / `main_menu`), dialogue choices (`choice`), and modal screens (`confirm`, L3 overlay, full-screen modal popups) so brief cutscenes, transitions, or `pause` frames no longer lock keyboard/gamepad focus onto always-on corner HUD icons (such as Eternum's top-left hint/heart button).\n  - Automatically clears any stale non-dialogue button focus when returning to plain `say` / `nvl` dialogue, ensuring pressing **A** reliably advances dialogue instead of clicking a HUD icon.\n  - Added `_rsl_perf_hud` to `NOT_CONTENT` and bumped version metadata to `1.1.1`.\n\n### Quick Install\nExtract **`rpynx-switch2-v1.1.1-sd.zip`** directly to the root of your Switch 2 SD card (or replace `renpy-loader.nro` in `/switch/renpy-loader/` and `renpy-runtime.nro` in `/switch/renpy-loader/runtimes/`)."
     },
     {
       "id": "s2-loader",
@@ -6486,10 +6581,10 @@
     {
       "id": "steamgrator-switch",
       "name": "Steamgrator-Switch",
-      "filename": "Steamgrator-1.1.zip",
-      "url": "https://github.com/marcussacana/Steamgrator-Switch/releases/download/1.1.0/Steamgrator-1.1.zip",
-      "version": "1.1.0",
-      "last_update": "2026-12-28",
+      "filename": "Steamgrator-1.2.zip",
+      "url": "https://github.com/marcussacana/Steamgrator-Switch/releases/download/1.2.0/Steamgrator-1.2.zip",
+      "version": "1.2.0",
+      "last_update": "2026-12-31",
       "category": "Tools",
       "author": "marcussacana",
       "description": "A Switch 2 Steam client with QR sign-in, library access, downloads, achievements and cloud saves. It uses a PC companion and supports local play for compatible games.",
@@ -6500,19 +6595,19 @@
       "is_fork": false,
       "is_prerelease": false,
       "upstream_repo": "marcussacana/steamgrator-switch",
-      "size": 232396524,
+      "size": 232406168,
       "checksum": "",
       "icon_url": "https://avatars.githubusercontent.com/u/10576957?v=4&s=128",
       "source": "https://github.com/marcussacana/Steamgrator-Switch",
-      "release_notes": "# Steamgrator 1.1.0\r\n\r\n## New\r\n- **Recommended profile:** games with community settings now offer \"Recommended\" next to the other profiles.\r\n- **One Steam sign-in** for the app and the games, with an optional kaiHEN plugin.\r\n- **DirectX 12** games now run through vkd3d-proton.\r\n- **Optional modules:** Wine Mono (.NET) downloads per game. The app suggests it the first time you open a game that needs it.\r\n- **Several programs at once** (experimental, off by default): launchers can stay open behind their game.\r\n- **Unsafe profile** and new performance options, can improve performance when they work.\r\n- App options are now in one file, `settings.ini`.\r\n\r\n## Faster\r\n- Less stutter in Direct3D 11 games that update a lot of gpu data per frame.\r\n- Threads no longer wait for each other when they wake up.\r\n- The Windows registry saves much faster.\r\n\r\n## Fixed\r\n- Crashes and freezes when a launcher opens its game, and when returning to the app.\r\n- Crash after a few minutes in games that create many threads.\r\n- Keyboard and mouse sometimes missing in DirectInput games.\r\n- Controllre acting as a mouse with several programs open\r\n- Games that kept reopening without ever starting.\r\n- \"Unsafe path in manifest\" error when installing some games.\r\n- Game settings saving the wrong option.\r\n- Sign-in now tries other Steam servers when one fails.\r\n- Saves are also uploaded when you return from a game.\r\n\r\n**Full Changelog**: https://github.com/marcussacana/Steamgrator-Switch/compare/1.0.19...1.1.0"
+      "release_notes": "- **New \"Smaller textures\" option:** if a game is too heavy, turn this on to save memory. The image loses some detail up close. It works with DirectX 11 games and is off by default.\r\n- **Faster downloads:** games with lots of files start downloading much sooner, and you can see the progress while they are prepared.\r\n- **Faster copies from your PC:** especially for games with many small files. Download the new PC proxy too, or you won't get the full speed.\r\n- **Better performance in some games:** the app wastes less time looking for files that don't exist.\r\n- **Easier library:** press ZR to sort your games by name or size and choose which ones to show.\r\n- **Black screen fixed:** some games had sound but no picture. They should now show up correctly.\r\n- **No more freezing when a game can't open:** the app now shows you a message instead of getting stuck.\r\n\r\n**Full Changelog**: https://github.com/marcussacana/Steamgrator-Switch/compare/1.1.1...1.2.0"
     },
     {
       "id": "steamgrator-switch-prerelease",
       "name": "Steamgrator-Switch (Pre-release)",
-      "filename": "Steamgrator-1.1.1.zip",
-      "url": "https://github.com/marcussacana/Steamgrator-Switch/releases/download/1.1.1/Steamgrator-1.1.1.zip",
-      "version": "1.1.1",
-      "last_update": "2026-12-28",
+      "filename": "Steamgrator-1.2.1.zip",
+      "url": "https://github.com/marcussacana/Steamgrator-Switch/releases/download/1.2.1/Steamgrator-1.2.1.zip",
+      "version": "1.2.1",
+      "last_update": "2026-12-31",
       "category": "Tools",
       "author": "marcussacana",
       "description": "A Switch 2 Steam client with QR sign-in, library access, downloads, achievements and cloud saves. It uses a PC companion and supports local play for compatible games.",
@@ -6523,7 +6618,7 @@
       "is_fork": false,
       "is_prerelease": true,
       "upstream_repo": "marcussacana/steamgrator-switch",
-      "size": 232247279,
+      "size": 232413224,
       "checksum": "",
       "icon_url": "https://avatars.githubusercontent.com/u/10576957?v=4&s=128",
       "source": "https://github.com/marcussacana/Steamgrator-Switch",
@@ -6740,9 +6835,9 @@
       "id": "ultrahand-overlay",
       "name": "Ultrahand Overlay",
       "filename": "sdout-ounce.zip",
-      "url": "https://github.com/ppkantorski/Ultrahand-Overlay/releases/download/v2.7.0/sdout-ounce.zip",
-      "version": "v2.7.0",
-      "last_update": "2026-12-29",
+      "url": "https://github.com/ppkantorski/Ultrahand-Overlay/releases/download/v2.7.1/sdout-ounce.zip",
+      "version": "v2.7.1",
+      "last_update": "2026-12-31",
       "category": "Tools",
       "author": "ppkantorski",
       "description": "Launch overlays and manage packages from a customizable menu. Switch 2 support is in the nx2-develop source branch and requires a compatible overlay loader.",
@@ -6753,19 +6848,19 @@
       "is_fork": false,
       "is_prerelease": false,
       "upstream_repo": "ppkantorski/ultrahand-overlay",
-      "size": 1329637,
-      "checksum": "af41eceb69bdac011125aa467df872b69f850ef286bcbce6936a046044ef1aa4",
+      "size": 1329618,
+      "checksum": "972ef481b493508e344e382c28576ec86d74e4d9fbd68297597776aad55b1680",
       "icon_url": "https://avatars.githubusercontent.com/u/6467366?v=4&s=128",
       "source": "https://github.com/ppkantorski/Ultrahand-Overlay",
-      "release_notes": "## **List of Changes**\r\n1. **Nintendo Switch 2 support.**\r\n    - **Important:** Switch 2 requires [kaiHEN](https://github.com/ouncebrew/kaihen) **v1.0.0 or later**. Update kaiHEN before installing Ultrahand.\r\n    - Ultrahand now runs on Switch 2, as an overlay loaded by the `nx-ovlloader` plugin.\r\n        - Each console has its own download: `sdout.zip` or `ovlmenu.ovl` for Switch 1 and `sdout-ounce.zip` for Switch 2 (Software Update picks the right one).\r\n    - **HiDPI:** the overlay is drawn at 672x1080 instead of 448x720, with the same layout and sharper text. It turns itself off when there isn't enough memory for it (`hidpi` in `config.ini`, default `true`).\r\n    - **Frosted Glass** and full color work with the default Overlay Memory. The glass follows games, the HOME Menu and applets.\r\n    - **Wallpapers** can be 448x720 or 672x1080 (`.rgba`, `.png` and animated `.uaw`).\r\n        - [Ultrahand Wallpaper](https://ppkantorski.github.io/Ultrahand-Wallpaper/) can make both. Click **Frame 448 × 720** under the preview to switch to 672x1080.\r\n    - **Hold C to Open** (Settings > Miscellaneous, on by default): holding `C` for half a second opens or closes the overlay. A shorter press still does what it does on the system.\r\n    - **Overlay Memory** goes from 32 to 64 MB (default 48 MB) and changes without a restart. Only sizes that leave the system 16 MB free are listed.\r\n    - **System Information** shows the firmware, the kaiHEN version, the memory's speed, vendor and model, and the storage.\r\n    - Overlays stay off the lock screen by default (`on_lock_screen` in `config.ini`). Notifications posted there wait until it's passed.\r\n    - **Side-note:**\r\n        - Not available on Switch 2: screenshots that include the overlay, hekate and payload reboots (`reboot` is a plain reboot), speedo / IDDQ readings, and the audio patch for a master volume above 100%.\r\n2. **Overlay Memory.**\r\n    - On Switch 1 with HOS 19, or HOS 23 and newer, **Overlay Memory** now defaults to ..."
+      "release_notes": "### ☆ Stability Update\r\n\r\n## **List of Changes**\r\n- **Bug fix.**\r\n    - The page with the default **Controls** now always shows up on both consoles, even with no packages installed. In v2.7.0 it was missing on a fresh install, and could be missing after updating from v2.6.5 or older. Updating to v2.7.1 brings it back.\r\n        - Thanks to [hpr](https://github.com/hpr) for the report.\r\n\r\nFor everything new since v2.6.5, see the [v2.7.0 release notes](https://github.com/ppkantorski/Ultrahand-Overlay/releases/tag/v2.7.0).\r\n\r\n**Important:** Switch 2 requires [kaiHEN](https://github.com/ouncebrew/kaihen) **v1.0.0 or later**.\r\n\r\n**Full Changelog**: https://github.com/ppkantorski/Ultrahand-Overlay/compare/v2.7.0...v2.7.1"
     },
     {
       "id": "ultranx2-updater",
       "name": "UltraNX2 Updater",
       "filename": "ultranx2-updater.nro",
-      "url": "https://github.com/Ultra-NX/UltraNX2-Updater/releases/download/1.3.0/ultranx2-updater.nro",
-      "version": "1.3.0",
-      "last_update": "2026-12-30",
+      "url": "https://github.com/Ultra-NX/UltraNX2-Updater/releases/download/1.3.1/ultranx2-updater.nro",
+      "version": "1.3.1",
+      "last_update": "2026-12-31",
       "category": "Tools",
       "author": "Ultra-NX",
       "description": "A fork of kaiHEN Updater for checking and installing UltraNX2 updates on the console. It can also read a local UltraNX2 release archive from the SD card.",
@@ -6776,11 +6871,11 @@
       "is_fork": false,
       "is_prerelease": false,
       "upstream_repo": "ultra-nx/ultranx2-updater",
-      "size": 434190,
-      "checksum": "0c28a0d561c9363b3b56c803fa4537774c91e11c94c2174fabbf311555d15ffe",
+      "size": 430094,
+      "checksum": "72bc12d84ee2d7b8bcc4454e3b9ccc06d175c7240c60035917249c3aaefba920",
       "icon_url": "https://avatars.githubusercontent.com/u/147723844?v=4&s=128",
       "source": "https://github.com/Ultra-NX/UltraNX2-Updater",
-      "release_notes": "- Updated to upstream 1.0.1\r\n\r\nCopy ultranx2-updater.nro to /switch/UltraNX2-Updater/ on the SD card."
+      "release_notes": "- Changed the logic for checking RC < R\r\n\r\nCopy ultranx2-updater.nro to /switch/UltraNX2-Updater/ on the SD card."
     },
     {
       "id": "usbtool-ns2",
@@ -6855,9 +6950,9 @@
       "id": "warmswitch",
       "name": "WarmSwitch",
       "filename": "warmswitch-ctl.nro",
-      "url": "https://github.com/hpr/warmswitch/releases/download/vd44e5c1a1df1/warmswitch-ctl.nro",
-      "version": "vd44e5c1a1df1",
-      "last_update": "2026-12-30",
+      "url": "https://github.com/hpr/warmswitch/releases/download/vc5b06686167f/warmswitch-ctl.nro",
+      "version": "vc5b06686167f",
+      "last_update": "2026-12-31",
       "category": "Tools",
       "author": "habs",
       "description": "Red-shift color temperature adjustment (aka Night Light, Night Mode, Night Shift) for Switch 2. Reduces blue light which can help with eye strain or post-concussive symptoms. Open the WarmSwitch app from hbmenu to configure and start the daemon.",
@@ -6868,8 +6963,8 @@
       "is_fork": false,
       "is_prerelease": false,
       "upstream_repo": "hpr/warmswitch",
-      "size": 1339448,
-      "checksum": "13229a028b9bb43a799e3c6302905d04ba9d5180bdfdcc54c8777ee309481e75",
+      "size": 1371644,
+      "checksum": "cd7ca598163d080385c190640f51f4fb935009b0521de55fd18a0842b88d0a62",
       "icon_url": "https://avatars.githubusercontent.com/u/451912?v=4&s=128",
       "source": "https://github.com/hpr/warmswitch",
       "release_notes": "## Install on SD card\n\n| File | SD destination |\n|---|---|\n| `warmswitch-daemon.nso` | `sdmc:/kaihen/plugins/warmswitch-daemon/warmswitch-daemon.nso` |\n| `toolbox.json` | `sdmc:/kaihen/plugins/warmswitch-daemon/toolbox.json` |\n| `warmswitch-ctl.nro` | `sdmc:/switch/warmswitch/warmswitch-ctl.nro` |\n\nAlso create `sdmc:/kaihen/plugins/warmswitch-daemon/flags/manual.flag` (empty file) if you don't want the plugin to start every time you load kaiHEN.\n\nIf upgrading, stop the running plugin first (create `sdmc:/switch/warmswitch-daemon/STOP`), replace the files, and delete any auto-generated `warmswitch-daemon.nsp` beside the `.nso`.\n\nTo use, open **WarmSwitch** in hbmenu.\n\nChecksums in `SHA256SUMS`."
