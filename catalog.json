@@ -2,7 +2,7 @@
   "schema_version": 1,
   "name": "Switch 2 Homebrew Store (Official)",
   "description": "Automated Switch 2 homebrew catalog tracking kaiHEN, hbmenu, MTP tools, utilities, emulators, and ports.",
-  "updated_at": "2027-01-02T05:42:56Z",
+  "updated_at": "2027-01-02T13:25:18Z",
   "apps": [
     {
       "id": "cemu-nx-by-nagaa95",
@@ -4408,10 +4408,10 @@
     {
       "id": "chiaki-ng-akira-prerelease",
       "name": "Chiaki-ng/Akira (Pre-release)",
-      "filename": "akira-ounce-1.3.0-rc.2.zip",
-      "url": "https://github.com/chiaki-ng/akira-ounce/releases/download/v1.3.0-rc.2/akira-ounce-1.3.0-rc.2.zip",
-      "version": "v1.3.0-rc.2",
-      "last_update": "2026-12-31",
+      "filename": "akira-ounce-1.3.0-rc.3.zip",
+      "url": "https://github.com/chiaki-ng/akira-ounce/releases/download/v1.3.0-rc.3/akira-ounce-1.3.0-rc.3.zip",
+      "version": "v1.3.0-rc.3",
+      "last_update": "2027-01-02",
       "category": "Streaming",
       "author": "xlanor, streetpea, kkwong, and others",
       "description": "Open Source Playstation Remote Play for the Nintendo Switch 2. This is a read-only, mirror repo for the purpose of releases from https://github.com/chiaki-ng/akira",
@@ -4422,11 +4422,11 @@
       "is_fork": false,
       "is_prerelease": true,
       "upstream_repo": "chiaki-ng/akira-ounce",
-      "size": 11978675,
-      "checksum": "693ffc3c3008393a1c0c98ac96ad463acd4c95914a883b04045fa8a11af637ff",
-      "icon_url": "https://github.com/chiaki-ng/akira-ounce/releases/download/v1.3.0-rc.2/icon.jpg",
+      "size": 11990482,
+      "checksum": "8e0a1c60df5c1f64862a9af65fecaf449ff1e961945bbdfa46913f41cb6d4c55",
+      "icon_url": "https://github.com/chiaki-ng/akira-ounce/releases/download/v1.3.0-rc.3/icon.jpg",
       "source": "https://github.com/chiaki-ng/akira-ounce",
-      "release_notes": "<!-- akira-banner -->\n## Read this first\n\n- **This is a release candidate and may contain bugs.**\n- **Testers may wish to back up their configs before applying this release.**\n\n<!-- /akira-banner -->\n**Full Changelog**: https://github.com/chiaki-ng/akira/compare/v1.3.0-rc.1...v1.3.0-rc.2\r\n\r\nAdded early fg+fp, only tested on Ounce as thats what I have with me at the minute.\r\n\r\nThis will (obviously) add input latency so please don't use it if you're like me and actually care about playing a game where inputs respond in reasonable time\r\n\r\nThis is purely for the people who see \"big numbers = better\" \n\n\n\n## Built from\n\n| Component | Version |\n| --- | --- |\n| akira | `ea16593015ee06037099bd107fc3860c6e9682d8` |\n| Builder base | `ghcr.io/chiaki-ng/ounce@sha256:b9f40fb5cc875c3e62645d080d24d5b9e53d0f0723155ce5280bebfcd340548b` |\n| Native libraries | [`ounce-deps-241226`](https://github.com/chiaki-ng/native-deps/releases/tag/ounce-deps-241226) |\n\n## Submodules\n\n| Path | Repository | Branch | Commit |\n| --- | --- | --- | --- |\n| library/tomlplusplus | https://github.com/marzer/tomlplusplus.git | - | `7807a314ad1c0c9c227d9dbd68f23f187163372e` |\n| library/switch-wireguard | https://github.com/xlanor/wg-nx.git | - | `314cfab378164e0abbe4c4486d459b3fa0d83413` |\n| library/lwip | https://github.com/lwip-tcpip/lwip.git | - | `4599f551dead9eac233b91c0b9ee5879f5d0620a` |\n| library/libchiaki-core | git@github.com:chiaki-ng/chiaki-ng-core.git | - | `4b371b98d2cbf35558a39e1e88e525f7b1343a16` |\n| library/arisa | https://github.com/xlanor/arisa.git | - | `69f89779c1e9b18f5734d8cd45c2b72aca44a898` |\n\n## devkitPro packages\n\n```\ndevkit-env 1.0.1-2\ndevkitA64 r30-1\ndevkita64-binutils 2.46.0-1\ndevkita64-cmake 1.1.3-1\ndevkita64-gcc 16.1.0-1\ndevkita64-newlib 4.6.0.20260123-4\ndevkita64-rules 1.1.1-1\ndevkitpro-keyring 20241017-2\ndkp-cmake-common-utils 1.5.3-1\ndkp-meson-scripts 1.1.0-1\ndkp-toolchain-vars 1.0.5-1\ngeneral-tools 1.4.4-1\nlibkaihen 20261127.1-1\nlibounce 20261127-1\nouncevk 20261123.1-1\np...",
+      "release_notes": "<!-- akira-banner -->\n## Read this first\n\n- **This is a release candidate and may contain bugs.**\n- **Testers may wish to back up their configs before applying this release.**\n\n<!-- /akira-banner -->\n**Full Changelog**: https://github.com/chiaki-ng/akira/compare/v1.3.0-rc.2...v1.3.0-rc.3\r\n\r\nrc.3 - changes to arisa and some fixes around focus\n\n\n\n## Built from\n\n| Component | Version |\n| --- | --- |\n| akira | `f82271f46019594ba33198c11d4990553a83f9e7` |\n| Builder base | `ghcr.io/chiaki-ng/ounce@sha256:b9f40fb5cc875c3e62645d080d24d5b9e53d0f0723155ce5280bebfcd340548b` |\n| Native libraries | [`ounce-deps-241226`](https://github.com/chiaki-ng/native-deps/releases/tag/ounce-deps-241226) |\n\n## Submodules\n\n| Path | Repository | Branch | Commit |\n| --- | --- | --- | --- |\n| library/tomlplusplus | https://github.com/marzer/tomlplusplus.git | - | `7807a314ad1c0c9c227d9dbd68f23f187163372e` |\n| library/switch-wireguard | https://github.com/xlanor/wg-nx.git | - | `314cfab378164e0abbe4c4486d459b3fa0d83413` |\n| library/lwip | https://github.com/lwip-tcpip/lwip.git | - | `4599f551dead9eac233b91c0b9ee5879f5d0620a` |\n| library/libchiaki-core | git@github.com:chiaki-ng/chiaki-ng-core.git | - | `4b371b98d2cbf35558a39e1e88e525f7b1343a16` |\n| library/arisa | https://github.com/xlanor/arisa.git | - | `c85a23cefbc41f02ef8778429fbef6cb5b8888f0` |\n\n## devkitPro packages\n\n```\ndevkit-env 1.0.1-2\ndevkitA64 r30-1\ndevkita64-binutils 2.46.0-1\ndevkita64-cmake 1.1.3-1\ndevkita64-gcc 16.1.0-1\ndevkita64-newlib 4.6.0.20260123-4\ndevkita64-rules 1.1.1-1\ndevkitpro-keyring 20241017-2\ndkp-cmake-common-utils 1.5.3-1\ndkp-meson-scripts 1.1.0-1\ndkp-toolchain-vars 1.0.5-1\ngeneral-tools 1.4.4-1\nlibkaihen 20261127.1-1\nlibounce 20261127-1\nouncevk 20261123.1-1\npacman 6.0.2-6\nswitch-cmake 1.5.2-1\nswitch-pkg-config 0.28-4\nswitch-tools 1.13.1-1\nswitch-zlib 1.3.1-1\nuam 1.1.0-1\n```",
       "user_deletions": [
         "switch/akira"
       ],
